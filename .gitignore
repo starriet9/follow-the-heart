@@ -1,0 +1,13 @@
+# Downloaded data and local environment (not redistributed)
+data/
+.venv/
+__pycache__/
+*.tar.gz
+*.zip
+
+# Model weights and adapters are not released
+*.safetensors
+*.pt
+*.pth
+checkpoints/
+adapters/
