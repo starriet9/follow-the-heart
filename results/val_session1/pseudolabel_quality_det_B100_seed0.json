@@ -1,0 +1,47 @@
+{
+ "tag": "det_B100_seed0",
+ "expert_patients": 100,
+ "pseudo_patients": 300,
+ "samples_expert": 1600,
+ "samples_pseudo": 4800,
+ "samples_total": 6400,
+ "frame_structures_left_out": 0,
+ "quality_vs_expert_boxes": {
+  "lv": {
+   "n_frames": 1200,
+   "mean_iou": 0.8612424792450339,
+   "recall_at_0.5": 0.9983333333333333,
+   "recall_at_0.75": 0.9316666666666666,
+   "missing": 0,
+   "zero_area_after_rounding": 0,
+   "samples_written": 1200
+  },
+  "la": {
+   "n_frames": 1200,
+   "mean_iou": 0.80875460519345,
+   "recall_at_0.5": 0.9608333333333333,
+   "recall_at_0.75": 0.8058333333333333,
+   "missing": 0,
+   "zero_area_after_rounding": 0,
+   "samples_written": 1200
+  },
+  "wall_l": {
+   "n_frames": 1200,
+   "mean_iou": 0.725234048740803,
+   "recall_at_0.5": 0.9491666666666667,
+   "recall_at_0.75": 0.4825,
+   "missing": 0,
+   "zero_area_after_rounding": 0,
+   "samples_written": 1200
+  },
+  "wall_r": {
+   "n_frames": 1200,
+   "mean_iou": 0.6330920074331956,
+   "recall_at_0.5": 0.8208333333333333,
+   "recall_at_0.75": 0.25416666666666665,
+   "missing": 0,
+   "zero_area_after_rounding": 0,
+   "samples_written": 1200
+  }
+ }
+}

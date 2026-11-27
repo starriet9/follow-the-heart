@@ -1,0 +1,17 @@
+{
+ "note": "content hashes of the reference machine's prepared data (scripts/pipeline/hash_prep.py)",
+ "hashes": {
+  "queries_val.json": "9d3947c063392c3bbe0cbf9c864d5e657537ea55af9c71aa172a9a973b6ea78b",
+  "det_train.json": "74bf6a29d03fb6f8365d23d31a552f856072376390148994a28f53d044a93507",
+  "det_val.json": "a77c2a1a817a68b55486fe77794952a04475db66bacf3286c3c9f34347b9ec41",
+  "lf/camus_A.json (root-normalized)": "b9c348d2795be1da0ed6bcc6ea570c34e08b049f32c85d4b8f9a4936c781470a",
+  "lf/camus_B.json (root-normalized)": "de634d8863b1ee4523ad0288a0d5fe56d29852ee669b70d561c4226158852bf8",
+  "lf/dataset_info.json (root-normalized)": "6a18084c857c78a5fc128c9e0ece220acf7d212ed4e3265473b1ff6cf24ee5c5",
+  "derived/warp_truth_val.json": "1f6e9a6b15bf92b557c5afa7a66e2208d24da8478e0fa267d7792ff616ec8720",
+  "derived/index_trainval.json": "95f019961a96767a2e713cd8fcf85b08268cb159a8fd6bb2d1859a4a64c4c3c4",
+  "seg_train.npz (arrays)": "cf927a61e8d7a87c5349530c6397935251c16c8688e3ef2391415f15bf09e75b",
+  "seg_val.npz (arrays)": "55bb52a13e72269b68943e6fd098d813413810151c8d23869093a4ca81bcbc70",
+  "img/*.png (pixels)": "3f2ba1417bd1423ea7374ec290ddd17d66dee81d30f4e6d6fdfca796e9831729",
+  "n_images": 2600
+ }
+}

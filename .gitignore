@@ -11,3 +11,16 @@ __pycache__/
 *.pth
 checkpoints/
 adapters/
+
+# Local check sheets and overlays (scripts/check_*.py; images of dataset frames)
+checks/
+
+# Build and test artifacts
+*.egg-info/
+.pytest_cache/
+
+# Session outputs (pipeline run directory on a GPU machine, fetched results)
+run/
+run_s1/
+run_s2/
+run_s2_rehearsal/

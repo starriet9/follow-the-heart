@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fth"
+version = "0.1.0"
+description = "follow-the-heart: box grounding and within-patient responsiveness on CAMUS echocardiography"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "scipy",
+    "nibabel",
+    "pillow",
+    "matplotlib",
+    "scikit-image",
+    "torch",
+    "torchvision",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,19 @@
+# GPU machine (session 1), installed by scripts/pipeline/00_setup.sh into a venv over the image's
+# CUDA torch/torchvision/torchaudio (kept by a constraints file). Pilot-tested combination:
+# LLaMA-Factory 0.9.5 + transformers 4.57.6 + peft 0.18.1 (LLaMA-Factory 0.9.5 requires
+# accelerate<=1.11.0, peft<=0.18.1, transformers 4.55-5.6 except 4.57.0).
+llamafactory==0.9.5
+transformers==4.57.6
+peft==0.18.1
+accelerate==1.11.0
+# repository dependencies, same versions as requirements.txt (prepared data must hash equal),
+# pillow included: 11.3.0 in both files (LLaMA-Factory 0.9.5 needs gradio, and gradio 5.50.0 needs
+# pillow<12; the prepared images depend on pillow's resize). The stage 02 hash check compares the
+# prepared images (decoded pixels) with scripts/pipeline/expected_prep_hashes.json.
+numpy==2.5.4
+scipy==1.18.1
+scikit-image==0.26.0
+pillow==11.3.0
+nibabel==5.5.0
+matplotlib==3.11.2
+pyyaml==6.0.3

@@ -1,0 +1,71 @@
+arm,measure,value,lo,hi,n_pairs_used,n_pairs_excluded_missing_box
+prior,area_change_truth_mean,0.3425,0.3128,0.3709,100,0
+prior,area_change_model_mean,0.0,0.0,0.0,100,0
+prior,area_change_ratio_of_means,0.0,0.0,0.0,100,0
+prior,area_change_spearman_with_truth,,,,100,0
+prior,width_shortening_truth_mean,0.2428,0.2193,0.2643,100,0
+prior,width_shortening_model_mean,0.0,0.0,0.0,100,0
+prior,width_shortening_ratio_of_means,0.0,0.0,0.0,100,0
+prior,bottom_excursion_mm_truth_mean,7.7554,6.9115,8.5747,100,0
+prior,bottom_excursion_mm_truth_sd,3.3153,,,100,0
+prior,bottom_excursion_mm_model_mean,0.0,0.0,0.0,100,0
+prior,bottom_excursion_mm_mae,7.7554,6.9115,8.5747,100,0
+prior,bottom_excursion_pearson_r,,,,100,0
+prior,patient_area_change_spearman_with_EF,,,,100,0
+prior,truth_patient_area_change_spearman_with_EF,0.9188,0.8413,0.9543,100,0
+zeroshot,area_change_truth_mean,not interpretable,,,100,0
+zeroshot,area_change_model_mean,not interpretable,,,100,0
+zeroshot,area_change_ratio_of_means,not interpretable,,,100,0
+zeroshot,area_change_spearman_with_truth,not interpretable,,,100,0
+zeroshot,width_shortening_truth_mean,not interpretable,,,100,0
+zeroshot,width_shortening_model_mean,not interpretable,,,100,0
+zeroshot,width_shortening_ratio_of_means,not interpretable,,,100,0
+zeroshot,bottom_excursion_mm_truth_mean,not interpretable,,,100,0
+zeroshot,bottom_excursion_mm_truth_sd,not interpretable,,,100,0
+zeroshot,bottom_excursion_mm_model_mean,not interpretable,,,100,0
+zeroshot,bottom_excursion_mm_mae,not interpretable,,,100,0
+zeroshot,bottom_excursion_pearson_r,not interpretable,,,100,0
+zeroshot,patient_area_change_spearman_with_EF,not interpretable,,,100,0
+zeroshot,truth_patient_area_change_spearman_with_EF,not interpretable,,,100,0
+lora_1ep,area_change_truth_mean,0.3425,0.3128,0.3709,100,0
+lora_1ep,area_change_model_mean,0.1628,0.1194,0.2012,100,0
+lora_1ep,area_change_ratio_of_means,0.4753,0.355,0.5827,100,0
+lora_1ep,area_change_spearman_with_truth,0.1958,-0.0449,0.4069,100,0
+lora_1ep,width_shortening_truth_mean,0.2428,0.2193,0.2643,100,0
+lora_1ep,width_shortening_model_mean,0.113,0.0826,0.1402,100,0
+lora_1ep,width_shortening_ratio_of_means,0.4653,0.3436,0.5772,100,0
+lora_1ep,bottom_excursion_mm_truth_mean,7.7554,6.9115,8.5747,100,0
+lora_1ep,bottom_excursion_mm_truth_sd,3.3153,,,100,0
+lora_1ep,bottom_excursion_mm_model_mean,4.8104,3.1835,6.192,100,0
+lora_1ep,bottom_excursion_mm_mae,4.7686,3.8001,5.9554,100,0
+lora_1ep,bottom_excursion_pearson_r,0.3092,0.1207,0.5657,100,0
+lora_1ep,patient_area_change_spearman_with_EF,0.3674,0.0831,0.6281,100,0
+lora_1ep,truth_patient_area_change_spearman_with_EF,0.9188,0.8413,0.9543,100,0
+lora_3ep,area_change_truth_mean,0.3425,0.3128,0.3709,100,0
+lora_3ep,area_change_model_mean,0.2657,0.2267,0.3034,100,0
+lora_3ep,area_change_ratio_of_means,0.7758,0.6702,0.8786,100,0
+lora_3ep,area_change_spearman_with_truth,0.388,0.1825,0.5547,100,0
+lora_3ep,width_shortening_truth_mean,0.2428,0.2193,0.2643,100,0
+lora_3ep,width_shortening_model_mean,0.1849,0.1596,0.2106,100,0
+lora_3ep,width_shortening_ratio_of_means,0.7614,0.6645,0.8748,100,0
+lora_3ep,bottom_excursion_mm_truth_mean,7.7554,6.9115,8.5747,100,0
+lora_3ep,bottom_excursion_mm_truth_sd,3.3153,,,100,0
+lora_3ep,bottom_excursion_mm_model_mean,6.7972,5.0514,8.3135,100,0
+lora_3ep,bottom_excursion_mm_mae,3.484,2.5291,4.7592,100,0
+lora_3ep,bottom_excursion_pearson_r,0.3837,0.2751,0.642,100,0
+lora_3ep,patient_area_change_spearman_with_EF,0.3995,0.1004,0.6435,100,0
+lora_3ep,truth_patient_area_change_spearman_with_EF,0.9188,0.8413,0.9543,100,0
+unet,area_change_truth_mean,0.3425,0.3128,0.3709,100,0
+unet,area_change_model_mean,0.3425,0.3118,0.3716,100,0
+unet,area_change_ratio_of_means,1.0,0.9545,1.0461,100,0
+unet,area_change_spearman_with_truth,0.8201,0.7115,0.8934,100,0
+unet,width_shortening_truth_mean,0.2428,0.2193,0.2643,100,0
+unet,width_shortening_model_mean,0.2411,0.2176,0.2649,100,0
+unet,width_shortening_ratio_of_means,0.9929,0.9256,1.0535,100,0
+unet,bottom_excursion_mm_truth_mean,7.7554,6.9115,8.5747,100,0
+unet,bottom_excursion_mm_truth_sd,3.3153,,,100,0
+unet,bottom_excursion_mm_model_mean,8.0963,7.2339,8.9147,100,0
+unet,bottom_excursion_mm_mae,1.1006,0.9367,1.2826,100,0
+unet,bottom_excursion_pearson_r,0.9122,0.8656,0.9432,100,0
+unet,patient_area_change_spearman_with_EF,0.797,0.6499,0.8914,100,0
+unet,truth_patient_area_change_spearman_with_EF,0.9188,0.8413,0.9543,100,0

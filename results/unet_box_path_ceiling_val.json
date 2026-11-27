@@ -1,0 +1,60 @@
+{
+ "split": "val",
+ "path": "reference mask -> 288x384 (nearest) -> original size (nearest) -> boxes (largest component / wall construction)",
+ "clean": {
+  "lv": {
+   "n": 200,
+   "mean_iou": 0.9926896978305808,
+   "min_iou": 0.9754866618601294,
+   "frac_iou_ge_0.95": 1.0,
+   "not_constructed": 0
+  },
+  "la": {
+   "n": 200,
+   "mean_iou": 0.9909155665334103,
+   "min_iou": 0.9616829451540206,
+   "frac_iou_ge_0.95": 1.0,
+   "not_constructed": 0
+  },
+  "wall_l": {
+   "n": 200,
+   "mean_iou": 0.9677511784326492,
+   "min_iou": 0.8812555522653226,
+   "frac_iou_ge_0.95": 0.82,
+   "not_constructed": 0
+  },
+  "wall_r": {
+   "n": 200,
+   "mean_iou": 0.9624701898326975,
+   "min_iou": 0.8584015103838888,
+   "frac_iou_ge_0.95": 0.725,
+   "not_constructed": 0
+  }
+ },
+ "warped_chamber": {
+  "warp_lv_110": {
+   "n": 200,
+   "mean_iou": 0.9924741142944362,
+   "min_iou": 0.9691634439242828,
+   "frac_iou_ge_0.95": 1.0
+  },
+  "warp_la_110": {
+   "n": 200,
+   "mean_iou": 0.9903706163464614,
+   "min_iou": 0.9554294975688812,
+   "frac_iou_ge_0.95": 1.0
+  },
+  "warp_lv_090": {
+   "n": 200,
+   "mean_iou": 0.9904308690155247,
+   "min_iou": 0.9636711281070747,
+   "frac_iou_ge_0.95": 1.0
+  },
+  "warp_la_090": {
+   "n": 200,
+   "mean_iou": 0.9875639680448571,
+   "min_iou": 0.9467018469656994,
+   "frac_iou_ge_0.95": 0.99
+  }
+ }
+}

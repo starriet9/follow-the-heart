@@ -1,0 +1,15 @@
+{
+ "main_epochs": 6,
+ "other_epochs": 3,
+ "rule": "main = 6 epochs unless the validation mean IoU pooled over LV and LA of VLM-A seed 0 at epoch 6 is lower than at epoch 3 by more than 0.01",
+ "inputs": {
+  "split": "val",
+  "n_frame_structures": 400,
+  "pooled_mean_iou_ep3": 0.7522676005456126,
+  "pooled_mean_iou_ep6": 0.7661524509491694,
+  "ep6_minus_ep3": 0.013884850403556803,
+  "margin": 0.01,
+  "ep3_file": "vlm_a_ep3_val.jsonl",
+  "ep6_file": "vlm_a_ep6_val.jsonl"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "septum_side_A4C": {
+  "n_frames": 450,
+  "frames": "train+val A4C ED",
+  "band_px_beyond_epicardium": [
+   10,
+   40
+  ],
+  "median_intensity_outside_wall": {
+   "wall_l": {
+    "mean_over_frames": 64.29555555555555,
+    "median_over_frames": 61.0
+   },
+   "wall_r": {
+    "mean_over_frames": 92.79683377308707,
+    "median_over_frames": 91.0
+   }
+  },
+  "mean_fraction_of_band_inside_sector": {
+   "wall_l": 0.9850723434306663,
+   "wall_r": 0.4172205610878018
+  },
+  "n_frames_both_bands_in_sector": 379,
+  "fraction_left_band_darker": 0.8443271767810027,
+  "fraction_right_band_darker": 0.14775725593667546,
+  "rv_adjacent_vote_with_sector_edge_rule": {
+   "wall_l": 0.9311111111111111,
+   "wall_r": 0.06888888888888889,
+   "undecided": 0.0
+  },
+  "fraction_lv_centroid_right_of_sector_center": 0.8977777777777778,
+  "conclusion_side_to_struct_4CH": {
+   "wall_l": "septum",
+   "wall_r": "lateral"
+  }
+ },
+ "half_sequence_direction": {
+  "n_sequences": 900,
+  "n_cfg_ES_before_ED": 19,
+  "cfg_ES_before_ED_by_view": {
+   "2CH": 1,
+   "4CH": 18
+  },
+  "n_area_ED_gt_area_ES": 899,
+  "violations": [
+   {
+    "pid": "patient0185",
+    "view": "2CH",
+    "area_ed": 15211,
+    "area_es": 21785
+   }
+  ],
+  "n_ED_index_is_max_LV_area": 899,
+  "n_ES_index_is_min_LV_area": 899,
+  "n_ED_ES_are_endpoints": 900,
+  "n_T_equals_cfg_NbFrame": 900,
+  "lv_dice_seq_EDidx_vs_ED_gt": {
+   "min": 0.8212307110234305,
+   "mean": 0.9979808480717381
+  },
+  "lv_dice_seq_ESidx_vs_ES_gt": {
+   "min": 0.8218889339278476,
+   "mean": 0.9979472348836048
+  },
+  "n_EDidx_closer_to_ED_gt_than_ES_gt": 899,
+  "n_ESidx_closer_to_ES_gt_than_ED_gt": 899
+ },
+ "side_to_struct": {
+  "4CH": {
+   "wall_l": "septum",
+   "wall_r": "lateral"
+  },
+  "2CH": {
+   "wall_l": "inferior",
+   "wall_r": "anterior"
+  }
+ },
+ "note_2CH": "A2C side assignment is an assumption (standard display relation), not checked from the data."
+}

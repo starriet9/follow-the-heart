@@ -1,0 +1,118 @@
+{
+ "n_frames": 1800,
+ "frames": "train+val, ED+ES, 2CH+4CH",
+ "criterion_a": {
+  "rule": "both segments exist (>=50 px) in >= 98% of frames",
+  "value": 1.0,
+  "n_both": 1800,
+  "pass": true
+ },
+ "criterion_b": {
+  "rule": "reference wall box center on myocardial mask for >= 95% of wall boxes",
+  "value": 1.0,
+  "n_boxes": 3600,
+  "n_center_on_mask": 3600,
+  "pass": true
+ },
+ "criterion_c": {
+  "rule": "human review of overlays",
+  "pass": true,
+  "date": "2026-11-25",
+  "n_overlays": "20 random + 5 lowest-scoring",
+  "rejected": 0,
+  "reviewer": "the author (not a cardiologist)",
+  "note": "recorded from the author's review; see PRESPEC.md section 7"
+ },
+ "per_view_side": {
+  "2CH/wall_l(inferior)": {
+   "n_frames": 900,
+   "existence_rate": 1.0,
+   "center_on_mask_rate": 1.0,
+   "frac_box_on_mask_mean": 0.8612881476723547,
+   "frac_box_on_mask_p05": 0.6945666940326751,
+   "median_box_w_vlm_px": 62.1283422459893,
+   "median_box_h_vlm_px": 84.57621630316571,
+   "n_multi_component_fixed": 0,
+   "median_segment_px": 4428.5,
+   "min_segment_px": 2264,
+   "frac_box_outside_sector_mean": 0.006333576468839216,
+   "frac_box_outside_sector_p95": 0.020931793770139616,
+   "rate_box_outside_sector_gt_10pct": 0.015555555555555555,
+   "half_wall_center_on_mask_rate": 0.9344444444444444
+  },
+  "2CH/wall_r(anterior)": {
+   "n_frames": 900,
+   "existence_rate": 1.0,
+   "center_on_mask_rate": 1.0,
+   "frac_box_on_mask_mean": 0.7423786944732395,
+   "frac_box_on_mask_p05": 0.5878442690221343,
+   "median_box_w_vlm_px": 67.19900753761888,
+   "median_box_h_vlm_px": 79.33333333333334,
+   "n_multi_component_fixed": 2,
+   "median_segment_px": 3891.0,
+   "min_segment_px": 1912,
+   "frac_box_outside_sector_mean": 0.08665482454681157,
+   "frac_box_outside_sector_p95": 0.39187073126702726,
+   "rate_box_outside_sector_gt_10pct": 0.28888888888888886,
+   "half_wall_center_on_mask_rate": 0.9655555555555555
+  },
+  "4CH/wall_l(septum)": {
+   "n_frames": 900,
+   "existence_rate": 1.0,
+   "center_on_mask_rate": 1.0,
+   "frac_box_on_mask_mean": 0.832798059049796,
+   "frac_box_on_mask_p05": 0.6535159632034632,
+   "median_box_w_vlm_px": 48.888888888888886,
+   "median_box_h_vlm_px": 77.5846353004196,
+   "n_multi_component_fixed": 0,
+   "median_segment_px": 3277.5,
+   "min_segment_px": 1728,
+   "frac_box_outside_sector_mean": 0.00022226446500329405,
+   "frac_box_outside_sector_p95": 0.0,
+   "rate_box_outside_sector_gt_10pct": 0.0,
+   "half_wall_center_on_mask_rate": 0.9466666666666667
+  },
+  "4CH/wall_r(lateral)": {
+   "n_frames": 900,
+   "existence_rate": 1.0,
+   "center_on_mask_rate": 1.0,
+   "frac_box_on_mask_mean": 0.7073846250432159,
+   "frac_box_on_mask_p05": 0.555350051264525,
+   "median_box_w_vlm_px": 58.334916800130316,
+   "median_box_h_vlm_px": 75.1381740438673,
+   "n_multi_component_fixed": 1,
+   "median_segment_px": 3221.5,
+   "min_segment_px": 1810,
+   "frac_box_outside_sector_mean": 0.06679271894854467,
+   "frac_box_outside_sector_p95": 0.31744144106506234,
+   "rate_box_outside_sector_gt_10pct": 0.25,
+   "half_wall_center_on_mask_rate": 0.9222222222222223
+  }
+ },
+ "base_midpoint": {
+  "n_fallback": 0,
+  "fallback_types": [
+   "None"
+  ],
+  "k_used_counts": {
+   "1": 1800
+  }
+ },
+ "n_multi_component_fixed_total": 3,
+ "multi_component_cases": [
+  "patient0124 2CH ES wall_r",
+  "patient0170 4CH ES wall_r",
+  "patient0183 2CH ES wall_r"
+ ],
+ "side_to_struct": {
+  "4CH": {
+   "wall_l": "septum",
+   "wall_r": "lateral"
+  },
+  "2CH": {
+   "wall_l": "inferior",
+   "wall_r": "anterior"
+  }
+ },
+ "auto_criteria_pass": true
+}

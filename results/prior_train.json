@@ -1,0 +1,214 @@
+{
+ "prior_normalized_boxes_train": {
+  "2CH/lv": [
+   0.4010889292196007,
+   0.20880777167292347,
+   0.6425141242937853,
+   0.6848341232227488
+  ],
+  "2CH/la": [
+   0.45266644746507345,
+   0.6454611972723432,
+   0.6832433284075105,
+   0.9518304431599229
+  ],
+  "2CH/myo": [
+   0.3129892025465921,
+   0.12114989733059549,
+   0.7241962774957699,
+   0.7422907488986784
+  ],
+  "2CH/wall_l": [
+   0.3194192377495463,
+   0.3839835728952772,
+   0.43174603174603177,
+   0.5712593094109681
+  ],
+  "2CH/wall_r": [
+   0.5902797073261091,
+   0.3068181818181818,
+   0.7110243055555556,
+   0.4759713094201177
+  ],
+  "4CH/lv": [
+   0.4152542372881356,
+   0.2132701421800948,
+   0.6567796610169492,
+   0.6830950962874727
+  ],
+  "4CH/la": [
+   0.4294698659986169,
+   0.6566874805120047,
+   0.6585450300728078,
+   0.9782411425866014
+  ],
+  "4CH/myo": [
+   0.35079365079365077,
+   0.13215859030837004,
+   0.7269458787531077,
+   0.7234652694186787
+  ],
+  "4CH/wall_l": [
+   0.3542600896860987,
+   0.3852739726027397,
+   0.44433572515764297,
+   0.5564392144474279
+  ],
+  "4CH/wall_r": [
+   0.6122307942870726,
+   0.32854209445585214,
+   0.7166842847075405,
+   0.4887063655030801
+  ]
+ },
+ "n_train_boxes_used": {
+  "2CH/lv": 800,
+  "2CH/la": 800,
+  "2CH/myo": 800,
+  "2CH/wall_l": 800,
+  "2CH/wall_r": 800,
+  "4CH/lv": 800,
+  "4CH/la": 800,
+  "4CH/myo": 800,
+  "4CH/wall_l": 800,
+  "4CH/wall_r": 800
+ },
+ "val_summary": {
+  "lv": {
+   "n": 200,
+   "n_ref_missing": 0,
+   "mean_iou": 0.5621529462813437,
+   "recall50": 0.625,
+   "recall75": 0.105
+  },
+  "lv/2CH": {
+   "n": 100,
+   "n_ref_missing": 0,
+   "mean_iou": 0.5541382645018954,
+   "recall50": 0.61,
+   "recall75": 0.1
+  },
+  "lv/4CH": {
+   "n": 100,
+   "n_ref_missing": 0,
+   "mean_iou": 0.5701676280607921,
+   "recall50": 0.64,
+   "recall75": 0.11
+  },
+  "la": {
+   "n": 200,
+   "n_ref_missing": 0,
+   "mean_iou": 0.40792316354474506,
+   "recall50": 0.315,
+   "recall75": 0.03
+  },
+  "la/2CH": {
+   "n": 100,
+   "n_ref_missing": 0,
+   "mean_iou": 0.37280680032484625,
+   "recall50": 0.24,
+   "recall75": 0.04
+  },
+  "la/4CH": {
+   "n": 100,
+   "n_ref_missing": 0,
+   "mean_iou": 0.44303952676464375,
+   "recall50": 0.39,
+   "recall75": 0.02
+  },
+  "myo": {
+   "n": 200,
+   "n_ref_missing": 0,
+   "mean_iou": 0.6598112701588039,
+   "recall50": 0.89,
+   "recall75": 0.285,
+   "center_in_myo_mask": 0.035,
+   "mean_frac_box_on_myo_mask": 0.3362394628232422
+  },
+  "myo/2CH": {
+   "n": 100,
+   "n_ref_missing": 0,
+   "mean_iou": 0.6671539610764978,
+   "recall50": 0.88,
+   "recall75": 0.34,
+   "center_in_myo_mask": 0.05,
+   "mean_frac_box_on_myo_mask": 0.3573544786126125
+  },
+  "myo/4CH": {
+   "n": 100,
+   "n_ref_missing": 0,
+   "mean_iou": 0.6524685792411098,
+   "recall50": 0.9,
+   "recall75": 0.23,
+   "center_in_myo_mask": 0.02,
+   "mean_frac_box_on_myo_mask": 0.31512444703387194
+  },
+  "wall_l": {
+   "n": 200,
+   "n_ref_missing": 0,
+   "mean_iou": 0.28144678818648666,
+   "recall50": 0.195,
+   "recall75": 0.02,
+   "center_in_myo_mask": 0.575,
+   "mean_frac_box_on_myo_mask": 0.5110692541806118
+  },
+  "wall_l/2CH": {
+   "n": 100,
+   "n_ref_missing": 0,
+   "mean_iou": 0.2975630056216044,
+   "recall50": 0.22,
+   "recall75": 0.01,
+   "center_in_myo_mask": 0.6,
+   "mean_frac_box_on_myo_mask": 0.5437605129816212
+  },
+  "wall_l/4CH": {
+   "n": 100,
+   "n_ref_missing": 0,
+   "mean_iou": 0.2653305707513689,
+   "recall50": 0.17,
+   "recall75": 0.03,
+   "center_in_myo_mask": 0.55,
+   "mean_frac_box_on_myo_mask": 0.47837799537960235
+  },
+  "wall_r": {
+   "n": 200,
+   "n_ref_missing": 0,
+   "mean_iou": 0.2948928875580247,
+   "recall50": 0.175,
+   "recall75": 0.025,
+   "center_in_myo_mask": 0.645,
+   "mean_frac_box_on_myo_mask": 0.546970531239283
+  },
+  "wall_r/2CH": {
+   "n": 100,
+   "n_ref_missing": 0,
+   "mean_iou": 0.30150677800613995,
+   "recall50": 0.17,
+   "recall75": 0.03,
+   "center_in_myo_mask": 0.66,
+   "mean_frac_box_on_myo_mask": 0.5594711452785073
+  },
+  "wall_r/4CH": {
+   "n": 100,
+   "n_ref_missing": 0,
+   "mean_iou": 0.28827899710990945,
+   "recall50": 0.18,
+   "recall75": 0.02,
+   "center_in_myo_mask": 0.63,
+   "mean_frac_box_on_myo_mask": 0.5344699172000584
+  }
+ },
+ "side_to_struct": {
+  "4CH": {
+   "wall_l": "septum",
+   "wall_r": "lateral"
+  },
+  "2CH": {
+   "wall_l": "inferior",
+   "wall_r": "anterior"
+  }
+ },
+ "n_train_frames": 1600,
+ "n_val_frames": 200,
+ "definition": "per-coordinate median of normalized training boxes, ED+ES pooled, per view x structure"
+}

@@ -1,0 +1,31 @@
+# Arm table shared by session-2 inference (42), the test analysis (50) and the validation
+# analysis (35). Tab-separated: arm, kind, weights (relative to run/weights; - for the base
+# model), validation prediction stem of session 1 (<stem>_val.jsonl), clip inference (yes;
+# 'main' = only the arm at the main training length of results/main_recipe.json; no),
+# test inference (yes/no/optional; epochs 1, 2, 4, 5 are validation-only: the dose curve;
+# 'optional' = only if its weights were trained and listed at the freeze: the labeling detector
+# of the label-source experiment and the second seed of the vision-tower recipe).
+zeroshot	zeroshot	-	zeroshot	yes	yes
+vlm_a_ep1	vlm	vlm/vlm_a_seed0/checkpoint-400	vlm_a_ep1	no	no
+vlm_a_ep2	vlm	vlm/vlm_a_seed0/checkpoint-800	vlm_a_ep2	no	no
+vlm_a_ep3	vlm	vlm/vlm_a_seed0/checkpoint-1200	vlm_a_ep3	main	yes
+vlm_a_ep4	vlm	vlm/vlm_a_seed0_s2/checkpoint-400	vlm_a_ep4	no	no
+vlm_a_ep5	vlm	vlm/vlm_a_seed0_s2/checkpoint-800	vlm_a_ep5	no	no
+vlm_a_ep6	vlm	vlm/vlm_a_seed0_s2/checkpoint-1200	vlm_a_ep6	main	yes
+vlm_a_seed1_ep3	vlm	vlm/vlm_a_seed1/checkpoint-1200	vlm_a_seed1_ep3	no	yes
+vlm_a_seed1_ep6	vlm	vlm/vlm_a_seed1_s2/checkpoint-1200	vlm_a_seed1_ep6	no	yes
+vlm_a_vt_ep3	vlm	vlm/vlm_a_vt/checkpoint-1200	vlm_a_vt_ep3	main	yes
+vlm_a_vt_ep6	vlm	vlm/vlm_a_vt_s2/checkpoint-1200	vlm_a_vt_ep6	main	yes
+vlm_a_vt_seed1_ep3	vlm	vlm/vlm_a_vt_seed1/checkpoint-1200	vlm_a_vt_seed1_ep3	no	optional
+vlm_a_vt_seed1_ep6	vlm	vlm/vlm_a_vt_seed1_s2/checkpoint-1200	vlm_a_vt_seed1_ep6	no	optional
+vlm_b_ep3	vlm	vlm/vlm_b/checkpoint-1200	vlm_b_ep3	no	yes
+vlm_b_ep6	vlm	vlm/vlm_b_s2/checkpoint-1200	vlm_b_ep6	no	yes
+vlm_c_ep3	vlm	vlm/vlm_c/checkpoint-1200	vlm_c_ep3	no	yes
+vlm_c_ep6	vlm	vlm/vlm_c_s2/checkpoint-1200	vlm_c_ep6	no	yes
+detector	det	det_A_seed0/model_last.pt	det_A_seed0	yes	yes
+detector_seed1	det	det_A_seed1/model_last.pt	det_A_seed1	no	yes
+detector_seed2	det	det_A_seed2/model_last.pt	det_A_seed2	no	yes
+unet	unet	unet_seed0/model_last.pt	unet_seed0	yes	yes
+unet_seed1	unet	unet_seed1/model_last.pt	unet_seed1	no	yes
+unet_seed2	unet	unet_seed2/model_last.pt	unet_seed2	no	yes
+detector_b100	det	det_B100_seed0/model_last.pt	det_B100_seed0	no	optional

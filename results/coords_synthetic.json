@@ -1,0 +1,89 @@
+{
+ "n": 48,
+ "status": {
+  "box": 48
+ },
+ "parse_rate": 1.0,
+ "conventions": {
+  "model_input_px": {
+   "median_iou": 0.9556154071510641,
+   "mean_iou": 0.9332920808440432,
+   "share_iou_ge_0.5": 1.0
+  },
+  "original_px": {
+   "median_iou": 0.2232487362120673,
+   "mean_iou": 0.28076053239034177,
+   "share_iou_ge_0.5": 0.20833333333333334
+  },
+  "norm_1000": {
+   "median_iou": 0.0,
+   "mean_iou": 0.017396610289387614,
+   "share_iou_ge_0.5": 0.0
+  },
+  "norm_1": {
+   "median_iou": 0.0,
+   "mean_iou": 0.0,
+   "share_iou_ge_0.5": 0.0
+  }
+ },
+ "best_convention": "model_input_px",
+ "best_is_model_input_px": true,
+ "sizes": [
+  [
+   504,
+   560,
+   387,
+   422
+  ],
+  [
+   560,
+   336,
+   673,
+   390
+  ],
+  [
+   560,
+   364,
+   719,
+   454
+  ],
+  [
+   560,
+   392,
+   732,
+   519
+  ],
+  [
+   560,
+   448,
+   630,
+   519
+  ],
+  [
+   560,
+   476,
+   590,
+   487
+  ],
+  [
+   560,
+   504,
+   482,
+   422
+  ],
+  [
+   560,
+   532,
+   417,
+   390
+  ],
+  [
+   560,
+   560,
+   355,
+   357
+  ]
+ ],
+ "prompt": "This is a synthetic test image. Locate the bright white rectangle. If you can locate it, answer with JSON {\"present\": true, \"bbox_2d\": [x1, y1, x2, y2]} giving exactly one bounding box in pixel coordinates of this image. If you cannot locate it, answer {\"present\": false}.",
+ "note": "boxes of the zero-shot arm are read as model-input pixels; this check tells whether that is the base model's convention at the study's input sizes"
+}

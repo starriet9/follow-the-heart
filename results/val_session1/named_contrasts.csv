@@ -1,0 +1,50 @@
+label,contrast,struct,metric,role,condition,est,lo,hi
+precondition L: VLM-A (main) minus prior,vlm_a_ep6-prior,lv,mean_iou,precondition,holds,0.2471,0.2209,0.2752
+P1: U-Net - VLM-A (main),unet-vlm_a_ep6,lv,r_sys_centered,primary,reported only if L holds,0.2283,0.1064,0.3545
+P1: U-Net - VLM-A (main),unet-vlm_a_ep6,lv,mean_iou,named secondary,reported only if L holds,0.0788,0.067,0.0907
+P1: U-Net - VLM-A (main),unet-vlm_a_ep6,lv,r_sys_uncentered,named secondary,reported only if L holds,0.1724,0.0935,0.2524
+P1: U-Net - VLM-A (main),unet-vlm_a_ep6,lv,r_warp_110,named secondary,reported only if L holds,0.279,0.1742,0.3964
+P1: U-Net - VLM-A (main),unet-vlm_a_ep6,lv,r_warp_090,sensitivity (warp 0.90),reported only if L holds,0.3748,0.2872,0.4577
+P1: U-Net - VLM-A (main),unet-vlm_a_ep6,la,r_sys_centered,named secondary (left atrium),reported only if L holds,-0.0064,-0.1563,0.1604
+P1: U-Net - VLM-A (main),unet-vlm_a_ep6,la,mean_iou,named secondary (left atrium),reported only if L holds,0.1329,0.1128,0.1552
+P2: detector - VLM-A (main),detector-vlm_a_ep6,lv,r_sys_centered,primary,reported only if L holds,0.1352,-0.0502,0.2871
+P2: detector - VLM-A (main),detector-vlm_a_ep6,lv,mean_iou,named secondary,reported only if L holds,0.076,0.0626,0.0889
+P2: detector - VLM-A (main),detector-vlm_a_ep6,lv,r_sys_uncentered,named secondary,reported only if L holds,0.1092,0.0023,0.2032
+P2: detector - VLM-A (main),detector-vlm_a_ep6,lv,r_warp_110,named secondary,reported only if L holds,0.1786,0.0707,0.2937
+P2: detector - VLM-A (main),detector-vlm_a_ep6,lv,r_warp_090,sensitivity (warp 0.90),reported only if L holds,0.3409,0.2591,0.4235
+P2: detector - VLM-A (main),detector-vlm_a_ep6,la,r_sys_centered,named secondary (left atrium),reported only if L holds,-0.084,-0.2481,0.082
+P2: detector - VLM-A (main),detector-vlm_a_ep6,la,mean_iou,named secondary (left atrium),reported only if L holds,0.1257,0.106,0.1477
+U-Net - detector,unet-detector,lv,r_sys_centered,named secondary,,0.093,-0.0677,0.3479
+U-Net - detector,unet-detector,lv,mean_iou,named secondary,,0.0028,-0.0045,0.0101
+VLM-A epoch 6 - epoch 3,vlm_a_ep6-vlm_a_ep3,lv,r_sys_centered,named secondary,,0.045,-0.0564,0.1588
+VLM-A epoch 6 - epoch 3,vlm_a_ep6-vlm_a_ep3,lv,mean_iou,named secondary,,0.0068,-0.0008,0.0144
+vision-tower arm - VLM-A (main),vlm_a_vt_ep6-vlm_a_ep6,lv,r_sys_centered,named secondary,,0.2269,0.1013,0.3403
+vision-tower arm - VLM-A (main),vlm_a_vt_ep6-vlm_a_ep6,lv,mean_iou,named secondary,,0.0651,0.0544,0.0759
+U-Net - vision-tower arm (main),unet-vlm_a_vt_ep6,lv,r_sys_centered,named secondary,,0.0014,-0.1052,0.1054
+U-Net - vision-tower arm (main),unet-vlm_a_vt_ep6,lv,mean_iou,named secondary,,0.0138,0.0052,0.0229
+detector - vision-tower arm (main),detector-vlm_a_vt_ep6,lv,r_sys_centered,named secondary,,-0.0917,-0.3014,0.0887
+detector - vision-tower arm (main),detector-vlm_a_vt_ep6,lv,mean_iou,named secondary,,0.011,0.0021,0.0199
+vision-tower arm seed 1 - VLM-A (main),vlm_a_vt_seed1_ep6-vlm_a_ep6,lv,r_sys_centered,named secondary,,0.2569,0.1277,0.3724
+vision-tower arm seed 1 - VLM-A (main),vlm_a_vt_seed1_ep6-vlm_a_ep6,lv,mean_iou,named secondary,,0.0689,0.0575,0.0801
+"P1, seed 1 VLM vs seed-0 U-Net",unet-vlm_a_seed1_ep6,lv,r_sys_centered,named secondary,reported only if L holds,0.2874,0.1528,0.4274
+"P2, seed 1 VLM vs seed-0 detector",detector-vlm_a_seed1_ep6,lv,r_sys_centered,named secondary,reported only if L holds,0.1943,-0.0083,0.3674
+"P1, seed 1 VLM vs seed-1 U-Net",unet_seed1-vlm_a_seed1_ep6,lv,r_sys_centered,named secondary,reported only if L holds,0.342,0.2038,0.4836
+"P2, seed 1 VLM vs seed-1 detector",detector_seed1-vlm_a_seed1_ep6,lv,r_sys_centered,named secondary,reported only if L holds,0.1581,-0.0555,0.3372
+"P1, other length",unet-vlm_a_ep3,lv,r_sys_centered,named secondary,reported only if L holds,0.2733,0.1225,0.4231
+"P2, other length",detector-vlm_a_ep3,lv,r_sys_centered,named secondary,reported only if L holds,0.1803,-0.0439,0.3699
+label source: VLM-C - VLM-B (main),vlm_c_ep6-vlm_b_ep6,lv,r_sys_centered,named secondary,,0.1084,-0.0341,0.2521
+label source: VLM-C - VLM-B (main),vlm_c_ep6-vlm_b_ep6,lv,mean_iou,named secondary,,0.0883,0.0732,0.105
+label source: VLM-A - VLM-C (main),vlm_a_ep6-vlm_c_ep6,lv,r_sys_centered,named secondary,,0.0697,-0.0286,0.1646
+label source: VLM-A - VLM-C (main),vlm_a_ep6-vlm_c_ep6,lv,mean_iou,named secondary,,-0.0082,-0.016,0.0002
+"P1, U-Net seed 1 - VLM-A (main)",unet_seed1-vlm_a_ep6,lv,r_sys_centered,named secondary (comparator seed),reported only if L holds,0.2829,0.1653,0.4065
+"P1, U-Net seed 2 - VLM-A (main)",unet_seed2-vlm_a_ep6,lv,r_sys_centered,named secondary (comparator seed),reported only if L holds,0.2658,0.1345,0.3998
+"P2, detector seed 1 - VLM-A (main)",detector_seed1-vlm_a_ep6,lv,r_sys_centered,named secondary (comparator seed),reported only if L holds,0.099,-0.0939,0.2497
+"P2, detector seed 2 - VLM-A (main)",detector_seed2-vlm_a_ep6,lv,r_sys_centered,named secondary (comparator seed),reported only if L holds,0.2304,0.1291,0.3369
+"P1, mean of the three U-Net seeds - VLM-A (main)",mean(unet+unet_seed1+unet_seed2)-vlm_a_ep6,lv,r_sys_centered,named secondary (comparator seed),reported only if L holds,0.259,0.1391,0.3846
+"P2, mean of the three detector seeds - VLM-A (main)",mean(detector+detector_seed1+detector_seed2)-vlm_a_ep6,lv,r_sys_centered,named secondary (comparator seed),reported only if L holds,0.1549,0.0244,0.2708
+vision-tower seeds mean - VLM-A seeds mean (main),mean(vlm_a_vt_ep6+vlm_a_vt_seed1_ep6)-mean(vlm_a_ep6+vlm_a_seed1_ep6),lv,r_sys_centered,named secondary (vision-tower seeds),,0.2714,0.1607,0.3641
+U-Net - vision-tower seeds mean (main),unet-mean(vlm_a_vt_ep6+vlm_a_vt_seed1_ep6),lv,r_sys_centered,named secondary (vision-tower seeds),,-0.0136,-0.1193,0.0862
+P1 leaving out one patient: minimum (without patient0297),unet-vlm_a_ep6,lv,r_sys_centered,named secondary (leave one patient out),reported only if L holds,0.1868,,
+P1 leaving out one patient: maximum (without patient0280),unet-vlm_a_ep6,lv,r_sys_centered,named secondary (leave one patient out),reported only if L holds,0.2467,,
+P2 leaving out one patient: minimum (without patient0291),detector-vlm_a_ep6,lv,r_sys_centered,named secondary (leave one patient out),reported only if L holds,0.113,,
+P2 leaving out one patient: maximum (without patient0297),detector-vlm_a_ep6,lv,r_sys_centered,named secondary (leave one patient out),reported only if L holds,0.2094,,
