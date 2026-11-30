@@ -1,0 +1,802 @@
+diff --git a/configs/lf/vlm_a_vt_fold0.yaml b/configs/lf/vlm_a_vt_fold0.yaml
+new file mode 100644
+index 0000000..6245088
+--- /dev/null
++++ b/configs/lf/vlm_a_vt_fold0.yaml
+@@ -0,0 +1,51 @@
++# LLaMA-Factory 0.9.5 LoRA SFT config: vlm_a_vt_fold0, cross-validation fold: the 320 training patients outside fold0, seed 0; LoRA also on the vision tower (projector frozen); stage 1: epochs 1-3 from the base model; 960 steps, an adapter every 320 steps (one epoch).
++# Written by scripts/pipeline/make_lf_configs.py from scripts/pipeline/lf_runs.py; checked by
++# scripts/pipeline/check_lf_config.py. Paths are relative to the repository root and are
++# overridden on the command line by scripts/pipeline/20_train_vlm.sh.
++### model
++model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
++trust_remote_code: true
++# images are 560 px on the long side, multiples of 28 (<= 313,600 px): never resized
++image_max_pixels: 1254400
++image_min_pixels: 3136
++
++### method
++stage: sft
++do_train: true
++finetuning_type: lora
++lora_rank: 16
++lora_alpha: 32
++lora_dropout: 0.0
++lora_target: all
++freeze_vision_tower: false
++freeze_multi_modal_projector: true
++
++### dataset
++dataset: camus_A_fold0
++dataset_dir: data/prep/lf
++template: qwen2_vl
++cutoff_len: 2048
++overwrite_cache: false
++preprocessing_num_workers: 16
++preprocessing_batch_size: 50
++dataloader_num_workers: 4
++
++### output
++output_dir: run/vlm/vlm_a_vt_fold0
++logging_steps: 10
++save_strategy: steps
++save_steps: 320
++save_only_model: true
++overwrite_output_dir: true
++report_to: none
++
++### train
++per_device_train_batch_size: 4
++gradient_accumulation_steps: 4
++learning_rate: 1.0e-4
++num_train_epochs: 3.0
++max_steps: 960
++lr_scheduler_type: cosine
++warmup_ratio: 0.1
++bf16: true
++seed: 0
+diff --git a/configs/lf/vlm_a_vt_fold0_s2.yaml b/configs/lf/vlm_a_vt_fold0_s2.yaml
+new file mode 100644
+index 0000000..c7bc1d6
+--- /dev/null
++++ b/configs/lf/vlm_a_vt_fold0_s2.yaml
+@@ -0,0 +1,53 @@
++# LLaMA-Factory 0.9.5 LoRA SFT config: vlm_a_vt_fold0, cross-validation fold: the 320 training patients outside fold0, seed 0; LoRA also on the vision tower (projector frozen); stage 2: epochs 4-6 from the stage-1 final adapter, fresh optimizer, second cosine cycle; 960 steps, an adapter every 320 steps (one epoch).
++# Written by scripts/pipeline/make_lf_configs.py from scripts/pipeline/lf_runs.py; checked by
++# scripts/pipeline/check_lf_config.py. Paths are relative to the repository root and are
++# overridden on the command line by scripts/pipeline/20_train_vlm.sh.
++### model
++model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
++trust_remote_code: true
++# images are 560 px on the long side, multiples of 28 (<= 313,600 px): never resized
++image_max_pixels: 1254400
++image_min_pixels: 3136
++# continue training this adapter (overridden on the command line)
++adapter_name_or_path: run/vlm/vlm_a_vt_fold0/checkpoint-960
++
++### method
++stage: sft
++do_train: true
++finetuning_type: lora
++lora_rank: 16
++lora_alpha: 32
++lora_dropout: 0.0
++lora_target: all
++freeze_vision_tower: false
++freeze_multi_modal_projector: true
++
++### dataset
++dataset: camus_A_fold0
++dataset_dir: data/prep/lf
++template: qwen2_vl
++cutoff_len: 2048
++overwrite_cache: false
++preprocessing_num_workers: 16
++preprocessing_batch_size: 50
++dataloader_num_workers: 4
++
++### output
++output_dir: run/vlm/vlm_a_vt_fold0_s2
++logging_steps: 10
++save_strategy: steps
++save_steps: 320
++save_only_model: true
++overwrite_output_dir: true
++report_to: none
++
++### train
++per_device_train_batch_size: 4
++gradient_accumulation_steps: 4
++learning_rate: 1.0e-4
++num_train_epochs: 3.0
++max_steps: 960
++lr_scheduler_type: cosine
++warmup_ratio: 0.1
++bf16: true
++seed: 0
+diff --git a/configs/lf/vlm_a_vt_fold1.yaml b/configs/lf/vlm_a_vt_fold1.yaml
+new file mode 100644
+index 0000000..7a48254
+--- /dev/null
++++ b/configs/lf/vlm_a_vt_fold1.yaml
+@@ -0,0 +1,51 @@
++# LLaMA-Factory 0.9.5 LoRA SFT config: vlm_a_vt_fold1, cross-validation fold: the 320 training patients outside fold1, seed 0; LoRA also on the vision tower (projector frozen); stage 1: epochs 1-3 from the base model; 960 steps, an adapter every 320 steps (one epoch).
++# Written by scripts/pipeline/make_lf_configs.py from scripts/pipeline/lf_runs.py; checked by
++# scripts/pipeline/check_lf_config.py. Paths are relative to the repository root and are
++# overridden on the command line by scripts/pipeline/20_train_vlm.sh.
++### model
++model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
++trust_remote_code: true
++# images are 560 px on the long side, multiples of 28 (<= 313,600 px): never resized
++image_max_pixels: 1254400
++image_min_pixels: 3136
++
++### method
++stage: sft
++do_train: true
++finetuning_type: lora
++lora_rank: 16
++lora_alpha: 32
++lora_dropout: 0.0
++lora_target: all
++freeze_vision_tower: false
++freeze_multi_modal_projector: true
++
++### dataset
++dataset: camus_A_fold1
++dataset_dir: data/prep/lf
++template: qwen2_vl
++cutoff_len: 2048
++overwrite_cache: false
++preprocessing_num_workers: 16
++preprocessing_batch_size: 50
++dataloader_num_workers: 4
++
++### output
++output_dir: run/vlm/vlm_a_vt_fold1
++logging_steps: 10
++save_strategy: steps
++save_steps: 320
++save_only_model: true
++overwrite_output_dir: true
++report_to: none
++
++### train
++per_device_train_batch_size: 4
++gradient_accumulation_steps: 4
++learning_rate: 1.0e-4
++num_train_epochs: 3.0
++max_steps: 960
++lr_scheduler_type: cosine
++warmup_ratio: 0.1
++bf16: true
++seed: 0
+diff --git a/configs/lf/vlm_a_vt_fold1_s2.yaml b/configs/lf/vlm_a_vt_fold1_s2.yaml
+new file mode 100644
+index 0000000..9ced689
+--- /dev/null
++++ b/configs/lf/vlm_a_vt_fold1_s2.yaml
+@@ -0,0 +1,53 @@
++# LLaMA-Factory 0.9.5 LoRA SFT config: vlm_a_vt_fold1, cross-validation fold: the 320 training patients outside fold1, seed 0; LoRA also on the vision tower (projector frozen); stage 2: epochs 4-6 from the stage-1 final adapter, fresh optimizer, second cosine cycle; 960 steps, an adapter every 320 steps (one epoch).
++# Written by scripts/pipeline/make_lf_configs.py from scripts/pipeline/lf_runs.py; checked by
++# scripts/pipeline/check_lf_config.py. Paths are relative to the repository root and are
++# overridden on the command line by scripts/pipeline/20_train_vlm.sh.
++### model
++model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
++trust_remote_code: true
++# images are 560 px on the long side, multiples of 28 (<= 313,600 px): never resized
++image_max_pixels: 1254400
++image_min_pixels: 3136
++# continue training this adapter (overridden on the command line)
++adapter_name_or_path: run/vlm/vlm_a_vt_fold1/checkpoint-960
++
++### method
++stage: sft
++do_train: true
++finetuning_type: lora
++lora_rank: 16
++lora_alpha: 32
++lora_dropout: 0.0
++lora_target: all
++freeze_vision_tower: false
++freeze_multi_modal_projector: true
++
++### dataset
++dataset: camus_A_fold1
++dataset_dir: data/prep/lf
++template: qwen2_vl
++cutoff_len: 2048
++overwrite_cache: false
++preprocessing_num_workers: 16
++preprocessing_batch_size: 50
++dataloader_num_workers: 4
++
++### output
++output_dir: run/vlm/vlm_a_vt_fold1_s2
++logging_steps: 10
++save_strategy: steps
++save_steps: 320
++save_only_model: true
++overwrite_output_dir: true
++report_to: none
++
++### train
++per_device_train_batch_size: 4
++gradient_accumulation_steps: 4
++learning_rate: 1.0e-4
++num_train_epochs: 3.0
++max_steps: 960
++lr_scheduler_type: cosine
++warmup_ratio: 0.1
++bf16: true
++seed: 0
+diff --git a/configs/lf/vlm_a_vt_fold2.yaml b/configs/lf/vlm_a_vt_fold2.yaml
+new file mode 100644
+index 0000000..7eb6350
+--- /dev/null
++++ b/configs/lf/vlm_a_vt_fold2.yaml
+@@ -0,0 +1,51 @@
++# LLaMA-Factory 0.9.5 LoRA SFT config: vlm_a_vt_fold2, cross-validation fold: the 320 training patients outside fold2, seed 0; LoRA also on the vision tower (projector frozen); stage 1: epochs 1-3 from the base model; 960 steps, an adapter every 320 steps (one epoch).
++# Written by scripts/pipeline/make_lf_configs.py from scripts/pipeline/lf_runs.py; checked by
++# scripts/pipeline/check_lf_config.py. Paths are relative to the repository root and are
++# overridden on the command line by scripts/pipeline/20_train_vlm.sh.
++### model
++model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
++trust_remote_code: true
++# images are 560 px on the long side, multiples of 28 (<= 313,600 px): never resized
++image_max_pixels: 1254400
++image_min_pixels: 3136
++
++### method
++stage: sft
++do_train: true
++finetuning_type: lora
++lora_rank: 16
++lora_alpha: 32
++lora_dropout: 0.0
++lora_target: all
++freeze_vision_tower: false
++freeze_multi_modal_projector: true
++
++### dataset
++dataset: camus_A_fold2
++dataset_dir: data/prep/lf
++template: qwen2_vl
++cutoff_len: 2048
++overwrite_cache: false
++preprocessing_num_workers: 16
++preprocessing_batch_size: 50
++dataloader_num_workers: 4
++
++### output
++output_dir: run/vlm/vlm_a_vt_fold2
++logging_steps: 10
++save_strategy: steps
++save_steps: 320
++save_only_model: true
++overwrite_output_dir: true
++report_to: none
++
++### train
++per_device_train_batch_size: 4
++gradient_accumulation_steps: 4
++learning_rate: 1.0e-4
++num_train_epochs: 3.0
++max_steps: 960
++lr_scheduler_type: cosine
++warmup_ratio: 0.1
++bf16: true
++seed: 0
+diff --git a/configs/lf/vlm_a_vt_fold2_s2.yaml b/configs/lf/vlm_a_vt_fold2_s2.yaml
+new file mode 100644
+index 0000000..ad5874e
+--- /dev/null
++++ b/configs/lf/vlm_a_vt_fold2_s2.yaml
+@@ -0,0 +1,53 @@
++# LLaMA-Factory 0.9.5 LoRA SFT config: vlm_a_vt_fold2, cross-validation fold: the 320 training patients outside fold2, seed 0; LoRA also on the vision tower (projector frozen); stage 2: epochs 4-6 from the stage-1 final adapter, fresh optimizer, second cosine cycle; 960 steps, an adapter every 320 steps (one epoch).
++# Written by scripts/pipeline/make_lf_configs.py from scripts/pipeline/lf_runs.py; checked by
++# scripts/pipeline/check_lf_config.py. Paths are relative to the repository root and are
++# overridden on the command line by scripts/pipeline/20_train_vlm.sh.
++### model
++model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
++trust_remote_code: true
++# images are 560 px on the long side, multiples of 28 (<= 313,600 px): never resized
++image_max_pixels: 1254400
++image_min_pixels: 3136
++# continue training this adapter (overridden on the command line)
++adapter_name_or_path: run/vlm/vlm_a_vt_fold2/checkpoint-960
++
++### method
++stage: sft
++do_train: true
++finetuning_type: lora
++lora_rank: 16
++lora_alpha: 32
++lora_dropout: 0.0
++lora_target: all
++freeze_vision_tower: false
++freeze_multi_modal_projector: true
++
++### dataset
++dataset: camus_A_fold2
++dataset_dir: data/prep/lf
++template: qwen2_vl
++cutoff_len: 2048
++overwrite_cache: false
++preprocessing_num_workers: 16
++preprocessing_batch_size: 50
++dataloader_num_workers: 4
++
++### output
++output_dir: run/vlm/vlm_a_vt_fold2_s2
++logging_steps: 10
++save_strategy: steps
++save_steps: 320
++save_only_model: true
++overwrite_output_dir: true
++report_to: none
++
++### train
++per_device_train_batch_size: 4
++gradient_accumulation_steps: 4
++learning_rate: 1.0e-4
++num_train_epochs: 3.0
++max_steps: 960
++lr_scheduler_type: cosine
++warmup_ratio: 0.1
++bf16: true
++seed: 0
+diff --git a/configs/lf/vlm_a_vt_fold3.yaml b/configs/lf/vlm_a_vt_fold3.yaml
+new file mode 100644
+index 0000000..6fc164b
+--- /dev/null
++++ b/configs/lf/vlm_a_vt_fold3.yaml
+@@ -0,0 +1,51 @@
++# LLaMA-Factory 0.9.5 LoRA SFT config: vlm_a_vt_fold3, cross-validation fold: the 320 training patients outside fold3, seed 0; LoRA also on the vision tower (projector frozen); stage 1: epochs 1-3 from the base model; 960 steps, an adapter every 320 steps (one epoch).
++# Written by scripts/pipeline/make_lf_configs.py from scripts/pipeline/lf_runs.py; checked by
++# scripts/pipeline/check_lf_config.py. Paths are relative to the repository root and are
++# overridden on the command line by scripts/pipeline/20_train_vlm.sh.
++### model
++model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
++trust_remote_code: true
++# images are 560 px on the long side, multiples of 28 (<= 313,600 px): never resized
++image_max_pixels: 1254400
++image_min_pixels: 3136
++
++### method
++stage: sft
++do_train: true
++finetuning_type: lora
++lora_rank: 16
++lora_alpha: 32
++lora_dropout: 0.0
++lora_target: all
++freeze_vision_tower: false
++freeze_multi_modal_projector: true
++
++### dataset
++dataset: camus_A_fold3
++dataset_dir: data/prep/lf
++template: qwen2_vl
++cutoff_len: 2048
++overwrite_cache: false
++preprocessing_num_workers: 16
++preprocessing_batch_size: 50
++dataloader_num_workers: 4
++
++### output
++output_dir: run/vlm/vlm_a_vt_fold3
++logging_steps: 10
++save_strategy: steps
++save_steps: 320
++save_only_model: true
++overwrite_output_dir: true
++report_to: none
++
++### train
++per_device_train_batch_size: 4
++gradient_accumulation_steps: 4
++learning_rate: 1.0e-4
++num_train_epochs: 3.0
++max_steps: 960
++lr_scheduler_type: cosine
++warmup_ratio: 0.1
++bf16: true
++seed: 0
+diff --git a/configs/lf/vlm_a_vt_fold3_s2.yaml b/configs/lf/vlm_a_vt_fold3_s2.yaml
+new file mode 100644
+index 0000000..0483eb8
+--- /dev/null
++++ b/configs/lf/vlm_a_vt_fold3_s2.yaml
+@@ -0,0 +1,53 @@
++# LLaMA-Factory 0.9.5 LoRA SFT config: vlm_a_vt_fold3, cross-validation fold: the 320 training patients outside fold3, seed 0; LoRA also on the vision tower (projector frozen); stage 2: epochs 4-6 from the stage-1 final adapter, fresh optimizer, second cosine cycle; 960 steps, an adapter every 320 steps (one epoch).
++# Written by scripts/pipeline/make_lf_configs.py from scripts/pipeline/lf_runs.py; checked by
++# scripts/pipeline/check_lf_config.py. Paths are relative to the repository root and are
++# overridden on the command line by scripts/pipeline/20_train_vlm.sh.
++### model
++model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
++trust_remote_code: true
++# images are 560 px on the long side, multiples of 28 (<= 313,600 px): never resized
++image_max_pixels: 1254400
++image_min_pixels: 3136
++# continue training this adapter (overridden on the command line)
++adapter_name_or_path: run/vlm/vlm_a_vt_fold3/checkpoint-960
++
++### method
++stage: sft
++do_train: true
++finetuning_type: lora
++lora_rank: 16
++lora_alpha: 32
++lora_dropout: 0.0
++lora_target: all
++freeze_vision_tower: false
++freeze_multi_modal_projector: true
++
++### dataset
++dataset: camus_A_fold3
++dataset_dir: data/prep/lf
++template: qwen2_vl
++cutoff_len: 2048
++overwrite_cache: false
++preprocessing_num_workers: 16
++preprocessing_batch_size: 50
++dataloader_num_workers: 4
++
++### output
++output_dir: run/vlm/vlm_a_vt_fold3_s2
++logging_steps: 10
++save_strategy: steps
++save_steps: 320
++save_only_model: true
++overwrite_output_dir: true
++report_to: none
++
++### train
++per_device_train_batch_size: 4
++gradient_accumulation_steps: 4
++learning_rate: 1.0e-4
++num_train_epochs: 3.0
++max_steps: 960
++lr_scheduler_type: cosine
++warmup_ratio: 0.1
++bf16: true
++seed: 0
+diff --git a/configs/lf/vlm_a_vt_fold4.yaml b/configs/lf/vlm_a_vt_fold4.yaml
+new file mode 100644
+index 0000000..c170a96
+--- /dev/null
++++ b/configs/lf/vlm_a_vt_fold4.yaml
+@@ -0,0 +1,51 @@
++# LLaMA-Factory 0.9.5 LoRA SFT config: vlm_a_vt_fold4, cross-validation fold: the 320 training patients outside fold4, seed 0; LoRA also on the vision tower (projector frozen); stage 1: epochs 1-3 from the base model; 960 steps, an adapter every 320 steps (one epoch).
++# Written by scripts/pipeline/make_lf_configs.py from scripts/pipeline/lf_runs.py; checked by
++# scripts/pipeline/check_lf_config.py. Paths are relative to the repository root and are
++# overridden on the command line by scripts/pipeline/20_train_vlm.sh.
++### model
++model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
++trust_remote_code: true
++# images are 560 px on the long side, multiples of 28 (<= 313,600 px): never resized
++image_max_pixels: 1254400
++image_min_pixels: 3136
++
++### method
++stage: sft
++do_train: true
++finetuning_type: lora
++lora_rank: 16
++lora_alpha: 32
++lora_dropout: 0.0
++lora_target: all
++freeze_vision_tower: false
++freeze_multi_modal_projector: true
++
++### dataset
++dataset: camus_A_fold4
++dataset_dir: data/prep/lf
++template: qwen2_vl
++cutoff_len: 2048
++overwrite_cache: false
++preprocessing_num_workers: 16
++preprocessing_batch_size: 50
++dataloader_num_workers: 4
++
++### output
++output_dir: run/vlm/vlm_a_vt_fold4
++logging_steps: 10
++save_strategy: steps
++save_steps: 320
++save_only_model: true
++overwrite_output_dir: true
++report_to: none
++
++### train
++per_device_train_batch_size: 4
++gradient_accumulation_steps: 4
++learning_rate: 1.0e-4
++num_train_epochs: 3.0
++max_steps: 960
++lr_scheduler_type: cosine
++warmup_ratio: 0.1
++bf16: true
++seed: 0
+diff --git a/configs/lf/vlm_a_vt_fold4_s2.yaml b/configs/lf/vlm_a_vt_fold4_s2.yaml
+new file mode 100644
+index 0000000..95ef61f
+--- /dev/null
++++ b/configs/lf/vlm_a_vt_fold4_s2.yaml
+@@ -0,0 +1,53 @@
++# LLaMA-Factory 0.9.5 LoRA SFT config: vlm_a_vt_fold4, cross-validation fold: the 320 training patients outside fold4, seed 0; LoRA also on the vision tower (projector frozen); stage 2: epochs 4-6 from the stage-1 final adapter, fresh optimizer, second cosine cycle; 960 steps, an adapter every 320 steps (one epoch).
++# Written by scripts/pipeline/make_lf_configs.py from scripts/pipeline/lf_runs.py; checked by
++# scripts/pipeline/check_lf_config.py. Paths are relative to the repository root and are
++# overridden on the command line by scripts/pipeline/20_train_vlm.sh.
++### model
++model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
++trust_remote_code: true
++# images are 560 px on the long side, multiples of 28 (<= 313,600 px): never resized
++image_max_pixels: 1254400
++image_min_pixels: 3136
++# continue training this adapter (overridden on the command line)
++adapter_name_or_path: run/vlm/vlm_a_vt_fold4/checkpoint-960
++
++### method
++stage: sft
++do_train: true
++finetuning_type: lora
++lora_rank: 16
++lora_alpha: 32
++lora_dropout: 0.0
++lora_target: all
++freeze_vision_tower: false
++freeze_multi_modal_projector: true
++
++### dataset
++dataset: camus_A_fold4
++dataset_dir: data/prep/lf
++template: qwen2_vl
++cutoff_len: 2048
++overwrite_cache: false
++preprocessing_num_workers: 16
++preprocessing_batch_size: 50
++dataloader_num_workers: 4
++
++### output
++output_dir: run/vlm/vlm_a_vt_fold4_s2
++logging_steps: 10
++save_strategy: steps
++save_steps: 320
++save_only_model: true
++overwrite_output_dir: true
++report_to: none
++
++### train
++per_device_train_batch_size: 4
++gradient_accumulation_steps: 4
++learning_rate: 1.0e-4
++num_train_epochs: 3.0
++max_steps: 960
++lr_scheduler_type: cosine
++warmup_ratio: 0.1
++bf16: true
++seed: 0
+diff --git a/scripts/pipeline/07_fold_check.sh b/scripts/pipeline/07_fold_check.sh
+new file mode 100755
+index 0000000..1be0efc
+--- /dev/null
++++ b/scripts/pipeline/07_fold_check.sh
+@@ -0,0 +1,32 @@
++#!/usr/bin/env bash
++# Stage 07 (post hoc vision-tower cross-validation, item vtfold:K): the fold files written by
++# 06_folds.sh must be those of the pre-specified folds. Pinned (sha256):
++#   - scripts/pipeline/expected_fold_files.sha256: the fold assignment (folds.json), the fold
++#     priors and the held-out query files, byte for byte, as the freeze commit writes them. (The
++#     earlier fold pods ran an older snapshot whose prior files differ from these in one word of
++#     their description text, "normalised"; the prior boxes are equal.)
++#   - scripts/pipeline/expected_fold_lf.sha256: the five training sets lf/camus_A_fold<k>.json,
++#     root-normalized as in hash_prep.py (their image paths contain this machine's root). Each is
++#     the camus_A rows of the fold's 320 training patients in list order, so it is determined by
++#     folds.json (pinned) and camus_A.json (root-normalized hash checked by 02_prep.sh).
++# Any difference stops the item before training.
++set -euo pipefail
++# shellcheck source=scripts/pipeline/lib.sh
++source "$(dirname "$0")/lib.sh"
++
++body() {
++  sha256sum --strict -c scripts/pipeline/expected_fold_files.sha256
++  "$PY" -I -c '
++import importlib.util, sys
++spec = importlib.util.spec_from_file_location("hp", "scripts/pipeline/hash_prep.py")
++hp = importlib.util.module_from_spec(spec); spec.loader.exec_module(hp)
++bad = 0
++for ln in open("scripts/pipeline/expected_fold_lf.sha256"):
++    want, path = ln.split()
++    got = hp.h_bytes(hp.lf_normalized(path))
++    print(path + ": " + ("OK" if got == want else "FAILED (root-normalized sha256 " + got + ")"))
++    bad += got != want
++sys.exit(1 if bad else 0)'
++  cp scripts/pipeline/expected_fold_files.sha256 scripts/pipeline/expected_fold_lf.sha256 "$RUN/out/folds/"
++}
++stage fold_files body
+diff --git a/scripts/pipeline/21_infer_vlm.sh b/scripts/pipeline/21_infer_vlm.sh
+index 63ede5f..80ef218 100755
+--- a/scripts/pipeline/21_infer_vlm.sh
++++ b/scripts/pipeline/21_infer_vlm.sh
+@@ -4,7 +4,8 @@
+ #   official runs: all queries of SPLIT (default val) -> run/out/preds/<arm>_<split>.jsonl, where
+ #     <arm> carries the length (vlm_a_ep3, vlm_a_seed1_ep6, vlm_a_vt_ep3, vlm_b_ep6, ...);
+ #   fold runs (vlm_a_fold<K>): the clean ED/ES queries of the fold's 80 held-out training patients
+-#     (data/prep/folds/queries_fold<K>.json) -> run/out/folds/fold<K>/preds/vlm_ep<E>.jsonl.
++#     (data/prep/folds/queries_fold<K>.json) -> run/out/folds/fold<K>/preds/vlm_ep<E>.jsonl;
++#     the post hoc vision-tower fold runs (vlm_a_vt_fold<K>) -> .../preds/vlm_vt_ep<E>.jsonl.
+ set -euo pipefail
+ # shellcheck source=scripts/pipeline/lib.sh
+ source "$(dirname "$0")/lib.sh"
+diff --git a/scripts/pipeline/expected_fold_files.sha256 b/scripts/pipeline/expected_fold_files.sha256
+new file mode 100644
+index 0000000..e829598
+--- /dev/null
++++ b/scripts/pipeline/expected_fold_files.sha256
+@@ -0,0 +1,11 @@
++6e694fbf7f69e05502ce53da4c12f6b6606858535cd30aa729d2baf027789639  data/derived/folds.json
++e9ec94146373f1782472a5cbea06a0cb5222e90f5d938119b68fbd55d729490a  data/derived/prior_fold0.json
++10f031e782a726e41a910b65e42d7332231c7865e598ab90c8082c2829cca751  data/derived/prior_fold1.json
++4d090af1631d3f30258f56cc53d79aa15a611df8a7002498f1fbea0ef37da35e  data/derived/prior_fold2.json
++88961df03e49e5523bd4ea258d887b39af21906e8ee323906d2600bfa5b41a9a  data/derived/prior_fold3.json
++88c7a816e992a541d1cf39a1fab384c4ca5f2c3869c2936a86f65d5fd2ee2d01  data/derived/prior_fold4.json
++9a0c9b66467589ee1ae2bde901e9cb009a5ebd502a2e31b7e372e6ac2cd7c451  data/prep/folds/queries_fold0.json
++4329429967652eb3a7e26d62cbd799af27b94a65c3e2829dc37421b3439e4ec5  data/prep/folds/queries_fold1.json
++cc1f58ff1607daade8fde234ee7f1f7d363eda53c209ba878bdcc847338faf10  data/prep/folds/queries_fold2.json
++5e7015f4c39f1e2b2cb5ccd2d78f276771a3938c307f72ad6439b24cb5a90072  data/prep/folds/queries_fold3.json
++7aaf1677c082db3c4b7928c3e3fef85dc694b75e37c24d2bfcf5f9c9d30bf78b  data/prep/folds/queries_fold4.json
+diff --git a/scripts/pipeline/expected_fold_lf.sha256 b/scripts/pipeline/expected_fold_lf.sha256
+new file mode 100644
+index 0000000..236371a
+--- /dev/null
++++ b/scripts/pipeline/expected_fold_lf.sha256
+@@ -0,0 +1,5 @@
++e5eced33c7fadf4b94cf58e8ed1fbe334bff0610132ffc6bfe8a57c1f84289bf  data/prep/lf/camus_A_fold0.json
++fc4e989382fd58874f5c68a89092397318d5f20bbc8f02edac84e5b1d3299e9b  data/prep/lf/camus_A_fold1.json
++4782d1551dadbab4a766590379edc5b6740785bc13432dd495019460d38c5cc0  data/prep/lf/camus_A_fold2.json
++18460def82f0b084d8eb827416a9011a3721aea3365d91a6d9282a1691a642c1  data/prep/lf/camus_A_fold3.json
++4f8895fca40da9eab991f1371bb6d5daa9bf1ccdf11b1a1cdcff73e8827eecb2  data/prep/lf/camus_A_fold4.json
+diff --git a/scripts/pipeline/lf_runs.py b/scripts/pipeline/lf_runs.py
+index d3fec4f..a74ed38 100644
+--- a/scripts/pipeline/lf_runs.py
++++ b/scripts/pipeline/lf_runs.py
+@@ -9,6 +9,8 @@ Adapters are saved once per epoch, so stage 1 gives epochs 1-3 and stage 2 epoch
+ Official-split runs train on 6,400 samples (400 steps per epoch, 1,200 per stage); VLM-B and
+ VLM-C keep the same number of optimizer steps as VLM-A. Fold runs (cross-validation over the
+ training patients) train on 320 patients = 5,120 samples, i.e. 320 steps per epoch, 960 per stage.
++Post hoc (posthoc/vt_cv/PLAN.md, not part of PRESPEC.md): vlm_a_vt_fold<k> = vlm_a_fold<k> with
++LoRA also on the vision tower (= vlm_a_vt on the fold dataset); arm names vlm_vt_ep<E>.
+ """
+ N_FOLDS = 5
+ STEPS_PER_EPOCH = {"official": 400, "fold": 320}
+@@ -28,6 +30,9 @@ RUNS = {
+     "vlm_b": _run("camus_B", 0),
+     "vlm_c": _run("camus_C", 0),
+     **{f"vlm_a_fold{k}": _run(f"camus_A_fold{k}", 0, kind="fold") for k in range(N_FOLDS)},
++    # post hoc: the vision-tower recipe on the same folds
++    **{f"vlm_a_vt_fold{k}": _run(f"camus_A_fold{k}", 0, kind="fold", vision=True)
++       for k in range(N_FOLDS)},
+ }
+ SMOKES = {"smoke": False, "smoke_vt": True}   # name -> LoRA on the vision tower
+ SMOKE_STEPS = 20
+@@ -69,16 +74,19 @@ def all_config_names():
+ 
+ def arm_name(run, epoch):
+     """Prediction/arm name with the training length explicit: vlm_a_seed0 -> vlm_a_ep<E>,
+-    other official runs -> <run>_ep<E>, fold runs -> vlm_ep<E> (inside the fold's folder)."""
++    other official runs -> <run>_ep<E>, fold runs -> vlm_ep<E> (inside the fold's folder; the
++    post hoc vision-tower fold runs -> vlm_vt_ep<E>)."""
+     if run == "vlm_a_seed0":
+         return f"vlm_a_ep{epoch}"
+     if RUNS[run]["kind"] == "fold":
+-        return f"vlm_ep{epoch}"
++        return f"vlm_ep{epoch}" if RUNS[run]["freeze_vision_tower"] else f"vlm_vt_ep{epoch}"
+     return f"{run}_ep{epoch}"
+ 
+ 
+ def fold_of_run(run):
+-    return int(run[len("vlm_a_fold"):]) if RUNS[run]["kind"] == "fold" else None
++    """Fold index of a fold run (from its dataset camus_A_fold<k>), else None."""
++    r = RUNS[run]
++    return int(r["dataset"].rsplit("fold", 1)[1]) if r["kind"] == "fold" else None
+ 
+ 
+ def _cli():
+diff --git a/scripts/pipeline/run_session1.sh b/scripts/pipeline/run_session1.sh
+index 124b85f..74a052a 100755
+--- a/scripts/pipeline/run_session1.sh
++++ b/scripts/pipeline/run_session1.sh
+@@ -16,6 +16,16 @@
+ #            patients with the fold's detector and U-Net in the background; held-out inference
+ #            of the VLM at epochs 3 and 6, the detector and the U-Net
+ #   vt       vision-tower arm (3 + 3), validation inference at epochs 3 and 6
++#   vtfold:K post hoc (posthoc/vt_cv/PLAN.md; not part of PRESPEC.md): the vision-tower recipe
++#            on cross-validation fold K (0-4), 3 + 3 epochs on the 320 training-fold patients,
++#            held-out inference at epochs 3 and 6 (folds/fold<K>/preds/vlm_vt_ep<E>.jsonl). The
++#            fold files must equal those of the pre-specified folds (07_fold_check.sh). The
++#            fold's detector and U-Net are not retrained, and nothing shares the GPU with the VLM.
++#            Projected stage time: 960 x $S_PER_STEP x $VT_FACTOR + 600 s (pass the vision-tower
++#            s/step with VT_FACTOR=1); after each stage 1 the s/step measured by that stage
++#            replaces the planned one, so a slower GPU stops at a fold boundary or before stage 2
++#            instead of being cut off mid-stage. No smoke run, hence no smoke-guard thresholds.
++#            The GPU of each fold: run/out/folds/fold<K>/gpu_vt.txt.
+ #   vt_seed1 the vision-tower recipe with seed 1 (optional; same as vt)
+ #   seed1    VLM-A seed 1 (3 + 3), validation inference at epochs 3 and 6
+ #   b        VLM-B (3 + 3 epochs' worth of steps), validation inference at epochs 3 and 6
+@@ -51,6 +61,7 @@ EST_stage_bg=${EST_stage_bg:-$(fsec "1200 * $SPS * $SLOWDOWN + 600")}  # ... sha
+ EST_fstage=${EST_fstage:-$(fsec "960 * $SPS + 600")}              # fold stage, 960 steps
+ EST_fstage_bg=${EST_fstage_bg:-$(fsec "960 * $SPS * $SLOWDOWN + 600")}
+ EST_vtstage=${EST_vtstage:-$(fsec "1200 * $SPS * ${VT_FACTOR:-1.3} + 600")}  # [estimate]
++EST_vtfstage=${EST_vtfstage:-$(fsec "960 * $SPS * ${VT_FACTOR:-1.3} + 600")}  # post hoc vt fold
+ EST_infer=${EST_infer:-$(fsec "1600 * 0.26 + 120")}       # pilot: 0.25 s/query, batch 12
+ EST_finfer=${EST_finfer:-$(fsec "1280 * 0.26 + 120")}     # fold: 80 patients x 16 queries
+ EST_zeroshot=${EST_zeroshot:-$(fsec "800 * 0.57 + 60")}
+@@ -177,6 +188,52 @@ two_stage() {  # two_stage RUN EST_STAGE1 EST_STAGE2 INFER_EST EPOCHS_STAGE1 EPO
+   for e in $e2; do fg "infer_${run}_ep$e" "$iest" bash "$P/21_infer_vlm.sh" "$run" "$e" "$split" || true; done
+ }
+ 
++vt_fold() {  # vt_fold K: post hoc vision-tower fold K (3 + 3 epochs, inference at 3 and 6)
++  local k="$1" run="vlm_a_vt_fold$1" m
++  if ! fits $((2 * EST_vtfstage + 2 * EST_finfer)); then
++    echo "  STOP  before $run: both stages + inference need $(hm $((2 * EST_vtfstage + 2 * EST_finfer))), deadline in $(hm $((DEADLINE - $(now) - RESERVE)))"
++    STOPPED=1; return 1
++  fi
++  if [ "$DRY" != 1 ]; then
++    mkdir -p "run/out/folds/fold$k"
++    { nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null || echo unknown; } \
++      > "run/out/folds/fold$k/gpu_vt.txt"
++  fi
++  fg "vlm_$run" "$EST_vtfstage" bash "$P/20_train_vlm.sh" "$run" || return 1
++  if [ "$DRY" != 1 ]; then   # the measured speed replaces the planned one from here on
++    m=$(sed -n 's/.*"s_per_step": *\([0-9.]*\).*/\1/p' "run/out/vlm/$run/summary.json" 2>/dev/null | head -n 1)
++    if [ -n "$m" ]; then
++      EST_vtfstage=$(fsec "960 * $m + 600"); say "measured $m s/step -> stage $(hm "$EST_vtfstage")"
++    fi
++  fi
++  fg "infer_${run}_ep3" "$EST_finfer" bash "$P/21_infer_vlm.sh" "$run" 3 || true
++  # stage 2 only if it AND the epoch-6 inference fit; once stage 2 is done, the epoch-6
++  # inference always runs (the self-termination is 20 min after the deadline)
++  if ! fits $((EST_vtfstage + EST_finfer)); then
++    echo "  STOP  before vlm_${run}_s2: stage 2 + inference need $(hm $((EST_vtfstage + EST_finfer))), deadline in $(hm $((DEADLINE - $(now) - RESERVE)))"
++    STOPPED=1; return 1
++  fi
++  fg "vlm_${run}_s2" "$EST_vtfstage" bash "$P/20_train_vlm.sh" "${run}_s2" || return 1
++  run_always "infer_${run}_ep6" "$EST_finfer" bash "$P/21_infer_vlm.sh" "$run" 6 || true
++  # one retry of a failed epoch-3 inference (its adapter is still on disk), if it fits
++  if [ "$DRY" != 1 ] && [ ! -f "run/markers/infer_fold${k}_vlm_vt_ep3.done" ]; then
++    say "retrying the epoch-3 inference of fold $k"
++    fg "infer_${run}_ep3_retry" "$EST_finfer" bash "$P/21_infer_vlm.sh" "$run" 3 || true
++  fi
++}
++
++run_always() {  # run_always NAME EST CMD...: like fg, but not stopped by the deadline
++  local name="$1" est="$2"; shift 2
++  if [ "$DRY" = 1 ]; then
++    printf '  T+%-6s %-34s %6s  -> T+%s\n' "$(hm $((SIM - T0)))" "$name" "$(hm "$est")" "$(hm $((SIM + est - T0)))"
++    SIM=$((SIM + est)); return 0
++  fi
++  say "stage $name (projected $(hm "$est"); runs even past the deadline)"
++  status "RUNNING $name (projected $(hm "$est"))"
++  if "$@"; then collect; return 0; fi
++  collect; say "stage $name failed"; return 1
++}
++
+ # ---------------------------------------------------------------- prerequisites
+ echo "session 1: GPU ${GPU_GB} GB -> ${SCHEDULE} schedule; pod-1 specialist seeds: ${POD1_SPECIALIST_SEEDS:-0 1 2}"
+ status "STARTED items ${ITEMS}; GPU ${GPU_GB} GB, ${SCHEDULE} schedule"
+@@ -256,6 +313,13 @@ for item in ${ITEMS//,/ }; do
+       done
+       fg_chain "${SP[@]}";;
+     vt)    wait_model; two_stage vlm_a_vt "$EST_vtstage" "$EST_vtstage" "$EST_infer" "3" "6" || true;;
++    vtfold:*)   # post hoc (posthoc/vt_cv/PLAN.md): VLM only, alone on the GPU
++      k="${item#vtfold:}"
++      case "$k" in [0-4]) ;; *) echo "unknown item $item" >&2; exit 2;; esac
++      fg folds "$EST_folds" bash "$P/06_folds.sh" || { collect; exit 1; }
++      fg fold_files 60 bash "$P/07_fold_check.sh" || { collect; exit 1; }
++      wait_model
++      vt_fold "$k" || true;;
+     vt_seed1)   # optional second seed of the vision-tower recipe, same schedule as vt
+            wait_model; two_stage vlm_a_vt_seed1 "$EST_vtstage" "$EST_vtstage" "$EST_infer" "3" "6" || true;;
+     seed1) wait_model; two_stage vlm_a_seed1 "$EST_stage" "$EST_stage" "$EST_infer" "3" "6" || true;;
