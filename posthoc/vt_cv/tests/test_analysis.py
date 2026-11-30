@@ -218,13 +218,14 @@ def test_not_interpretable_contrast_writes_no_sentence():
 
 
 def test_equality_with_results_cv_on_this_machine(tmp_path):
-    """With the real main-recipe fold files and stand-in vision-tower files (copies of the main
-    recipe's), the main-recipe numbers equal results/cv/metrics_cv.json exactly."""
-    pre = os.path.join(REPO, "run_s1", "*", "out", "folds", "fold{k}", "preds")
-    need = [os.path.join(REPO, "data", "derived", f) for f in ("index_trainval.json", "folds.json")]
+    """With the published main-recipe fold files (predictions/cv) and stand-in vision-tower files (copies of the
+    main recipe's), the main-recipe numbers equal results/cv/metrics_cv.json exactly. Needs the training frame
+    index rebuilt from CAMUS (reproduce/rebuild_inputs.py)."""
+    pre = os.path.join(REPO, "predictions", "cv", "fold{k}", "preds")
+    need = [os.path.join(REPO, "data", "derived", "index_trainval.json"), os.path.join(REPO, "predictions", "cv", "folds.json")]
     if not all(os.path.isfile(p) for p in need) or not all(
             len(glob.glob(os.path.join(pre.format(k=k), "vlm_ep6.jsonl"))) == 1 for k in range(5)):
-        pytest.skip("the fold outputs of the pre-specified cross-validation are not on this machine")
+        pytest.skip("the training frame index (data/derived/index_trainval.json) is not on this machine")
     vt = tmp_path / "vt"
     for k in range(5):
         (vt / f"fold{k}").mkdir(parents=True)

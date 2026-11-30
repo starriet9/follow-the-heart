@@ -1,0 +1,2 @@
+det_A_seed0/model_last.pt: OK
+{"rows": 1146, "box": 1146, "none": 0, "images": 573, "images_per_s": 86.1849128935142, "device": "cuda", "out": "run/out/preds/clips_detector_test.jsonl"}

@@ -8,7 +8,7 @@ Usage (from the repository root):
     # the printed numbers come through the analysis path and posthoc/clip_jitter; reads the test
     # session's outputs and the reader's CAMUS copy, so the caller sets FTH_UNSEAL_TEST=1; no model is run
     FTH_UNSEAL_TEST=1 .venv/bin/python -I scripts/make_gif.py --two-recipes median \
-        [--results-dir run_s2/test/out] [--root data/camus] [--out figures/clip_median_case.gif]
+        [--results-dir data/reproduce/test/out] [--root data/camus] [--out figures/clip_median_case.gif]
     FTH_UNSEAL_TEST=1 .venv/bin/python -I scripts/make_gif.py --two-recipes lowest \
         [--out figures/clip_two_recipes.gif]
     # the e-mail version (600 px wide, with the title, at most 1 MB) and its end state at twice the size
@@ -210,7 +210,7 @@ def main():
     ap.add_argument("--write-synthetic", default=None, metavar="DIR")
     ap.add_argument("--two-recipes", choices=("median", "lowest"), default=None,
                     help="the two-recipe clip of the README for the case selected in code")
-    ap.add_argument("--results-dir", default="run_s2/test/out",
+    ap.add_argument("--results-dir", default="data/reproduce/test/out",
                     help="(--two-recipes) the test session's output folder")
     ap.add_argument("--cases-json", default=None,
                     help="(--two-recipes) where to write the case selection (default: cases.json "

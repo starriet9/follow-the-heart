@@ -1,0 +1,2 @@
+det_A_seed0/model_last.pt: OK
+{"rows": 200, "box": 200, "none": 0, "images": 100, "images_per_s": 63.5910382857317, "device": "cuda", "out": "run/out/preflight/detector_val.jsonl"}

@@ -1,0 +1,11 @@
+{"queries": 800, "already_done": 0, "todo": 800, "device": "cuda", "batch": 12, "max_new_tokens": 128}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 86.59it/s]
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+12/800 2.9s
+128/800 27.0s
+248/800 48.0s
+368/800 71.4s
+488/800 93.7s
+608/800 118.0s
+728/800 141.9s
+{"done": 800, "status": {"declined": 694, "box": 106}, "reader": {"n_rows": 800, "n_clipped": 81, "n_zero_area": 0, "n_box_dropped_non_box_status": 0}, "seconds": 156.40298867225647, "s_per_query": 0.19550373584032057, "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"}

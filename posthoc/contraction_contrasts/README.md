@@ -25,11 +25,11 @@ Contrasts (first minus second): vision-tower run minus main recipe (`vlm_a_vt_ep
 
 ## Run
 
-The analysis reads the inputs of the test analysis (the test index and prediction files of the test session, the CAMUS NIfTI headers) and runs no model. The test prediction files are not part of this repository, so the run is reproducible where they are present. It reads the test split, so the caller sets the repository's unseal flag:
+The analysis reads the inputs of the test analysis and runs no model: the test session's prediction files (`predictions/test/`) and the test frame index, which `reproduce/rebuild_inputs.py` rebuilds from a CAMUS download into `data/reproduce/test/out`, and the CAMUS NIfTI headers. It reads the test split, so the caller sets the repository's unseal flag:
 
 ```
 FTH_UNSEAL_TEST=1 .venv/bin/python -I posthoc/contraction_contrasts/analyze.py \
-    [--results-dir run_s2/test/out] [--metrics results/test/metrics.json] \
+    [--results-dir data/reproduce/test/out] [--metrics results/test/metrics.json] \
     [--out posthoc/contraction_contrasts/results]
 ```
 
@@ -41,11 +41,11 @@ Outputs: `results/contrasts.json` (every record marked post hoc, with the self-c
 
 **What.** Every test view is predicted by one constant per view type (two- and four-chamber): the mean reference bottom-edge excursion of the 400 training patients of that view type. The constants are fitted on the training split only, like the image-blind box. They use the same function (`fth.metrics.bottom_excursion_mm`), the same reference boxes (the frame index built by `scripts/build_index.py`) and the same pixel spacing (the NIfTI header of the end-diastolic frame) as the test analysis. The error is the mean absolute error over the 100 test views of the analysis; no view is dropped because a model lacks a box. The interval comes from the same patient bootstrap as above, with the two constants held fixed. Each model minus the baseline is computed on the same resamples, and an interval with an end at 0 counts as including 0. Also reported: the training constants and view counts, the test reference mean and SD, and for comparison an in-sample variant that uses the test mean per view type.
 
-**Run.** In addition to the inputs above, this needs the training frame index `data/derived/index_trainval.json`. It is not in this repository, but `scripts/build_index.py --split train val` rebuilds it from a CAMUS copy.
+**Run.** In addition to the inputs above, this needs the training frame index `data/derived/index_trainval.json`. It is not in this repository; `reproduce/rebuild_inputs.py` (or `scripts/build_index.py --split train val`) rebuilds it from a CAMUS copy.
 
 ```
 FTH_UNSEAL_TEST=1 .venv/bin/python -I posthoc/contraction_contrasts/average_change_baseline.py \
-    [--results-dir run_s2/test/out] [--train-index data/derived/index_trainval.json] \
+    [--results-dir data/reproduce/test/out] [--train-index data/derived/index_trainval.json] \
     [--out posthoc/contraction_contrasts/results]
 ```
 

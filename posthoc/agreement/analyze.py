@@ -16,7 +16,7 @@ The per-view values come through the frozen analysis path: the Data and Arm obje
 the pair loop of Analysis.contraction (fth.figures.excursion_by_view, the values the evidence figure plots).
 
 Usage (from the repository root; it reads the test split, so the caller sets FTH_UNSEAL_TEST=1):
-    FTH_UNSEAL_TEST=1 .venv/bin/python -I posthoc/agreement/analyze.py [--results-dir run_s2/test/out] \
+    FTH_UNSEAL_TEST=1 .venv/bin/python -I posthoc/agreement/analyze.py [--results-dir data/reproduce/test/out] \
         [--out posthoc/agreement/results]
 Writes <out>/agreement.json. No model is run.
 """
@@ -95,7 +95,7 @@ def self_check(res, metrics):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--results-dir", default="run_s2/test/out")
+    ap.add_argument("--results-dir", default="data/reproduce/test/out")
     ap.add_argument("--root", default=None)
     ap.add_argument("--out", default=os.path.join("posthoc", "agreement", "results"))
     a = ap.parse_args(argv)

@@ -1,0 +1,2 @@
+det_B100_seed0/model_last.pt: OK
+{"rows": 1600, "box": 1600, "none": 0, "images": 1000, "images_per_s": 89.24122456809442, "device": "cuda", "out": "run/out/preds/detector_b100_test.jsonl"}

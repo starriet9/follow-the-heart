@@ -1,0 +1,23 @@
+{
+ "queries_total": 1146,
+ "queries_run": 1146,
+ "seconds": 230.217707157135,
+ "s_per_query": 0.20088805162053666,
+ "load_seconds": 3.844137191772461,
+ "batch": 12,
+ "max_new_tokens": 64,
+ "device": "cuda",
+ "dtype": "torch.bfloat16",
+ "model": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "adapter": {
+  "path": "run/weights/vlm/vlm_a_vt_s2/checkpoint-1200",
+  "weights_file": "adapter_model.safetensors",
+  "sha256": "7391e3e6c39eaa0324b666d672a815691d07c48986b19728abd872520743996e"
+ },
+ "image_processor": "Qwen2VLImageProcessorFast",
+ "transformers": "4.57.6",
+ "peft": "0.18.1",
+ "torch": "2.8.0+cu128",
+ "max_mem_gb": 17.9681536
+}

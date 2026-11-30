@@ -6,7 +6,7 @@ FAC or MAPSE.
 
 Usage (from the repository root; it reads the test split, so the caller sets FTH_UNSEAL_TEST=1):
     FTH_UNSEAL_TEST=1 .venv/bin/python -I posthoc/contraction_contrasts/analyze.py \
-        [--results-dir run_s2/test/out] [--metrics results/test/metrics.json] \
+        [--results-dir data/reproduce/test/out] [--metrics results/test/metrics.json] \
         [--root data/camus] [--out posthoc/contraction_contrasts/results]
 
 Inputs: exactly those of the test analysis (scripts/pipeline/50_analyze_test.sh): the test index
@@ -145,7 +145,7 @@ def table(recs, n_checked, worst):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--results-dir", default="run_s2/test/out",
+    ap.add_argument("--results-dir", default="data/reproduce/test/out",
                     help="the test session's output folder (derived/ and preds/)")
     ap.add_argument("--metrics", default="results/test/metrics.json")
     ap.add_argument("--prior", default="results/prior_train.json")

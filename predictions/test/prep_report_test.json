@@ -1,0 +1,31 @@
+{
+ "test": {
+  "patients": 50,
+  "index_crosschecked_frames": 200,
+  "frames": 200,
+  "seg_arrays": 1000,
+  "det_images": 200,
+  "det_boxes": 800,
+  "queries": 1600,
+  "warp_truth": 800,
+  "queries_by_cond": {
+   "clean": 800,
+   "warp_lv_110": 200,
+   "warp_la_110": 200,
+   "warp_lv_090": 200,
+   "warp_la_090": 200
+  },
+  "absent_reference_structures": {
+   "n": 0,
+   "by_struct": {},
+   "frame_structures": [],
+   "rule": "no image, warp, warp truth, sample or query for a structure the reference mask lacks (PRESPEC section 3)"
+  },
+  "vlm_sizes": {
+   "560x448": 114,
+   "560x476": 66,
+   "560x532": 12,
+   "560x392": 8
+  }
+ }
+}

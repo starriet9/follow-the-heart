@@ -23,10 +23,10 @@ The per-view values come through the frozen analysis path: the data and predicti
 
 ## Run
 
-It reads the test session's prediction files, which are not part of this repository, and the CAMUS headers. It reads the test split, so the caller sets the repository's unseal flag; no model is run:
+It reads the test session's prediction files (`predictions/test/`, laid out by `reproduce/rebuild_inputs.py` in `data/reproduce/test/out` together with the frame index rebuilt from CAMUS) and the CAMUS headers. It reads the test split, so the caller sets the repository's unseal flag; no model is run:
 
 ```
-FTH_UNSEAL_TEST=1 .venv/bin/python -I posthoc/agreement/analyze.py [--results-dir run_s2/test/out] [--out posthoc/agreement/results]
+FTH_UNSEAL_TEST=1 .venv/bin/python -I posthoc/agreement/analyze.py [--results-dir data/reproduce/test/out] [--out posthoc/agreement/results]
 ```
 
 Output: `results/agreement.json`. Tests: `.venv/bin/python -I -m pytest posthoc/agreement/tests`; the full run is tested only when the caller has set the flag and the inputs are present.

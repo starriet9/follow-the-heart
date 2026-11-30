@@ -489,7 +489,7 @@ def test_excursion_by_view_and_view_rise():
 def _real_inputs():
     if os.environ.get("FTH_UNSEAL_TEST") != "1":
         pytest.skip("reads the test split: run with FTH_UNSEAL_TEST=1 to include it")
-    rd = os.path.join(REPO, "run_s2", "test", "out")
+    rd = os.path.join(REPO, "data", "reproduce", "test", "out")
     need = [os.path.join(rd, "derived", "index_test.json"), os.path.join(rd, "preds", "vlm_a_ep6_test.jsonl"),
             os.path.join(REPO, "data", "camus", "database_split", "subgroup_testing.txt")]
     if not all(os.path.exists(p) for p in need):

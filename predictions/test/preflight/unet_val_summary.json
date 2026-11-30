@@ -1,0 +1,22 @@
+{
+ "arm": "unet",
+ "split": "val",
+ "ckpt": "model_last.pt",
+ "rows": 200,
+ "none": 0,
+ "none_by_struct": {
+  "lv": 0,
+  "la": 0,
+  "wall_l": 0,
+  "wall_r": 0
+ },
+ "dice_clean_288x384": {
+  "lv": 0.946748699281281,
+  "myo": 0.893610755145747,
+  "la": 0.9168338960858238
+ },
+ "n_clean_frames": 100,
+ "arrays_predicted": 100,
+ "infer_seconds_incl_boxes": 1.2235136032104492,
+ "device": "cuda"
+}

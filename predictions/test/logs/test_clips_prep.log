@@ -1,0 +1,22 @@
+{
+ "split": "test",
+ "patients": 50,
+ "views": [
+  "4CH"
+ ],
+ "quality": "Good",
+ "filtered_out_by_quality": {
+  "Medium": 17,
+  "Poor": 5
+ },
+ "candidates": 28,
+ "clips": 28,
+ "excluded_lv_area_inconsistent": [],
+ "frames": 573,
+ "queries": 1146,
+ "frame_structures_absent_in_mask": 0,
+ "frames_per_clip": {
+  "min": 10,
+  "max": 28
+ }
+}

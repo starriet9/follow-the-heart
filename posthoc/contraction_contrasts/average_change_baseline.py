@@ -21,7 +21,7 @@ resamples: each model's mean absolute error (its pairs as in the analysis) minus
 
 Usage (from the repository root; it reads the test split, so the caller sets FTH_UNSEAL_TEST=1):
     FTH_UNSEAL_TEST=1 .venv/bin/python -I posthoc/contraction_contrasts/average_change_baseline.py \
-        [--results-dir run_s2/test/out] [--metrics results/test/metrics.json] \
+        [--results-dir data/reproduce/test/out] [--metrics results/test/metrics.json] \
         [--train-index data/derived/index_trainval.json] [--root data/camus] \
         [--out posthoc/contraction_contrasts/results]
 Writes <out>/average_change_baseline.json and <out>/average_change_baseline.md. The model errors
@@ -180,7 +180,7 @@ def table(res):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--results-dir", default="run_s2/test/out")
+    ap.add_argument("--results-dir", default="data/reproduce/test/out")
     ap.add_argument("--metrics", default="results/test/metrics.json")
     ap.add_argument("--prior", default="results/prior_train.json")
     ap.add_argument("--train-index", default="data/derived/index_trainval.json",

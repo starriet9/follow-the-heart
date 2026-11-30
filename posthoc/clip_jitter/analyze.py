@@ -17,7 +17,7 @@ has no box in some frame is left out for that model and reported. The reference 
 come from the dataset's sequence masks, whose provenance is undocumented.
 
 Usage (from the repository root; it reads the test split, so the caller sets FTH_UNSEAL_TEST=1):
-    FTH_UNSEAL_TEST=1 .venv/bin/python -I posthoc/clip_jitter/analyze.py [--results-dir run_s2/test/out] \
+    FTH_UNSEAL_TEST=1 .venv/bin/python -I posthoc/clip_jitter/analyze.py [--results-dir data/reproduce/test/out] \
         [--out posthoc/clip_jitter/results]
 Writes <out>/clip_jitter.json and <out>/clip_jitter_per_clip.csv. No model is run.
 """
@@ -105,7 +105,7 @@ def summarize(B, pindex, per_clip, names):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--results-dir", default="run_s2/test/out")
+    ap.add_argument("--results-dir", default="data/reproduce/test/out")
     ap.add_argument("--root", default=None)
     ap.add_argument("--out", default=os.path.join("posthoc", "clip_jitter", "results"))
     a = ap.parse_args(argv)

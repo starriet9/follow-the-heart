@@ -1,0 +1,5 @@
+preflight_ref/vlm_a_ep3_val.jsonl: OK
+preflight_ref/vlm_a_ep6_val.jsonl: OK
+preflight_ref/det_A_seed0_val.jsonl: OK
+preflight_ref/unet_seed0_val.jsonl: OK
+PREFLIGHT PASSED: vlm_a_ep3 ok (0.997, -0.0006), vlm_a_ep6 ok (0.998, -0.0004), detector ok (0.993, +0.0006), unet ok (1.000, +0.0000)

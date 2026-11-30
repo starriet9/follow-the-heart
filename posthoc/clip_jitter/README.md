@@ -18,10 +18,10 @@ Reported: per clip, the bottom edge (the mitral-annulus side) and the mean over 
 
 ## Run
 
-It reads the test session's clip prediction files, which are not part of this repository, and the CAMUS sequences. It reads the test split, so the caller sets the repository's unseal flag; no model is run:
+It reads the test session's clip prediction files (`predictions/test/preds/clips_*_test.jsonl`, laid out by `reproduce/rebuild_inputs.py` in `data/reproduce/test/out`) and the CAMUS sequences. It reads the test split, so the caller sets the repository's unseal flag; no model is run:
 
 ```
-FTH_UNSEAL_TEST=1 .venv/bin/python -I posthoc/clip_jitter/analyze.py [--results-dir run_s2/test/out] [--out posthoc/clip_jitter/results]
+FTH_UNSEAL_TEST=1 .venv/bin/python -I posthoc/clip_jitter/analyze.py [--results-dir data/reproduce/test/out] [--out posthoc/clip_jitter/results]
 ```
 
 Outputs: `results/clip_jitter.json` and `results/clip_jitter_per_clip.csv` (patient, view, model, number of frames, bottom edge and four-edge mean in mm; no image data). Tests: `.venv/bin/python -I -m pytest posthoc/clip_jitter/tests`; the full run is tested only when the caller has set the flag and the inputs are present.

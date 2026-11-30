@@ -5,7 +5,7 @@ Usage (from the repository root):
     # at 838 px); it reads the test session's outputs and the reader's CAMUS copy (per-view excursions
     # through the frozen analysis code), so the caller sets FTH_UNSEAL_TEST=1; no model is run
     FTH_UNSEAL_TEST=1 .venv/bin/python -I scripts/make_figures.py all_patients \
-        [--results-dir run_s2/test/out] [--root data/camus] [--out figures/all_patients.png]
+        [--results-dir data/reproduce/test/out] [--root data/camus] [--out figures/all_patients.png]
 
     # main two-panel figure (writes <out>.png, .svg, .pdf)
     .venv/bin/python -I scripts/make_figures.py main --metrics results/<run>/metrics.json \
@@ -166,7 +166,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     ap_all = sub.add_parser("all_patients")
-    ap_all.add_argument("--results-dir", default="run_s2/test/out",
+    ap_all.add_argument("--results-dir", default="data/reproduce/test/out",
                         help="the test session's output folder (derived/ and preds/)")
     ap_all.add_argument("--root", default=None, help="CAMUS root (default: the analysis default)")
     ap_all.add_argument("--out", default="figures/all_patients.png")

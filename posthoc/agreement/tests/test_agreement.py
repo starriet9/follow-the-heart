@@ -56,7 +56,7 @@ def test_refuses_without_the_flag(monkeypatch):
 def test_full_run_reproduces_the_saved_result(tmp_path, monkeypatch):
     if os.environ.get("FTH_UNSEAL_TEST") != "1":
         pytest.skip("reads the test split: run with FTH_UNSEAL_TEST=1 to include it")
-    if not os.path.exists(os.path.join(REPO, "run_s2", "test", "out", "derived", "index_test.json")):
+    if not os.path.exists(os.path.join(REPO, "data", "reproduce", "test", "out", "derived", "index_test.json")):
         pytest.skip("the test session's inputs are not on this machine")
     monkeypatch.chdir(REPO)
     AG.main(["--out", str(tmp_path)])

@@ -140,7 +140,7 @@ The median case of the main recipe (`PRESPEC.md` section 6): among the eligible 
 
 ## Reproduce
 
-Commands for the environment, the data, the analyses, the figures and the tests, and what each needs, are in [`REPRODUCE.md`](REPRODUCE.md). The code and the result files are in this repository; a CAMUS copy is fetched from the dataset's source by `scripts/download_camus.py`; the prediction files of the test session and of the cross-validation folds are not released, so the analyses and figures cannot be rerun from this repository alone.
+Commands for the environment, the data, the analyses, the figures and the tests, and what each needs, are in [`REPRODUCE.md`](REPRODUCE.md). The code, the result files and the saved predictions of every model ([`predictions/`](predictions/)) are in this repository; a CAMUS copy is fetched from the dataset's source by `scripts/download_camus.py`. With the two, every number, the figure and the clips can be recomputed without a GPU and without running a model. The trained weights are not released; their checksums ([`weights.sha256`](weights.sha256)) were committed with the freeze commit, before the test run. The test session's own records (stage logs and times, the check of the weights, the pre-flight check, the software versions) are in [`predictions/test/`](predictions/test/); they are what the session wrote, not independent proof.
 
 ## Where to look
 
@@ -150,6 +150,8 @@ Commands for the environment, the data, the analyses, the figures and the tests,
 | `PRESPEC.md` | The frozen plan: endpoints, statistics, the sentences for each outcome, what was seen before the freeze, the log of deviations |
 | `results/test/` | The single test run: tables, `metrics.json`, the filled sentences (`wording.md`) |
 | `results/cv/` | The pre-specified 5-fold cross-validation |
+| `predictions/` | The saved box predictions of the test run and of the cross-validations (no image, no mask), with the test session's own records: stage logs and times, the weight and pre-flight checks, software versions and checksum lists |
+| `reproduce/` | Rebuilds the inputs of the analyses from a CAMUS download and `predictions/` |
 | `posthoc/vt_cv/` | Post hoc cross-validation of the vision-tower recipe: plan, code, results |
 | `posthoc/contraction_contrasts/` | Post hoc paired contrasts of the box-derived quantities |
 | `posthoc/agreement/` | Post hoc bias and limits of agreement of the box-derived bottom-edge rise |
@@ -162,6 +164,7 @@ Commands for the environment, the data, the analyses, the figures and the tests,
 - Code: MIT (`LICENSE`).
 - CAMUS is distributed under CC BY-NC-SA 4.0 by its authors [3]. No CAMUS file is redistributed here; `scripts/download_camus.py` fetches the dataset from its source.
 - The figures and clips in `figures/` contain CAMUS frames (cropped, slowed, boxes and outlines overlaid) and are shared under CC BY-NC-SA 4.0.
+- The predictions in `predictions/` are derived from CAMUS and are shared under CC BY-NC-SA 4.0.
 - Trained model weights are not released.
 
 ## How this was made

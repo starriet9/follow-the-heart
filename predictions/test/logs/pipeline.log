@@ -1,0 +1,76 @@
+[2026-11-27T13:22:47Z] start setup
+[2026-11-27T13:24:03Z] done setup (76 s)
+[2026-11-27T13:24:03Z] start model
+[2026-11-27T13:24:03Z] start weights_verified
+[2026-11-27T13:24:05Z] done weights_verified (2 s)
+[2026-11-27T13:24:38Z] done model (35 s)
+[2026-11-27T13:24:38Z] start preflight_data
+[2026-11-27T13:25:02Z] done preflight_data (24 s)
+[2026-11-27T13:25:02Z] start preflight_vlm_a_ep3
+[2026-11-27T13:25:53Z] done preflight_vlm_a_ep3 (51 s)
+[2026-11-27T13:25:53Z] start preflight_vlm_a_ep6
+[2026-11-27T13:26:43Z] done preflight_vlm_a_ep6 (50 s)
+[2026-11-27T13:26:43Z] start preflight_detector
+[2026-11-27T13:26:49Z] done preflight_detector (6 s)
+[2026-11-27T13:26:49Z] start preflight_unet
+[2026-11-27T13:26:52Z] done preflight_unet (3 s)
+[2026-11-27T13:26:52Z] start preflight
+[2026-11-27T13:26:52Z] done preflight (0 s)
+[2026-11-27T13:26:52Z] start test_data
+[2026-11-27T13:27:05Z] done test_data (13 s)
+[2026-11-27T13:27:05Z] start test_prep
+[2026-11-27T13:27:17Z] done test_prep (12 s)
+[2026-11-27T13:27:17Z] start test_vlm_a_ep6
+[2026-11-27T13:32:43Z] done test_vlm_a_ep6 (326 s)
+[2026-11-27T13:32:43Z] start test_vlm_a_ep3
+[2026-11-27T13:38:09Z] done test_vlm_a_ep3 (326 s)
+[2026-11-27T13:38:09Z] start test_detector
+[2026-11-27T13:38:23Z] done test_detector (14 s)
+[2026-11-27T13:38:24Z] start test_unet
+[2026-11-27T13:38:30Z] done test_unet (6 s)
+[2026-11-27T13:38:30Z] start test_vlm_a_vt_ep6
+[2026-11-27T13:43:56Z] done test_vlm_a_vt_ep6 (326 s)
+[2026-11-27T13:43:56Z] start test_vlm_a_vt_ep3
+[2026-11-27T13:49:25Z] done test_vlm_a_vt_ep3 (329 s)
+[2026-11-27T13:49:25Z] start test_zeroshot
+[2026-11-27T13:52:08Z] done test_zeroshot (163 s)
+[2026-11-27T13:52:08Z] start test_zeroshot_warp
+[2026-11-27T13:52:09Z] done test_zeroshot_warp (1 s)
+[2026-11-27T13:52:09Z] start test_detector_seed1
+[2026-11-27T13:52:24Z] done test_detector_seed1 (15 s)
+[2026-11-27T13:52:24Z] start test_detector_seed2
+[2026-11-27T13:52:39Z] done test_detector_seed2 (15 s)
+[2026-11-27T13:52:39Z] start test_unet_seed1
+[2026-11-27T13:52:45Z] done test_unet_seed1 (6 s)
+[2026-11-27T13:52:45Z] start test_unet_seed2
+[2026-11-27T13:52:51Z] done test_unet_seed2 (6 s)
+[2026-11-27T13:52:51Z] start test_vlm_a_seed1_ep6
+[2026-11-27T13:58:16Z] done test_vlm_a_seed1_ep6 (325 s)
+[2026-11-27T13:58:16Z] start test_vlm_a_seed1_ep3
+[2026-11-27T14:03:41Z] done test_vlm_a_seed1_ep3 (325 s)
+[2026-11-27T14:03:41Z] start test_vlm_a_vt_seed1_ep6
+[2026-11-27T14:09:06Z] done test_vlm_a_vt_seed1_ep6 (325 s)
+[2026-11-27T14:09:06Z] start test_vlm_a_vt_seed1_ep3
+[2026-11-27T14:14:33Z] done test_vlm_a_vt_seed1_ep3 (327 s)
+[2026-11-27T14:14:33Z] start test_vlm_b_ep6
+[2026-11-27T14:19:58Z] done test_vlm_b_ep6 (325 s)
+[2026-11-27T14:19:58Z] start test_vlm_b_ep3
+[2026-11-27T14:25:23Z] done test_vlm_b_ep3 (325 s)
+[2026-11-27T14:25:23Z] start test_vlm_c_ep6
+[2026-11-27T14:30:48Z] done test_vlm_c_ep6 (325 s)
+[2026-11-27T14:30:48Z] start test_vlm_c_ep3
+[2026-11-27T14:36:12Z] done test_vlm_c_ep3 (324 s)
+[2026-11-27T14:36:12Z] start test_detector_b100
+[2026-11-27T14:36:27Z] done test_detector_b100 (15 s)
+[2026-11-27T14:36:27Z] start test_clips_prep
+[2026-11-27T14:36:30Z] done test_clips_prep (3 s)
+[2026-11-27T14:36:30Z] start test_clips_vlm_a
+[2026-11-27T14:40:29Z] done test_clips_vlm_a (239 s)
+[2026-11-27T14:40:30Z] start test_clips_vlm_a_vt
+[2026-11-27T14:44:28Z] done test_clips_vlm_a_vt (238 s)
+[2026-11-27T14:44:28Z] start test_clips_detector
+[2026-11-27T14:44:38Z] done test_clips_detector (10 s)
+[2026-11-27T14:44:39Z] start test_clips_unet
+[2026-11-27T14:44:43Z] done test_clips_unet (4 s)
+[2026-11-27T14:44:43Z] start test_clips_zeroshot
+[2026-11-27T14:48:55Z] done test_clips_zeroshot (252 s)

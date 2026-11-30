@@ -1,0 +1,15 @@
+{
+ "counted": {
+  "frames": 200,
+  "with_la": 200,
+  "2CH": 100,
+  "4CH": 100
+ },
+ "reference_cited_work": {
+  "total": 197,
+  "2CH": 99,
+  "4CH": 98
+ },
+ "matches": false,
+ "note": "information only; changes nothing in the analysis (PRESPEC section 3)"
+}

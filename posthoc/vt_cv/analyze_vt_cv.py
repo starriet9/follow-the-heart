@@ -10,9 +10,9 @@ out-of-fold mean IoU.
 
 Usage (from the repository root):
     .venv/bin/python -I posthoc/vt_cv/analyze_vt_cv.py \
-        [--preds 'run_s1/*/out/folds/fold{k}/preds'] [--vt-preds 'run_s1/*/out/folds/fold{k}/preds'] \
-        [--index data/derived/index_trainval.json] [--folds data/derived/folds.json] \
-        [--prior 'data/derived/prior_fold{k}.json'] [--main-recipe results/main_recipe.json] \
+        [--preds 'predictions/cv/fold{k}/preds'] [--vt-preds 'predictions/cv/fold{k}/preds'] \
+        [--index data/derived/index_trainval.json] [--folds predictions/cv/folds.json] \
+        [--prior 'predictions/cv/prior_fold{k}.json'] [--main-recipe results/main_recipe.json] \
         [--reference results/cv/metrics_cv.json] [--out posthoc/vt_cv/results]
 
 Inputs per fold k: the main-recipe fold files vlm_ep3, vlm_ep6, detector, unet (.jsonl) under
@@ -280,11 +280,11 @@ def wording(res):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--preds", default="run_s1/*/out/folds/fold{k}/preds")
-    ap.add_argument("--vt-preds", default="run_s1/*/out/folds/fold{k}/preds")
+    ap.add_argument("--preds", default="predictions/cv/fold{k}/preds")
+    ap.add_argument("--vt-preds", default="predictions/cv/fold{k}/preds")
     ap.add_argument("--index", default="data/derived/index_trainval.json")
-    ap.add_argument("--folds", default="data/derived/folds.json")
-    ap.add_argument("--prior", default="data/derived/prior_fold{k}.json")
+    ap.add_argument("--folds", default="predictions/cv/folds.json")
+    ap.add_argument("--prior", default="predictions/cv/prior_fold{k}.json")
     ap.add_argument("--main-recipe", default="results/main_recipe.json")
     ap.add_argument("--reference", default="results/cv/metrics_cv.json")
     ap.add_argument("--resamples", type=int, default=2000)

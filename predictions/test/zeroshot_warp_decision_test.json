@@ -1,0 +1,19 @@
+{
+ "split": "test",
+ "rule": "zero-shot warp queries only where clean mean IoU > prior",
+ "chambers": {
+  "lv": {
+   "n_frames": 200,
+   "zeroshot_mean_iou": 0.05516454139806355,
+   "prior_mean_iou": 0.5822966687553864,
+   "run_warp": false
+  },
+  "la": {
+   "n_frames": 200,
+   "zeroshot_mean_iou": 0.0,
+   "prior_mean_iou": 0.4451722414647163,
+   "run_warp": false
+  }
+ },
+ "eligible": []
+}

@@ -1,0 +1,16 @@
+vlm/vlm_a_vt_s2/checkpoint-1200/adapter_config.json: OK
+vlm/vlm_a_vt_s2/checkpoint-1200/adapter_model.safetensors: OK
+{"queries": 1146, "already_done": 0, "todo": 1146, "device": "cuda", "batch": 12, "max_new_tokens": 64}
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 87.82it/s]
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+12/1146 2.7s
+132/1146 25.9s
+252/1146 49.2s
+372/1146 72.5s
+492/1146 95.8s
+612/1146 119.2s
+722/1146 141.6s
+842/1146 166.0s
+962/1146 190.4s
+1072/1146 213.5s
+{"done": 1146, "status": {"box": 1146}, "reader": {"n_rows": 1146, "n_clipped": 0, "n_zero_area": 0, "n_box_dropped_non_box_status": 0}, "seconds": 230.217707157135, "s_per_query": 0.20088805162053666, "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5"}

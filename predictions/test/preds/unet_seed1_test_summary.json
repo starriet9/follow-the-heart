@@ -1,0 +1,18 @@
+{
+ "arm": "unet",
+ "split": "test",
+ "ckpt": "model_last.pt",
+ "rows": 1600,
+ "none": 0,
+ "none_by_struct": {
+  "lv": 0,
+  "la": 0,
+  "wall_l": 0,
+  "wall_r": 0
+ },
+ "dice_clean_288x384": null,
+ "n_clean_frames": 200,
+ "arrays_predicted": 1000,
+ "infer_seconds_incl_boxes": 4.058719635009766,
+ "device": "cuda"
+}
