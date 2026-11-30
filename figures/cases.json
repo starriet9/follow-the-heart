@@ -1,0 +1,16 @@
+{
+ "rule": "PRESPEC section 6 eligibility (test A4C, ImageQuality Good, half-sequence consistent with the .cfg ED/ES indices, nonzero reference change); statistic: the VLM-A (vlm_a_ep6) uncentered LV ratio; median = the frozen gif_case (lower median); lowest = the smallest ratio, ties by testing-list order",
+ "n_eligible": 28,
+ "median": {
+  "pid": "patient0197",
+  "view": "4CH",
+  "ratio_vlm_a_ep6": 0.8093610654861342,
+  "selected": "by the rule fixed in advance (PRESPEC section 6)"
+ },
+ "lowest": {
+  "pid": "patient0047",
+  "view": "4CH",
+  "ratio_vlm_a_ep6": -0.23141655426975644,
+  "selected": "after the results were known (post hoc display)"
+ }
+}

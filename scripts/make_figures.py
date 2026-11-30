@@ -1,6 +1,12 @@
 """Render the figures of SPEC section 7 from an analysis folder (metrics.json).
 
 Usage (from the repository root):
+    # the evidence figure of the README (figures/all_patients.png, dark theme, 1676 px wide for display
+    # at 838 px); it reads the test session's outputs and the reader's CAMUS copy (per-view excursions
+    # through the frozen analysis code), so the caller sets FTH_UNSEAL_TEST=1; no model is run
+    FTH_UNSEAL_TEST=1 .venv/bin/python -I scripts/make_figures.py all_patients \
+        [--results-dir run_s2/test/out] [--root data/camus] [--out figures/all_patients.png]
+
     # main two-panel figure (writes <out>.png, .svg, .pdf)
     .venv/bin/python -I scripts/make_figures.py main --metrics results/<run>/metrics.json \
         --arm "Zero-shot VLM=zeroshot" --arm "Fine-tuned VLM=vlm_a" \
@@ -33,6 +39,8 @@ list comes from fth.io.load_split (the test split only with FTH_UNSEAL_TEST=1).
 import argparse
 import json
 import os
+
+import numpy as np
 
 from fth import figures as F
 from fth.compat import load_json
@@ -130,9 +138,40 @@ def cmd_edges(a, metrics):
     return res["files"], {"panels": res["panels"], "intervals": res["intervals"]}
 
 
+def cmd_all_patients(a):
+    """The evidence figure (drawn at twice the 838 px it is shown at): numbers from the public result files
+    (fth.figures.load_figure_numbers); per-view bottom-edge excursions through the frozen analysis code, each
+    panel's mean absolute error, bias, SD and limits of agreement checked against the result files; the two
+    reading lines checked (fth.figures.check_reading_lines); the two clip views of the case selection (as in
+    figures/cases.json) are ringed in the panels of the two VLM recipes."""
+    nums = F.load_figure_numbers()
+    AN, data, arms, an = F.load_test_analysis(a.results_dir, a.root)
+    sel = F.select_cases(AN, an, nums["gif_case"])
+    F.ring_view(sel, a.cases_json)              # the selection must equal figures/cases.json where it exists
+    scatter = {}
+    for arm in ("vlm_a_ep6", "vlm_a_vt_ep6", "detector", "unet"):
+        scatter[arm] = F.excursion_by_view(data, arms[arm])
+        et, ep = (np.array([v[i] for v in scatter[arm].values()]) for i in (0, 1))
+        got, want = float(np.mean(np.abs(ep - et))), nums["mae"][arm]["est"]
+        if abs(got - want) > 1e-9:
+            raise SystemExit(f"{arm}: display mean absolute error {got!r} differs from "
+                             f"results/test/metrics.json {want!r}")
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+    F.all_patients_figure(nums, scatter, sel, a.out)
+    print(f"wrote {a.out} ({os.path.getsize(a.out) / 1024:.0f} KB); errors, bias, SD and limits equal the result "
+          f"files; reading lines hold; rings: {sel['lowest']['pid']} (top clip), {sel['median']['pid']} (median clip)")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
+    ap_all = sub.add_parser("all_patients")
+    ap_all.add_argument("--results-dir", default="run_s2/test/out",
+                        help="the test session's output folder (derived/ and preds/)")
+    ap_all.add_argument("--root", default=None, help="CAMUS root (default: the analysis default)")
+    ap_all.add_argument("--out", default="figures/all_patients.png")
+    ap_all.add_argument("--cases-json", default="figures/cases.json",
+                        help="if present, the case selection must equal it (the ringed view)")
     e = sub.add_parser("edges")
     e.add_argument("--metrics", required=True)
     e.add_argument("--index", required=True)
@@ -169,6 +208,9 @@ def main():
             p.add_argument("--path", default=None,
                            help="comma-separated labels joined in training order")
     a = ap.parse_args()
+    if a.cmd == "all_patients":
+        cmd_all_patients(a)
+        return
     metrics = load_json(a.metrics)   # accepts the British keys of earlier outputs
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     files, info = {"main": cmd_main, "scatter": cmd_scatter, "dose": cmd_dose,

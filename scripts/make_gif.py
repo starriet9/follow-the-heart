@@ -1,6 +1,20 @@
 """Render one CAMUS clip from ED to ES and back with the model boxes (SPEC section 7).
 
 Usage (from the repository root):
+    # the two-recipe clips of the README (VLM-A left, VLM-A-vt right, travel of the bottom edge below);
+    # the case is selected in code: 'median' = the GIF rule of PRESPEC section 6 (checked against
+    # results/test/metrics.json), 'lowest' = the eligible view with the lowest VLM-A ratio (selected
+    # after the results); writes the GIF, its first frame (end state) as PNG and figures/cases.json;
+    # the printed numbers come through the analysis path and posthoc/clip_jitter; reads the test
+    # session's outputs and the reader's CAMUS copy, so the caller sets FTH_UNSEAL_TEST=1; no model is run
+    FTH_UNSEAL_TEST=1 .venv/bin/python -I scripts/make_gif.py --two-recipes median \
+        [--results-dir run_s2/test/out] [--root data/camus] [--out figures/clip_median_case.gif]
+    FTH_UNSEAL_TEST=1 .venv/bin/python -I scripts/make_gif.py --two-recipes lowest \
+        [--out figures/clip_two_recipes.gif]
+    # the e-mail version (600 px wide, with the title, at most 1 MB) and its end state at twice the size
+    FTH_UNSEAL_TEST=1 .venv/bin/python -I scripts/make_gif.py --two-recipes lowest --mail \
+        [--out figures/clip_mail.gif]
+
     # GIF (ED -> ES -> ED loop) with a trace of LV box area
     .venv/bin/python -I scripts/make_gif.py --clip patient0200_4CH \
         --arm "Fine-tuned VLM=preds/vlm_a_clip.jsonl" --arm "U-Net=preds/unet_clip.jsonl" \
@@ -145,6 +159,34 @@ def write_gif(seq, models, prior, out, colors, legend=False, banner=None, captio
     return frames, durs, info, step, n_colors, size
 
 
+def two_recipes(a):
+    """The clip of the two recipes for the case selected in code: the page version (no title line; the page carries
+    the title) or, with --mail, the e-mail version (600 px wide, with the title) and its end state at twice the size.
+    Every printed number comes through the analysis path or posthoc/clip_jitter (fth.figures.clip_view_numbers)."""
+    AN, data, arms, an = F.load_test_analysis(a.results_dir, a.root)
+    sel = F.select_cases(AN, an, F.load_gif_case())
+    cases_json = a.cases_json or os.path.join(os.path.dirname(a.out) or ".", "cases.json")
+    os.makedirs(os.path.dirname(cases_json) or ".", exist_ok=True)
+    json.dump(sel, open(cases_json, "w"), indent=1)
+    c = sel[a.two_recipes]
+    clip = F.clip_inputs(a.results_dir, data.root, c["pid"], c["view"])
+    nv = F.clip_view_numbers(data, arms, c["pid"], c["view"], c, a.jitter_csv)
+    fill = dict(n=sel["n_eligible"], n_patients=F.load_n_test_patients())
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+    png = os.path.splitext(a.out)[0] + ".png"
+    if a.mail:
+        pick = F.CLIP_MAIL_PICK[a.two_recipes].format(**fill)
+        seq = F.mail_clip_frames(clip, nv, pick, scale=1.0)
+        w, h = F.save_mail_gif(seq, a.out)
+        F.mail_clip_frames(clip, nv, pick, scale=2.0)[0].save(png)      # the end state at twice the size
+    else:
+        seq = F.two_recipe_clip_frames(clip, nv, F.CLIP_PICK[a.two_recipes].format(**fill), title=a.title)
+        w, h = F.save_two_recipe_gif(seq, a.out)
+        seq[0].save(png)
+    print(f"wrote {a.out}: {w}x{h} px, {len(seq)} frames, {os.path.getsize(a.out) / 1e6:.3f} MB; "
+          f"{png} (end state); {cases_json}; case {c['pid']} {c['view']} ({a.two_recipes})")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--clip", default=None, help="<pid>_<view>, e.g. patient0200_4CH")
@@ -166,7 +208,24 @@ def main():
     ap.add_argument("--total-ms", type=int, default=6000,
                     help="target loop length; ED and ES are held to reach it")
     ap.add_argument("--write-synthetic", default=None, metavar="DIR")
+    ap.add_argument("--two-recipes", choices=("median", "lowest"), default=None,
+                    help="the two-recipe clip of the README for the case selected in code")
+    ap.add_argument("--results-dir", default="run_s2/test/out",
+                    help="(--two-recipes) the test session's output folder")
+    ap.add_argument("--cases-json", default=None,
+                    help="(--two-recipes) where to write the case selection (default: cases.json "
+                         "beside --out)")
+    ap.add_argument("--jitter-csv", default="posthoc/clip_jitter/results/clip_jitter_per_clip.csv",
+                    help="(--two-recipes) the per-clip jitter of posthoc/clip_jitter")
+    ap.add_argument("--mail", action="store_true", help="(--two-recipes) the e-mail version, 600 px wide")
+    ap.add_argument("--title", action="store_true", help="(--two-recipes) draw the title line in the page version")
     a = ap.parse_args()
+    if a.two_recipes:
+        a.out = a.out or ("figures/clip_mail.gif" if a.mail else {"median": "figures/clip_median_case.gif",
+                                                                   "lowest": "figures/clip_two_recipes.gif"}[a.two_recipes])
+        a.root = a.root if a.root != DEFAULT_ROOT else None
+        two_recipes(a)
+        return
 
     if a.write_synthetic:
         pid, view = parse_clip(a.clip) if a.clip else (first_good_a4c(a.root), "4CH")
