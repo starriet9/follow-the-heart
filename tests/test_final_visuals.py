@@ -405,7 +405,8 @@ def _synthetic_figure_inputs():
     const = {"2CH": 8.4, "4CH": 8.2}
     db = np.array([const[q[1]] for q in sorted(keys)]) - e0
     agreement["average_rise_baseline"] = {"constants_mm": const, "bias_mm": db.mean(), "sd_mm": db.std(ddof=1),
-                                          "half_width_mm": 1.96 * db.std(ddof=1)}
+                                          "half_width_mm": 1.96 * db.std(ddof=1),
+                                          "limits_mm": [db.mean() - 1.96 * db.std(ddof=1), db.mean() + 1.96 * db.std(ddof=1)]}
     agreement["image_blind_box"] = {"bias_mm": -e0.mean()}
     t = lambda e: (e, e - 0.1, e + 0.1)  # noqa: E731
     test = {k: {"mean_iou": t(0.8), "r_sys_centered": t(0.65)} for k in ("main", "vt", "detector", "unet")}
@@ -429,7 +430,8 @@ def test_all_patients_figure_renders_on_synthetic_numbers(tmp_path):
     assert Image.open(out).size == (2 * F.FIG_WD, 2 * F.FIG_HD) == (1676, 1528)
 
 
-@pytest.mark.parametrize("what", ["mae", "bias", "sd", "limits", "half_width", "baseline", "baseline_half_width", "image_blind"])
+@pytest.mark.parametrize("what", ["mae", "bias", "sd", "limits", "half_width", "baseline", "baseline_half_width", "baseline_limits",
+                                  "image_blind"])
 def test_all_patients_figure_refuses_numbers_that_differ_from_the_points(tmp_path, what):
     nums, scatter, cases = _synthetic_figure_inputs()
     a = nums["agreement"]
@@ -447,6 +449,8 @@ def test_all_patients_figure_refuses_numbers_that_differ_from_the_points(tmp_pat
         a["average_rise_baseline"]["bias_mm"] += 1e-6
     elif what == "baseline_half_width":
         a["average_rise_baseline"]["half_width_mm"] += 1e-6
+    elif what == "baseline_limits":
+        a["average_rise_baseline"]["limits_mm"][0] += 1e-6      # the dotted lines drawn in every panel
     else:
         a["image_blind_box"]["bias_mm"] += 1e-6
     with pytest.raises(ValueError):
@@ -528,6 +532,12 @@ def test_real_clips_give_the_printed_values():
         clip = F.clip_inputs(rd, data.root, c["pid"], c["view"])
         nv = F.clip_view_numbers(data, arms, c["pid"], c["view"], c, os.path.join(REPO, "posthoc", "clip_jitter", "results", "clip_jitter_per_clip.csv"))
         F._clip_geometry(clip, nv)
+        if k == "median":   # the top caption of README.md and index.html: "where both recipes follow 81% of the change"
+            shown = {F.clip_share_text(nv["share"][m]) for m in ("main", "vt")}
+            assert len(shown) == 1
+            text = "where both recipes follow %s of the change" % shown.pop()
+            for doc in ("README.md", "index.html"):
+                assert text in open(os.path.join(REPO, doc), encoding="utf-8").read(), doc
 
 
 def test_real_figure_points_equal_the_result_files():
@@ -535,3 +545,72 @@ def test_real_figure_points_equal_the_result_files():
     nums = F.load_figure_numbers()
     scatter = {a: F.excursion_by_view(data, arms[a]) for a in ("vlm_a_ep6", "vlm_a_vt_ep6", "detector", "unet")}
     F.check_agreement(nums, scatter)
+
+
+def test_the_overlap_check_finds_a_text_on_a_box_edge():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig = plt.figure(figsize=(4, 4), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 100)
+    ax.set_ylim(100, 0)
+    ax.text(10, 50, "over the edge", fontsize=10, va="center")                 # crosses x = 20
+    ax.text(60, 90, "clear", fontsize=10, va="center")
+    hits = F.panel_text_overlaps(fig, ax, {"box": [20, 20, 40, 80]}, np.zeros((0, 2)), {"edge at ED": (55, 95, 10)})
+    plt.close(fig)
+    assert hits == [("over the edge", "box")]
+
+
+def test_real_clips_put_no_text_on_a_box_edge_or_the_outline():
+    """The end state of the two page clips and of the e-mail clip of both views: no text of an echo panel touches a
+    box edge, the model's bottom edge at end-diastole or the outline (opt-in: reads the test split)."""
+    import matplotlib.pyplot as plt
+    rd, A, data, arms, an = _real_inputs()
+    sel = F.select_cases(A, an, F.load_gif_case())
+    csvp = os.path.join(REPO, "posthoc", "clip_jitter", "results", "clip_jitter_per_clip.csv")
+    for k in ("lowest", "median"):
+        c = sel[k]
+        clip = F.clip_inputs(rd, data.root, c["pid"], c["view"])
+        nv = F.clip_view_numbers(data, arms, c["pid"], c["view"], c, csvp)
+        for layout in ("page", "mail"):
+            captured, orig = [], plt.close
+            plt.close = lambda fig=None: captured.append(fig)
+            try:
+                cur, yl = F._clip_geometry(clip, nv)
+                with plt.rc_context(F._v_rc(F.use_lato())):
+                    if layout == "page":
+                        F._two_recipe(clip, nv, cur, yl, "pick", False, plt)
+                    else:
+                        F._mail_clip(clip, nv, cur, yl, "pick", 1.0, plt)
+            finally:
+                plt.close = orig
+            fig, n = captured[0], len(clip["frames"])
+            for key, ax in zip(("main", "vt"), [a for a in fig.axes if a.images][:2]):
+                b0, bi = clip["boxes"][key][0], clip["boxes"][key][n - 1]
+                hits = F.panel_text_overlaps(fig, ax, {"model": bi, "reference": clip["ref"][n - 1]},
+                                             np.asarray(clip["contours"][n - 1]) + 0.5, {"edge at ED": (b0[0], b0[2], b0[3])})
+                assert hits == [], (k, layout, key, hits)
+            for f in captured:
+                orig(f)
+
+
+
+def test_the_ring_labels_touch_no_line_and_no_ring(tmp_path):
+    """The labels of the two rings in the first agreement panel are placed where they touch no limit line, no
+    dotted baseline line, the zero line or a ring; a label with no free place raises."""
+    import matplotlib.pyplot as plt
+    fig = plt.figure(figsize=(3, 3), dpi=200)
+    ax = fig.add_axes([0.1, 0.1, 0.8, 0.8])
+    ax.set_xlim(-3, 18.5)
+    ax.set_ylim(-17, 17)
+    R = fig.canvas.get_renderer()
+    lines = [-11.0, 12.3, -5.3, 6.5, 0.0]
+    ann = F._place_ring_label(fig, R, ax, "median clip", 8.0, -0.8, lines, [(8.0, -0.8), (6.2, -14.6)], F.V_DARK)
+    bb = ann.get_window_extent(R)
+    for v in lines:
+        y = ax.transData.transform((0, v))[1]
+        assert not (bb.y0 - 1 <= y <= bb.y1 + 1), v
+    with pytest.raises(ValueError):
+        F._place_ring_label(fig, R, ax, "x" * 200, 8.0, -0.8, lines, [], F.V_DARK)
+    plt.close(fig)

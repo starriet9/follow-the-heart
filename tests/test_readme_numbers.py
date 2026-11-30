@@ -81,6 +81,20 @@ JC = next(c for c in JT["contrasts"] if c["contrast"] == "vlm_a_vt_ep6 - vlm_a_e
 EFD = next(c for c in CC["contrasts"] if c["contrast"] == "vlm_a_vt_ep6 - vlm_a_ep6" and c["quantity"] == "patient_area_change_spearman_with_EF")
 MED = CASES["median"]
 MEDJ = {r["model"]: float(r["bottom_edge_mm"]) for r in JROWS if (r["patient"], r["view"]) == (MED["pid"], MED["view"])}
+NC = {r["contrast"]: r for r in csv.DictReader(open(os.path.join(REPO, "results/test/named_contrasts.csv")))
+      if r["struct"] == "lv" and r["metric"] == "r_sys_centered"}
+
+
+def nc(name):
+    """A named contrast as typed: estimate and interval to three decimals, from named_contrasts.csv (which must agree
+    with metrics.json at that precision)."""
+    r = NC[name]
+    m = MT["contrasts"][name]["lv"]["r_sys_centered"]
+    vals = [float(r["est"]), float(r["lo"]), float(r["hi"])]
+    assert [f3(v) for v in vals] == [f3(m["est"]), f3(m["ci"][0]), f3(m["ci"][1])], name
+    return f"{f3(vals[0])} (95% interval [{f3(vals[1])}, {f3(vals[2])}])"
+
+
 ROW = {"vlm_a_ep6": "VLM, main recipe (LoRA on the language model)", "vlm_a_vt_ep6": "VLM, LoRA also on the vision tower",
        "detector": "Detector trained on the same boxes", "unet": "U-Net trained on masks"}
 CVK = {"vlm_a_ep6": "vlm_ep6", "vlm_a_vt_ep6": "vlm_vt_ep6", "detector": "detector", "unet": "unet"}
@@ -127,6 +141,16 @@ ENTRIES = [
     ("jitter contrast", ("README",),
      f"main recipe minus vision-tower run {f2(-JC['est'])} mm (95% interval [{f2(-JC['ci'][1])}, {f2(-JC['ci'][0])}]), larger in "
      f"{JC['n_clips_second_above_first']} of the {JC['n_clips']} clips"),
+    ("named secondary: U-Net minus detector", ("README",), f"On the patient-specific part, U-Net minus detector is {nc('unet-detector')}, not separated."),
+    ("named secondary: the other training length", ("README",),
+     f"At the other training length (3 epochs), U-Net minus VLM is {nc('unet-vlm_a_ep3')} and detector minus VLM is {nc('detector-vlm_a_ep3')}"),
+    ("In short: the post hoc measurement sentence", ("README", "PAGE"),
+     f"After the test results were known (post hoc): the error of a box-derived, MAPSE-like measurement is "
+     f"{f2(mae('vlm_a_ep6')['est'])} mm for the main recipe, larger than the {f2(BL['baseline_mae']['est'])} mm of giving every "
+     f"patient the training-average value, and {f2(mae('vlm_a_vt_ep6')['est'])} mm for the vision-tower run, not separated from "
+     f"that baseline."),
+    ("top caption: the median case's share (main recipe, figures/cases.json)", ("README", "PAGE"),
+     f"the median case, chosen by the pre-specified rule, where both recipes follow {pct(MED['ratio_vlm_a_ep6'])} of the change, is"),
     ("median clip: share and jitter", ("README", "PAGE"),
      f"In this view both recipes follow {pct(MED['ratio_vlm_a_ep6'])} of the change."),
     ("median clip: jitter", ("README", "PAGE"),
@@ -169,3 +193,22 @@ def test_the_entries_fail_when_a_typed_digit_changes():
     assert text not in changed
     row = TABLE1[0]
     assert row.replace(f3(mae("vlm_a_ep6")["est"]), "3.987") not in RAW_README.splitlines()
+
+
+def test_named_secondary_directions_follow_the_intervals():
+    """'not separated' where the interval includes 0, 'followed more' where it lies above 0."""
+    inc = lambda n: float(NC[n]["lo"]) <= 0 <= float(NC[n]["hi"])  # noqa: E731
+    assert inc("unet-detector") and "U-Net minus detector is " + nc("unet-detector") + ", not separated" in README
+    assert float(NC["unet-vlm_a_ep3"]["lo"]) > 0 and inc("detector-vlm_a_ep3")
+    assert "at that length the U-Net followed more than the VLM, and the detector and the VLM are not separated" in README
+
+
+
+def test_the_post_hoc_measurement_sentence_follows_the_baseline_contrasts():
+    """'larger than' where main recipe minus baseline lies above 0; 'not separated' where the vision-tower run minus
+    baseline includes 0 (posthoc/contraction_contrasts/results/average_change_baseline.json)."""
+    c = {x["contrast"].split(" - ")[0]: x for x in BL["contrasts"]}
+    assert c["vlm_a_ep6"]["ci"][0] > 0
+    assert c["vlm_a_vt_ep6"]["ci"][0] <= 0 <= c["vlm_a_vt_ep6"]["ci"][1]
+    for doc in (README, PAGE):
+        assert "mm for the main recipe, larger than the" in doc and "mm for the vision-tower run, not separated from that baseline." in doc

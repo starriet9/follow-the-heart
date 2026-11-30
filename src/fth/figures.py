@@ -1250,6 +1250,31 @@ def check_reading_lines(nums):
             raise ValueError(f"cross-validation reading line does not hold: {k} lower bound {lo} <= 0")
 
 
+RING_LABEL_OFFSETS = ((9, 0), (9, 9), (9, -9), (9, 16), (9, -16), (9, 24), (9, -24), (-9, 0), (-9, 9), (-9, -9), (0, 16), (0, -16),
+                      (9, 32), (9, -32), (-9, 16), (-9, -16), (-9, 24), (-9, -24), (9, 40), (9, -40), (-9, 32), (-9, -32))
+
+
+def _place_ring_label(fig, R, ax, lab, x, y, lines_y, rings, T, ring_pt=58 ** 0.5, margin=1.0):
+    """Annotate a ring at the first offset (points) where the label touches none of the horizontal lines lines_y
+    (data units), none of the rings and stays inside the panel; raises if no offset fits."""
+    pb = ax.get_window_extent(R)
+    r_px = (ring_pt / 2 + 1.1) * fig.dpi / 72
+    lines = [ax.transData.transform((0, v))[1] for v in lines_y]
+    centers = [ax.transData.transform((rx, ry)) for rx, ry in rings]
+    for dx, dy in RING_LABEL_OFFSETS:
+        ann = ax.annotate(lab, (x, y), xytext=(dx, dy), textcoords="offset points", color=T["ink"], fontsize=10.5 * 0.72,
+                          ha="left" if dx >= 0 else "right", va="center", path_effects=v_halo(lw=1.6), zorder=9)
+        bb = ann.get_window_extent(R)
+        x0, x1, y0, y1 = bb.x0 - margin, bb.x1 + margin, bb.y0 - margin, bb.y1 + margin
+        ok = pb.x0 <= x0 and x1 <= pb.x1 and pb.y0 <= y0 and y1 <= pb.y1
+        ok = ok and not any(y0 <= ly <= y1 for ly in lines)
+        ok = ok and not any((max(x0, min(cx, x1)) - cx) ** 2 + (max(y0, min(cy, y1)) - cy) ** 2 <= r_px ** 2 for cx, cy in centers)
+        if ok:
+            return ann
+        ann.remove()
+    raise ValueError(f"no place for the label '{lab}' that touches no line and no ring")
+
+
 def check_agreement(nums, scatter):
     """The plotted points against the result files: mean absolute error (metrics.json), bias, SD and limits
     (posthoc/agreement): bias, SD, the half-width 1.96 SD printed under each panel and the limits, for the four
@@ -1275,6 +1300,8 @@ def check_agreement(nums, scatter):
     b = A["average_rise_baseline"]
     for name, got, want in (("bias", db.mean(), b["bias_mm"]), ("SD", db.std(ddof=1), b["sd_mm"]),
                             ("half-width", 1.96 * db.std(ddof=1), b["half_width_mm"]),
+                            ("lower limit", db.mean() - 1.96 * db.std(ddof=1), b["limits_mm"][0]),
+                            ("upper limit", db.mean() + 1.96 * db.std(ddof=1), b["limits_mm"][1]),
                             ("mean absolute error", np.abs(db).mean(), nums["baseline"]["mae"]["est"])):
         if abs(got - want) > 1e-9:
             raise ValueError(f"average-rise baseline: {name} {got!r} differs from the result files {want!r}")
@@ -1408,6 +1435,7 @@ def _all_patients(T, nums, scatter, cases, out_path, plt):
     tx(ML, y + 40, "post hoc; chosen for display\nafter the results", 10.5, color=T["ink2"], style="italic")
     tx(ML, y + 72, "Rise of the box's bottom\nedge, ED→ES (box-derived;\ntypical rise %.1f mm).\n\nOne dot per test view:\nbox-derived minus\nreference (y) against\nthe reference (x).\nBand: 95%% limits of\nagreement." % truth_mean, 10.5, color=T["ink2"])
     LIM, LO_A, HI_A = 17.0, -3.0, 18.5
+    BASE_LIM = tuple(A["average_rise_baseline"]["limits_mm"])
     RINGS = ((cases["lowest"]["pid"], cases["lowest"]["view"], "top clip", (1.9, 0.0)),
              (cases["median"]["pid"], cases["median"]["view"], "median clip", (1.6, -3.4)))
     for k, x in zip(KEYS, X):
@@ -1421,6 +1449,8 @@ def _all_patients(T, nums, scatter, cases, out_path, plt):
         for yy in (bias - 1.96 * sd, bias + 1.96 * sd):
             ax.axhline(yy, color=col, lw=1.1, alpha=0.95)
         ax.axhline(0, color=T["ink2"], lw=0.7, ls=(0, (4, 3)))
+        for yy in BASE_LIM:   # the same limits for giving every patient the average rise (post hoc)
+            ax.axhline(yy, color="#ffffff", lw=1.3, ls=(0, (1.2, 1.6)), zorder=3.5)
         yv, ylo, yhi = d, -LIM, LIM
         ax.set_yticks([-10, 0, 10])
         pad = 0.04 * (yhi - ylo)
@@ -1429,15 +1459,19 @@ def _all_patients(T, nums, scatter, cases, out_path, plt):
         for xx, yy in zip(et[~inr], yv[~inr]):
             up = yy > yhi - pad
             ax.scatter([xx], [yhi - pad if up else ylo + pad], s=14, marker="^" if up else "v", color=col, zorder=3)
+        ring_xy = []
         if k in ("main", "vt"):
             for pid, view, lab, off in RINGS:
                 i = keys.index((pid, view))
                 yy = min(max(yv[i], ylo + pad), yhi - pad)
                 ax.scatter([et[i]], [yy], s=58, facecolor="none", edgecolor="#ffffff", linewidth=1.1, zorder=4)
-                if k == "main":
-                    ax.annotate(lab, (et[i], yy), xytext=(et[i] + off[0], yy + off[1]), color=T["ink"], fontsize=10.5 * 0.72, va="center", path_effects=v_halo(lw=1.6))
+                ring_xy.append((lab, et[i], yy))
         ax.set_xlim(LO_A, HI_A)
         ax.set_ylim(ylo, yhi)
+        if k == "main":   # labels of the two rings, placed where they touch no line and no ring
+            lines_y = [bias - 1.96 * sd, bias + 1.96 * sd, *BASE_LIM, 0.0]
+            for lab, xx, yy in ring_xy:
+                _place_ring_label(fig, R, ax, lab, xx, yy, lines_y, [(x_, y_) for _, x_, y_ in ring_xy], T)
         ax.set_xticks([0, 5, 10, 15])
         ax.tick_params(colors=T["muted"], labelsize=10 * 0.72, length=0, pad=2)
         ax.grid(color=T["grid"], lw=0.5)
@@ -1454,7 +1488,12 @@ def _all_patients(T, nums, scatter, cases, out_path, plt):
     yb = PT + PH + 52
     tx(ML, yb, "limits of agreement", 11, color=T["ink2"], va="baseline")
     tx(X[4], PT, "This box does not\nmove, so it misses the\nwhole rise (bias %s mm)." % sgn(A["image_blind_box"]["bias_mm"]), 10.8, color=T["ink2"])
-    tx(X[4], PT + 110, "If every patient is\ngiven the average rise\n(post hoc):", 10.8, color=T["ink2"])
+    # the average-rise baseline: its sentence ends directly above its values, set off by a thin rule
+    bt = tx(X[4], yb - 19, "Dotted lines: the limits\nif every patient is given\nthe average rise (post hoc)", 10.8, color=T["ink2"], va="bottom")
+    top = HD - bt.get_window_extent(R).y1 / S                       # displayed pixels from the top of the canvas
+    fig.add_artist(plt.Line2D([X[4] / WD, (X[4] + 26) / WD], [1 - (top - 8) / HD, 1 - (top - 8) / HD], color="#ffffff", lw=1.3,
+                              ls=(0, (1.2, 1.6))))
+    rule(top - 18, X[4], X[4] + PW)
     tx(X[4], yb, "±%.1f mm" % b["half_width_mm"], 18, color=T["ink2"], weight="heavy", va="baseline")
     tx(X[4], yb + 6, "bias %s mm" % sgn(b["bias_mm"]), 10.5, color=T["ink2"])
     tx(X[4], yb + 20, "mean abs. error %.2f mm" % nums["baseline"]["mae"]["est"], 10.5, color=T["ink2"])
@@ -1606,6 +1645,43 @@ def _shade(ax, b, r, color, crop, alpha=0.34, S=4):
     ax.set_ylim(yl)
 
 
+def panel_text_overlaps(fig, ax, boxes, contour, segments=None, margin_px=1.0):
+    """Texts of an echo panel that touch a box edge or the outline, in display pixels: [(text, what)]. boxes:
+    {name: [x1, y1, x2, y2] in data pixels}; segments: {name: (x1, x2, y)} horizontal edges drawn alone (the
+    model's bottom edge at end-diastole); contour: outline points (row, col) as drawn (+0.5). Only the parts of
+    the edges and of the outline inside the panel count."""
+    fig.canvas.draw()
+    R = fig.canvas.get_renderer()
+    clip = ax.get_window_extent(R)
+    pts = {}
+    for name, b in boxes.items():
+        if b is None:
+            continue
+        x1, y1, x2, y2 = b
+        t = np.linspace(0, 1, 400)
+        segs = [(x1 + (x2 - x1) * t, np.full_like(t, y1)), (x1 + (x2 - x1) * t, np.full_like(t, y2)),
+                (np.full_like(t, x1), y1 + (y2 - y1) * t), (np.full_like(t, x2), y1 + (y2 - y1) * t)]
+        pts[name] = ax.transData.transform(np.concatenate([np.stack(sg, 1) for sg in segs]))
+    for name, (x1, x2, y) in (segments or {}).items():
+        t = np.linspace(0, 1, 400)
+        pts[name] = ax.transData.transform(np.stack([x1 + (x2 - x1) * t, np.full_like(t, y)], 1))
+    c = np.asarray(contour, float)
+    if len(c):
+        pts["outline"] = ax.transData.transform(np.stack([c[:, 1], c[:, 0]], 1))
+    out = []
+    for txt in ax.texts:
+        if not txt.get_text().strip() or not txt.get_visible():
+            continue
+        bb = txt.get_window_extent(R)
+        for name, p in pts.items():
+            inside_panel = (p[:, 0] >= clip.x0) & (p[:, 0] <= clip.x1) & (p[:, 1] >= clip.y0) & (p[:, 1] <= clip.y1)
+            hit = ((p[:, 0] >= bb.x0 - margin_px) & (p[:, 0] <= bb.x1 + margin_px) &
+                   (p[:, 1] >= bb.y0 - margin_px) & (p[:, 1] <= bb.y1 + margin_px) & inside_panel)
+            if hit.any():
+                out.append((txt.get_text(), name))
+    return out
+
+
 def two_recipe_clip_frames(clip, nv, pick_line, title=False):
     """The frames of the page clip of two recipes, end state first. clip: clip_inputs (frames in ED->ES order,
     reference boxes and outlines, the boxes of the two VLMs, pixel spacing); nv: clip_view_numbers; pick_line: how
@@ -1718,7 +1794,7 @@ def _two_recipe(clip, nv, CUR, YL, PICK, title, plt):
             al = 1.0 if end else 0.42
             ax.text(0.975, 0.965, clip_share_text(SHR[key]), transform=ax.transAxes, color="#ffffff", fontsize=30, fontweight="heavy",
                     ha="right", va="top", path_effects=v_halo(3.5), alpha=al, zorder=12)
-            ax.text(0.975, 0.857, "of the change followed (four edges)", transform=ax.transAxes, color="#ffffff", fontsize=11.5, ha="right",
+            ax.text(0.975, 0.857, "of the change followed", transform=ax.transAxes, color="#ffffff", fontsize=11.5, ha="right",
                     va="top", path_effects=v_halo(3), alpha=al, zorder=12)
             ax.text(0.975, 0.800, "IoU %.2f" % IOU[key], transform=ax.transAxes, color="#ffffff", fontsize=19, fontweight="bold",
                     ha="right", va="top", path_effects=v_halo(3.2), alpha=al, zorder=12)
@@ -1860,7 +1936,12 @@ def _mail_clip(clip, nv, CUR, YL, pick_line, S, plt):
             x0 = PX0[key]
             fig.add_artist(plt.Line2D([x0 / WD, (x0 + 14) / WD], [1 - 78 / HD, 1 - 78 / HD], color=COL[key], lw=3.4, solid_capstyle="round", transform=fig.transFigure))
             tx(x0 + 21, 70, HEAD[key], 13.8, weight="bold")
-            tx(x0 + 21, 89, TAG[key], 10.8, color=T["ink2"])
+            tg = tx(x0 + 21, 89, TAG[key], 10.8, color=T["ink2"])
+            # the phase of the shown frame, at the right end of the tag line (outside the image)
+            lab = "End-diastole" if i == 0 and not full else ("End-systole" if end else "Systole")
+            ph = tx(x0 + PWD, 89, lab, 11.5, weight="bold", color="#ffffff", ha="right")
+            if ph.get_window_extent(R).x0 - tg.get_window_extent(R).x1 < 4 * S:
+                raise ValueError(f"mail clip: the phase label '{lab}' runs into the tag line of the {key} panel")
             ax = axes(x0, E_TOP, E_BOT, PWD)
             v_draw_frame(ax, frames[i], CROP)
             v_draw_contour(ax, np.asarray(cont[i]) + 0.5, lw=0.8, alpha=0.5)
@@ -1883,8 +1964,6 @@ def _mail_clip(clip, nv, CUR, YL, pick_line, S, plt):
             ax.text(0.975, 0.965, clip_share_text(SHR[key]), transform=ax.transAxes, color="#ffffff", fontsize=27 * 0.72, fontweight="heavy", ha="right", va="top", path_effects=v_halo(2.6), alpha=al, zorder=12)
             ax.text(0.975, 0.815, "of the change followed", transform=ax.transAxes, color="#ffffff", fontsize=11 * 0.72, ha="right", va="top", path_effects=v_halo(2.2), alpha=al, zorder=12)
             ax.text(0.975, 0.745, "IoU %.2f" % IOU[key], transform=ax.transAxes, color="#ffffff", fontsize=14.5 * 0.72, fontweight="bold", ha="right", va="top", path_effects=v_halo(2.4), alpha=al, zorder=12)
-            lab = "End-diastole" if i == 0 and not full else ("End-systole" if end else "Systole")
-            ax.text(0.03, 0.965, lab, transform=ax.transAxes, color="#ffffff", fontsize=11.5 * 0.72, fontweight="bold", ha="left", va="top", path_effects=v_halo(2.2), zorder=12)
             # graph: travel of the bottom edge since end-diastole
             hd = tx(x0, 340, "BOTTOM-EDGE TRAVEL", 10.8, weight="heavy")
             j1 = tx(x0 + wpx(hd) + 8, 340, "frame-to-frame jitter", 10.8, color=T["ink2"])
