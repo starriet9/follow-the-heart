@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does a fine-tuned VLM's box follow the heart?</title>
+<meta name="description" content="A vision-language model fine-tuned on public CAMUS echocardiograms, with the analysis fixed in advance: where its left-ventricle box is, and how much of the change from end-diastole to end-systole it follows.">
+<meta property="og:title" content="Does a fine-tuned VLM's box follow the heart?">
+<meta property="og:description" content="A study on public CAMUS echocardiograms with the analysis fixed in advance.">
+<meta property="og:image" content="https://starriet9.github.io/follow-the-heart/figures/clip_mail.png">
+<style>
+  :root { --bg: #0d0d0d; --ink: #f0efec; --ink2: #c3c2b7; --muted: #898781; --line: #2c2c2a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.62 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink2); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; padding: 16px 0; font-size: 14.5px; border-bottom: 1px solid var(--line); }
+  nav .name { font-weight: 800; margin-right: auto; }
+  nav a { color: var(--ink2); text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  h1 { font-size: clamp(28px, 3.7vw, 44px); line-height: 1.1; font-weight: 900; margin: 30px 0 8px; text-wrap: balance; }
+  .lede { font-size: 17.5px; color: var(--ink2); max-width: 900px; margin: 0 0 16px; }
+  .media { max-width: 900px; }
+  .media img, .fig img { width: 100%; height: auto; display: block; border-radius: 6px; }
+  .cap { font-size: 14px; color: var(--muted); margin: 10px 0 0; max-width: 900px; }
+  .cap a { color: var(--ink2); }
+  h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 64px 0 14px; font-weight: 800; }
+  .text { max-width: 900px; }
+  .text li { margin: 0 0 6px; }
+  .small { font-size: 15.5px; color: var(--ink2); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 980px; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 16px 22px 18px; }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--ink2); font-size: 15.5px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+  .btn { border: 1px solid #55554f; border-radius: 6px; padding: 9px 16px; text-decoration: none; font-weight: 700; font-size: 15px; }
+  .btn.pri { background: var(--ink); color: #111; border-color: var(--ink); }
+  ol.refs { font-size: 14px; color: var(--muted); padding-left: 20px; max-width: 900px; }
+  footer { margin: 60px 0 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); max-width: 900px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } body { font-size: 16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><span class="name">follow-the-heart</span><a href="https://github.com/starriet9/follow-the-heart">Code</a><a href="https://github.com/starriet9/follow-the-heart/blob/main/PRESPEC.md">Pre-specification</a><a href="https://github.com/starriet9/follow-the-heart/tree/main/results/test">All numbers</a><a href="https://github.com/starriet9/follow-the-heart/blob/main/REPRODUCE.md">Reproduce</a></nav>
+
+  <h1>Does a fine‑tuned VLM's box follow the heart?</h1>
+  <p class="lede">A vision-language model (VLM) fine-tuned on public CAMUS echocardiograms, with the analysis fixed in advance: <em>where</em> its left-ventricle box is, and <em>how much</em> of the change from end-diastole to end-systole it follows, in particular the part specific to each patient.</p>
+  <div class="media"><picture><source media="(max-width: 700px)" srcset="figures/clip_mail.gif" width="600" height="508"><img src="figures/clip_two_recipes.gif" width="1200" height="914" alt="Two echo clips of the same test view, side by side. Left: the box of the VLM tuned with LoRA on its language model. Right: the box of the VLM tuned with LoRA on the vision tower as well. Under each clip, the travel of the bottom edge of the box since end-diastole, frame by frame, with that of the reference box."></picture></div>
+  <p class="cap">Left: the main recipe (LoRA on the language model). Right: LoRA also on the vision tower (a pre-specified secondary analysis; two training runs, seed 0 shown). The view is the worst case of the main recipe among 28 test views, a post hoc choice, and the jitter printed at each graph is a post hoc number; the median case, chosen by the pre-specified rule, is <a href="#median">below</a>. What the marks and numbers mean: <a href="https://github.com/starriet9/follow-the-heart#about-the-two-pictures">About the two pictures</a>.</p>
+
+  <h2>Result on the 50 test patients</h2>
+  <p class="text">On 50 held-out patients the VLM tuned with the main recipe (LoRA on the language model) localizes the left ventricle (mean IoU 0.789; an image-blind fixed box 0.582; U-Net 0.884), and its boxes follow 0.890 of the change from end-diastole to end-systole and 0.649 of the part of that change that is specific to the patient. On that part it is not separated on the test set from a U-Net (0.752) or from a detector trained on the same boxes (0.709); in the cross-validation over the 400 training patients, a secondary analysis, the fold U-Nets and fold detectors followed more than the fold VLMs. In a secondary analysis (two training runs; seed 0 of each recipe), the vision-tower run (LoRA also on the vision tower) follows 0.733 of the patient-specific part, not separated from the main recipe on the test set, and reaches mean IoU 0.873 (vision-tower run minus main recipe 0.085). Intervals, the secondary measures and the post hoc analyses are in <a href="https://github.com/starriet9/follow-the-heart#result">the README</a>.</p>
+
+  <h2>All 50 test patients, all models</h2>
+  <div class="fig"><img src="figures/all_patients.png" width="1676" height="1528" alt="Table and plots over all test patients, for the two VLM recipes, a detector, a U-Net and an image-blind box."></div>
+  <p class="cap">The three lower rows were chosen for display after the results; the limits of agreement and the jitter are post hoc. Box-derived values are not MAPSE or EF. Every number with its interval, and what each row means: <a href="https://github.com/starriet9/follow-the-heart#result">the README</a>.</p>
+
+  <h2 id="median">The clip chosen by the rule fixed in advance</h2>
+  <div class="media"><img src="figures/clip_median_case.gif" width="1200" height="914" loading="lazy" alt="Two echo clips of the median case of the main recipe, side by side, one per VLM recipe."></div>
+  <p class="cap">The median case of the main recipe (<code>PRESPEC.md</code> section 6): among the eligible four-chamber test views, the one whose share of the change followed by the main recipe is the median. Left: the main recipe (LoRA on the language model). Right: LoRA also on the vision tower (secondary analysis; two training runs, seed 0 shown). The outline is the dataset's (expert at end-diastole and end-systole; intermediate frames of undocumented provenance). In this view both recipes follow 81% of the change. The IoU at the end-systolic test frame is 0.87 for the main recipe and 0.96 for the vision-tower run, and the jitter of the bottom edge (a post hoc number) is 1.0 mm and 0.4 mm. At the end of the graph the main recipe's box is 0.8 mm from the travel of the reference box and the vision-tower run's 1.5 mm: in this view the main recipe's box-derived measurement is the closer one, as it is in 32 of the 100 test views (a post hoc count). In the figure this view is the ringed dot "median clip".</p>
+
+  <h2>What was fixed, and when</h2>
+  <div class="cols">
+    <div class="card"><h3>Before the test run</h3><ul>
+      <li>The models, the main recipe, the prompts and the checkpoints</li>
+      <li>The primary measure and its two contrasts (U-Net, detector)</li>
+      <li>The sentence that reports each possible outcome</li>
+      <li>The secondary analyses: the vision-tower run, the 5-fold cross-validation, the controlled enlargement</li>
+      <li>The rule that picks the median clip</li>
+      <li>One run of the 50 test patients</li>
+    </ul></div>
+    <div class="card"><h3>After the results (post hoc)</h3><ul>
+      <li>The cross-validation of the vision-tower recipe (plan published before training)</li>
+      <li>The paired contrasts of the box-derived errors and the average-rise baseline</li>
+      <li>The limits of agreement</li>
+      <li>The frame-to-frame jitter of the clips (a declared departure from the plan)</li>
+      <li>The choice of the worst-case clip on top and of the quantities in the lower rows of the figure</li>
+    </ul></div>
+  </div>
+  <p class="cap">The frozen plan and its log of changes: <a href="https://github.com/starriet9/follow-the-heart/blob/main/PRESPEC.md"><code>PRESPEC.md</code></a>. The fixed sentences filled with the measured numbers: <a href="https://github.com/starriet9/follow-the-heart/blob/main/results/test/wording.md"><code>results/test/wording.md</code></a>.</p>
+
+  <h2>Limits and scope</h2>
+  <ul class="text small"><li>One center, one vendor, apical views, single frames, large structures. Nothing beyond that is claimed.</li><li>One base model, boxes written as text, LoRA. The vision-tower recipe is one ablation, trained with two seeds. No architectural claim is made.</li><li>The detector comparison is one recipe. It cannot identify which part of the VLM setup limits responsiveness.</li><li>Box-derived numbers are proxies, not clinical measurements.</li><li>The post hoc analyses are labeled as such; the vision-tower cross-validation uses the training patients of this study, and its fold models are trained on 320 patients, not 400.</li><li>Research prototype, not for clinical use.</li></ul>
+
+  <h2>Relation to prior work</h2>
+  <ul class="text small"><li>The EchoLens preprint [1] reports that structure localization "does not emerge from the pretraining of current vision-language models" and that the boxes of off-the-shelf VLMs "did not track image content" (its Fig. 2b). It leaves the fine-tuned case open: "We did not fine-tune vision-language models on our annotations". This study takes up that case on public data.</li><li>The image-responsiveness measure of [1] is a between-frame correlation. Here it is reported for every model, next to paired within-patient and controlled changes reported as a slope.</li><li>Base model, LoRA rank, learning rate, scheduler, warmup and toolkit are those of EchoAtlas [2] (the -Instruct checkpoint here; [2] does not state the variant); the number of epochs, the batch layout, the input and the task differ (<code>SPEC.md</code> section 8 lists each item). [2] does not state whether its vision tower was trained.</li><li>UMind-VL [4] fine-tunes a general ultrasound VLM with LoRA and reports pooled cardiac segmentation with CAMUS among its training sources.</li><li>Numbers from [1] and [2] are not placed beside the numbers here, and no ranking is made.</li></ul>
+
+  <h2>How this was made</h2>
+  <p class="text small">I set the question and the direction, designed the workflow, and made the decisions along the way: which experiments to add, what to fix in advance, and when to open the test set. I used AI coding agents to draft the design documents, the README and this page, write the code, run the experiments and make the figures, and I had separate agents, with no access to the working context, review the code, the analysis plan and the results. I am responsible for every claim.</p>
+  <div class="btns"><a class="btn pri" href="https://github.com/starriet9/follow-the-heart">Code on GitHub</a><a class="btn" href="https://github.com/starriet9/follow-the-heart/blob/main/PRESPEC.md">Pre-specification</a><a class="btn" href="https://github.com/starriet9/follow-the-heart/tree/main/results/test">All numbers</a><a class="btn" href="https://github.com/starriet9/follow-the-heart/blob/main/REPRODUCE.md">Reproduce</a></div>
+
+  <h2>References</h2>
+  <p class="cap">Numbered as in the README.</p>
+  <ol class="refs"><li>Mahmoudi E, Pecco N, Sheashaa H, et al. Expert-level localization of fine-grained cardiac structures across the transthoracic echocardiogram. medRxiv 2026. doi:10.64898/2026.11.10.26367643.</li><li>Chao C-J, Asadi M, Li L, et al. EchoAtlas: A Conversational, Multi-View Vision-Language Foundation Model for Echocardiography Interpretation and Clinical Reasoning. medRxiv 2026. doi:10.64898/2026.03.14.26348388.</li><li>Leclerc S, Smistad E, Pedrosa J, et al. Deep Learning for Segmentation Using an Open Large-Scale Dataset in 2D Echocardiography. IEEE Trans Med Imaging 2019;38(9):2198–2210. doi:10.1109/TMI.2019.2900516.</li><li>Chen D, Zhao Z, Zhang K, et al. UMind-VL: A Generalist Ultrasound Vision-Language Model for Unified Grounded Perception and Comprehensive Interpretation. arXiv:2511.22256.</li><li>Bai S, Chen K, Liu X, et al. Qwen2.5-VL Technical Report. arXiv:2502.13923. Model: <code>Qwen/Qwen2.5-VL-7B-Instruct</code> (Apache-2.0).</li><li>Bland JM, Altman DG. Statistical methods for assessing agreement between two methods of clinical measurement. <em>Lancet</em> 1986;1(8476):307–310.</li><li>Bland JM, Altman DG. Comparing methods of measurement: why plotting difference against standard method is misleading. <em>Lancet</em> 1995;346(8982):1085–1087. doi:10.1016/s0140-6736(95)91748-9.</li><li>Krouwer JS. Why Bland–Altman plots should use X, not (Y+X)/2 when X is a reference method. <em>Stat Med</em> 2008;27(5):778–780.</li></ol>
+  <footer>Images: CAMUS (Leclerc et al., IEEE TMI 2019), CC BY-NC-SA 4.0; cropped, slowed, boxes and outlines overlaid; the figures and clips are shared under the same license. No CAMUS file and no model weight is distributed. Code: MIT. Research prototype, not for clinical use.</footer>
+</div>
+</body>
+</html>
