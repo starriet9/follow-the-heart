@@ -1,0 +1,103 @@
+{
+ "post_hoc": true,
+ "note": "post hoc: defined on 2026-11-30 after the test results were known, without a plan written beforehand; not part of PRESPEC.md; descriptive (no intervals); box-derived (MAPSE-like), not MAPSE",
+ "quantity": "bottom-edge excursion, mm (box-derived)",
+ "struct": "lv",
+ "arms": {
+  "vlm_a_ep6": {
+   "n": 100,
+   "bias_mm": 0.6434966335100518,
+   "sd_mm": 5.925866780376542,
+   "limits_mm": [
+    -10.97120225602797,
+    12.258195523048075
+   ],
+   "half_width_mm": 11.614698889538023,
+   "n_outside_limits": 6,
+   "pearson_r": 0.5042123650550194,
+   "mean_abs_difference_mm": 3.9857389141613733
+  },
+  "vlm_a_vt_ep6": {
+   "n": 100,
+   "bias_mm": -0.22614510243449254,
+   "sd_mm": 2.8088460220508966,
+   "limits_mm": [
+    -5.73148330565425,
+    5.279193100785265
+   ],
+   "half_width_mm": 5.5053382032197575,
+   "n_outside_limits": 4,
+   "pearson_r": 0.7393199624207291,
+   "mean_abs_difference_mm": 1.8424201384576102
+  },
+  "detector": {
+   "n": 100,
+   "bias_mm": -0.3620427697330267,
+   "sd_mm": 2.9799031526518447,
+   "limits_mm": [
+    -6.202652948930642,
+    5.478567409464589
+   ],
+   "half_width_mm": 5.840610179197616,
+   "n_outside_limits": 7,
+   "pearson_r": 0.6361694844297214,
+   "mean_abs_difference_mm": 1.8530473295558172
+  },
+  "unet": {
+   "n": 100,
+   "bias_mm": -0.3387999981641762,
+   "sd_mm": 2.362144775311481,
+   "limits_mm": [
+    -4.968603757774678,
+    4.291003761446326
+   ],
+   "half_width_mm": 4.629803759610502,
+   "n_outside_limits": 4,
+   "pearson_r": 0.744334201323349,
+   "mean_abs_difference_mm": 1.3798399925231946
+  }
+ },
+ "average_rise_baseline": {
+  "n": 100,
+  "bias_mm": 0.5748049968853597,
+  "sd_mm": 3.002998014354078,
+  "limits_mm": [
+   -5.3110711112486335,
+   6.460681105019352
+  ],
+  "half_width_mm": 5.885876108133993,
+  "n_outside_limits": 6,
+  "pearson_r": -0.03305432384226706,
+  "mean_abs_difference_mm": 2.3096919874846935,
+  "constants_mm": {
+   "2CH": 8.466149954125285,
+   "4CH": 8.231299955397844
+  },
+  "source": "posthoc/contraction_contrasts/results/average_change_baseline.json"
+ },
+ "view_counts": {
+  "n_views": 100,
+  "threshold_mm": 5.0,
+  "views_abs_difference_above_threshold": {
+   "vlm_a_ep6": 26,
+   "vlm_a_vt_ep6": 5,
+   "detector": 8,
+   "unet": 4
+  },
+  "vlm_a_ep6_vs_vlm_a_vt_ep6": {
+   "main_larger": 64,
+   "main_smaller": 32,
+   "equal": 4
+  }
+ },
+ "image_blind_box": {
+  "n": 100,
+  "bias_mm": -7.773919957876204,
+  "note": "the image-blind box does not move: its excursion is 0 in every view"
+ },
+ "self_check": {
+  "mean_abs_difference_equals": "results/test/metrics.json contraction bottom_excursion_mm_mae",
+  "tolerance": 1e-09,
+  "passed": true
+ }
+}

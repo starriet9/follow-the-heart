@@ -1,0 +1,433 @@
+{
+ "post_hoc": true,
+ "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+ "method": "paired patient bootstrap of the test analysis (fth.stats.Bootstrap over the 50 test patients in split-list order, 2,000 resamples, seed 0, percentile 95%); first minus second on the same resamples; LV; per-pair values of scripts/analyze.py Analysis.contraction (a pair with a missing box excluded for that arm)",
+ "self_check": {
+  "n_values": 90,
+  "max_abs_difference": 0.0,
+  "reference": "results/test/metrics.json",
+  "passed": true
+ },
+ "contrasts": [
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "vlm_a_vt_ep6 - vlm_a_ep6",
+   "quantity": "bottom_excursion_mm_mae",
+   "struct": "lv",
+   "est": -2.1433187757037655,
+   "ci": [
+    -2.8516410596600403,
+    -1.4991397647717697
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "vlm_a_vt_ep6 - vlm_a_ep6",
+   "quantity": "bottom_excursion_pearson_r",
+   "struct": "lv",
+   "est": 0.23510759736571007,
+   "ci": [
+    0.10817211510110378,
+    0.39881518922528664
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "vlm_a_vt_ep6 - vlm_a_ep6",
+   "quantity": "area_change_spearman_with_truth",
+   "struct": "lv",
+   "est": 0.32678067806780675,
+   "ci": [
+    0.16656300802869092,
+    0.5101416223881305
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "vlm_a_vt_ep6 - vlm_a_ep6",
+   "quantity": "patient_area_change_spearman_with_EF",
+   "struct": "lv",
+   "est": 0.23980786552326422,
+   "ci": [
+    0.015399978637720801,
+    0.47343049538586923
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "vlm_a_vt_ep6 - vlm_a_ep6",
+   "quantity": "area_change_ratio_of_means",
+   "struct": "lv",
+   "est": 0.08740917128482284,
+   "ci": [
+    -0.012741186010145308,
+    0.18953936375658925
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": false
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "unet - vlm_a_ep6",
+   "quantity": "bottom_excursion_mm_mae",
+   "struct": "lv",
+   "est": -2.6058989216381807,
+   "ci": [
+    -3.3453481142603767,
+    -1.9498163704331701
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "unet - vlm_a_ep6",
+   "quantity": "bottom_excursion_pearson_r",
+   "struct": "lv",
+   "est": 0.24012183626833206,
+   "ci": [
+    0.0988519038594623,
+    0.40926262755324
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "unet - vlm_a_ep6",
+   "quantity": "area_change_spearman_with_truth",
+   "struct": "lv",
+   "est": 0.37224122412241223,
+   "ci": [
+    0.1872724267855436,
+    0.5848777552155641
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "unet - vlm_a_ep6",
+   "quantity": "patient_area_change_spearman_with_EF",
+   "struct": "lv",
+   "est": 0.3138944574982743,
+   "ci": [
+    0.10168915217256395,
+    0.541198746592157
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "unet - vlm_a_ep6",
+   "quantity": "area_change_ratio_of_means",
+   "struct": "lv",
+   "est": 0.12521049424741226,
+   "ci": [
+    0.02378609273227946,
+    0.23390954987193288
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "detector - vlm_a_ep6",
+   "quantity": "bottom_excursion_mm_mae",
+   "struct": "lv",
+   "est": -2.1326915846055576,
+   "ci": [
+    -2.9683809739924096,
+    -1.3877746687417323
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "detector - vlm_a_ep6",
+   "quantity": "bottom_excursion_pearson_r",
+   "struct": "lv",
+   "est": 0.1319571193747009,
+   "ci": [
+    -0.05703745459153638,
+    0.33285727636638085
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": false
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "detector - vlm_a_ep6",
+   "quantity": "area_change_spearman_with_truth",
+   "struct": "lv",
+   "est": 0.2776717671767177,
+   "ci": [
+    0.10036242151133802,
+    0.46109557533969275
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "detector - vlm_a_ep6",
+   "quantity": "patient_area_change_spearman_with_EF",
+   "struct": "lv",
+   "est": 0.26610596144171367,
+   "ci": [
+    0.034488566951686554,
+    0.5131611680244437
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "detector - vlm_a_ep6",
+   "quantity": "area_change_ratio_of_means",
+   "struct": "lv",
+   "est": 0.10101292389051186,
+   "ci": [
+    -0.0009505181861391455,
+    0.21173307174549708
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": false
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "unet - vlm_a_vt_ep6",
+   "quantity": "bottom_excursion_mm_mae",
+   "struct": "lv",
+   "est": -0.4625801459344152,
+   "ci": [
+    -0.6979593928622155,
+    -0.2256823071445415
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "unet - vlm_a_vt_ep6",
+   "quantity": "bottom_excursion_pearson_r",
+   "struct": "lv",
+   "est": 0.005014238902621981,
+   "ci": [
+    -0.0694290816571107,
+    0.07150778112611235
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": false
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "unet - vlm_a_vt_ep6",
+   "quantity": "area_change_spearman_with_truth",
+   "struct": "lv",
+   "est": 0.04546054605460548,
+   "ci": [
+    -0.02910537162429069,
+    0.12822757050694375
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": false
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "unet - vlm_a_vt_ep6",
+   "quantity": "patient_area_change_spearman_with_EF",
+   "struct": "lv",
+   "est": 0.07408659197501011,
+   "ci": [
+    -0.03651187688809191,
+    0.1862472793423825
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": false
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "unet - vlm_a_vt_ep6",
+   "quantity": "area_change_ratio_of_means",
+   "struct": "lv",
+   "est": 0.03780132296258942,
+   "ci": [
+    -0.004908088969494589,
+    0.07862260971731434
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": false
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "detector - vlm_a_vt_ep6",
+   "quantity": "bottom_excursion_mm_mae",
+   "struct": "lv",
+   "est": 0.010627191098207867,
+   "ci": [
+    -0.3607397215993479,
+    0.33755847147622714
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": false
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "detector - vlm_a_vt_ep6",
+   "quantity": "bottom_excursion_pearson_r",
+   "struct": "lv",
+   "est": -0.10315047799100918,
+   "ci": [
+    -0.20411918706762894,
+    0.0008871182589109016
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": false
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "detector - vlm_a_vt_ep6",
+   "quantity": "area_change_spearman_with_truth",
+   "struct": "lv",
+   "est": -0.04910891089108904,
+   "ci": [
+    -0.1520970154166517,
+    0.04632587389488509
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": false
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "detector - vlm_a_vt_ep6",
+   "quantity": "patient_area_change_spearman_with_EF",
+   "struct": "lv",
+   "est": 0.02629809591844945,
+   "ci": [
+    -0.0617417381425094,
+    0.12631299667549678
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": false
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "detector - vlm_a_vt_ep6",
+   "quantity": "area_change_ratio_of_means",
+   "struct": "lv",
+   "est": 0.013603752605689023,
+   "ci": [
+    -0.029159128115520284,
+    0.05503222257068641
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": false
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "vlm_a_vt_seed1_ep6 - vlm_a_seed1_ep6",
+   "quantity": "bottom_excursion_mm_mae",
+   "struct": "lv",
+   "est": -1.6961414727309974,
+   "ci": [
+    -2.43643401218769,
+    -1.0144284312775966
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "vlm_a_vt_seed1_ep6 - vlm_a_seed1_ep6",
+   "quantity": "bottom_excursion_pearson_r",
+   "struct": "lv",
+   "est": 0.1743358230968859,
+   "ci": [
+    0.027878865470063133,
+    0.3393827996901593
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "vlm_a_vt_seed1_ep6 - vlm_a_seed1_ep6",
+   "quantity": "area_change_spearman_with_truth",
+   "struct": "lv",
+   "est": 0.21107710771077115,
+   "ci": [
+    0.07468446375817019,
+    0.34976741706634146
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "vlm_a_vt_seed1_ep6 - vlm_a_seed1_ep6",
+   "quantity": "patient_area_change_spearman_with_EF",
+   "struct": "lv",
+   "est": 0.20975976689615106,
+   "ci": [
+    0.024334252975229634,
+    0.4145612473217114
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  },
+  {
+   "post_hoc": true,
+   "note": "post hoc: computed after the test results were known; not part of PRESPEC.md; box-derived quantities (MAPSE-like excursion), not EF, FAC or MAPSE",
+   "contrast": "vlm_a_vt_seed1_ep6 - vlm_a_seed1_ep6",
+   "quantity": "area_change_ratio_of_means",
+   "struct": "lv",
+   "est": 0.1221686891475463,
+   "ci": [
+    0.028399629956179638,
+    0.21465622077091556
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true
+  }
+ ]
+}

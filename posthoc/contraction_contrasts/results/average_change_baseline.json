@@ -1,0 +1,160 @@
+{
+ "post_hoc": true,
+ "note": "post hoc: added on 2026-11-29 after the test results were known; not part of PRESPEC.md; box-derived quantity (MAPSE-like bottom-edge excursion), not MAPSE",
+ "quantity": "bottom_excursion_mm_mae",
+ "struct": "lv",
+ "baseline": "every test view predicted by the mean reference bottom-edge excursion of the training patients of its view type (2CH, 4CH); constants fitted on the training split only, fixed in every resample",
+ "training_constants_mm": {
+  "2CH": 8.466149954125285,
+  "4CH": 8.231299955397844
+ },
+ "training_views_per_view_type": {
+  "2CH": 400,
+  "4CH": 400
+ },
+ "n_training_patients": 400,
+ "n_test_views": 100,
+ "n_test_patients": 50,
+ "baseline_mae": {
+  "est": 2.309691987484695,
+  "ci": [
+   1.8699199648676434,
+   2.7724138599773873
+  ],
+  "n_resamples_nonfinite": 0,
+  "excludes_0": true,
+  "includes_0": false
+ },
+ "in_sample_variant": {
+  "test_constants_mm": {
+   "2CH": 7.675359958410262,
+   "4CH": 7.872479957342148
+  },
+  "test_views_per_view_type": {
+   "2CH": 50,
+   "4CH": 50
+  },
+  "mae_est": 2.2698367877006533,
+  "note": "the same baseline with the test mean per view type (in-sample; for comparison only)"
+ },
+ "test_reference_excursion_mm": {
+  "mean": 7.773919957876204,
+  "sd": 2.9967796953854338,
+  "by_view": {
+   "2CH": {
+    "mean": 7.675359958410262,
+    "sd": 2.9271345010343373
+   },
+   "4CH": {
+    "mean": 7.872479957342148,
+    "sd": 3.0913937659948623
+   }
+  }
+ },
+ "models": {
+  "vlm_a_ep6": {
+   "mae": {
+    "est": 3.9857389141613755,
+    "ci": [
+     3.1890229032957453,
+     4.924502943448201
+    ],
+    "n_resamples_nonfinite": 0,
+    "excludes_0": true,
+    "includes_0": false
+   },
+   "n_pairs": 100
+  },
+  "vlm_a_vt_ep6": {
+   "mae": {
+    "est": 1.84242013845761,
+    "ci": [
+     1.4317125082955773,
+     2.272676519723081
+    ],
+    "n_resamples_nonfinite": 0,
+    "excludes_0": true,
+    "includes_0": false
+   },
+   "n_pairs": 100
+  },
+  "detector": {
+   "mae": {
+    "est": 1.8530473295558179,
+    "ci": [
+     1.4025831987371549,
+     2.334721869348533
+    ],
+    "n_resamples_nonfinite": 0,
+    "excludes_0": true,
+    "includes_0": false
+   },
+   "n_pairs": 100
+  },
+  "unet": {
+   "mae": {
+    "est": 1.3798399925231948,
+    "ci": [
+     1.0441199943423283,
+     1.7525199905037891
+    ],
+    "n_resamples_nonfinite": 0,
+    "excludes_0": true,
+    "includes_0": false
+   },
+   "n_pairs": 100
+  }
+ },
+ "contrasts": [
+  {
+   "contrast": "vlm_a_ep6 - average_change_baseline",
+   "est": 1.6760469266766806,
+   "ci": [
+    0.7812517005240027,
+    2.715986890239469
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true,
+   "includes_0": false
+  },
+  {
+   "contrast": "vlm_a_vt_ep6 - average_change_baseline",
+   "est": -0.46727184902708485,
+   "ci": [
+    -1.0742487156822786,
+    0.18068701524991995
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": false,
+   "includes_0": true
+  },
+  {
+   "contrast": "detector - average_change_baseline",
+   "est": -0.456644657928877,
+   "ci": [
+    -1.0830279622994037,
+    0.22340126772273877
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": false,
+   "includes_0": true
+  },
+  {
+   "contrast": "unet - average_change_baseline",
+   "est": -0.9298519949615001,
+   "ci": [
+    -1.504749391846357,
+    -0.3122272983081617
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true,
+   "includes_0": false
+  }
+ ],
+ "method": "paired patient bootstrap of the test analysis (fth.stats.Bootstrap over the test patients in split-list order, 2,000 resamples, seed 0, percentile 95%); model minus baseline on the same resamples; per-pair values of scripts/analyze.py Analysis.contraction",
+ "self_check": {
+  "reference": "results/test/metrics.json",
+  "n_values": 12,
+  "passed": true
+ }
+}

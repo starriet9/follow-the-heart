@@ -1,0 +1,236 @@
+{
+ "post_hoc": true,
+ "note": "post hoc; a declared departure from PRESPEC.md section 6 (clip inference was to be display-only), logged in section 8; defined after the clips had been viewed and the test results were known; no reference box is used",
+ "struct": "lv",
+ "view": "4CH",
+ "definition": "per clip and box edge: sqrt(mean(d2^2) / 6) in mm, d2 = second differences of the edge position over the frames in end-diastole to end-systole order; bottom edge and mean over the four edges",
+ "n_clips": 28,
+ "clips": [
+  "patient0027",
+  "patient0047",
+  "patient0051",
+  "patient0052",
+  "patient0187",
+  "patient0189",
+  "patient0191",
+  "patient0194",
+  "patient0197",
+  "patient0199",
+  "patient0201",
+  "patient0208",
+  "patient0214",
+  "patient0217",
+  "patient0218",
+  "patient0219",
+  "patient0220",
+  "patient0223",
+  "patient0226",
+  "patient0227",
+  "patient0228",
+  "patient0241",
+  "patient0242",
+  "patient0243",
+  "patient0252",
+  "patient0258",
+  "patient0260",
+  "patient0275"
+ ],
+ "frames_per_clip": {
+  "min": 10,
+  "median": 20.5,
+  "max": 28
+ },
+ "clips_with_a_missing_box": {
+  "vlm_a_ep6": {
+   "n": 0,
+   "patients": {}
+  },
+  "vlm_a_vt_ep6": {
+   "n": 0,
+   "patients": {}
+  },
+  "detector": {
+   "n": 0,
+   "patients": {}
+  },
+  "unet": {
+   "n": 0,
+   "patients": {}
+  }
+ },
+ "means": {
+  "reference": {
+   "bottom": {
+    "est": 0.08897992313784199,
+    "ci": [
+     0.07703051056786034,
+     0.09903357033612573
+    ],
+    "n_resamples_nonfinite": 0,
+    "excludes_0": true,
+    "n_clips": 28
+   },
+   "four_edge_mean": {
+    "est": 0.08546596084651091,
+    "ci": [
+     0.07972184924249898,
+     0.09117945466528851
+    ],
+    "n_resamples_nonfinite": 0,
+    "excludes_0": true,
+    "n_clips": 28
+   }
+  },
+  "vlm_a_ep6": {
+   "bottom": {
+    "est": 1.6886244732023226,
+    "ci": [
+     1.4614312732312627,
+     1.961743396056792
+    ],
+    "n_resamples_nonfinite": 0,
+    "excludes_0": true,
+    "n_clips": 28
+   },
+   "four_edge_mean": {
+    "est": 1.870562778507097,
+    "ci": [
+     1.7725900594600974,
+     1.9685531038947237
+    ],
+    "n_resamples_nonfinite": 0,
+    "excludes_0": true,
+    "n_clips": 28
+   }
+  },
+  "vlm_a_vt_ep6": {
+   "bottom": {
+    "est": 0.8546754897596408,
+    "ci": [
+     0.5727407596831643,
+     1.2605560316305817
+    ],
+    "n_resamples_nonfinite": 0,
+    "excludes_0": true,
+    "n_clips": 28
+   },
+   "four_edge_mean": {
+    "est": 0.8995787206166769,
+    "ci": [
+     0.8032803248905517,
+     1.0134577212453666
+    ],
+    "n_resamples_nonfinite": 0,
+    "excludes_0": true,
+    "n_clips": 28
+   }
+  },
+  "detector": {
+   "bottom": {
+    "est": 0.5247176593071814,
+    "ci": [
+     0.4411259007309742,
+     0.6249352712276334
+    ],
+    "n_resamples_nonfinite": 0,
+    "excludes_0": true,
+    "n_clips": 28
+   },
+   "four_edge_mean": {
+    "est": 0.6032039318268626,
+    "ci": [
+     0.5467219783357047,
+     0.667797883059503
+    ],
+    "n_resamples_nonfinite": 0,
+    "excludes_0": true,
+    "n_clips": 28
+   }
+  },
+  "unet": {
+   "bottom": {
+    "est": 0.33054840542648695,
+    "ci": [
+     0.2671936374756954,
+     0.4109320061712922
+    ],
+    "n_resamples_nonfinite": 0,
+    "excludes_0": true,
+    "n_clips": 28
+   },
+   "four_edge_mean": {
+    "est": 0.46933307007873026,
+    "ci": [
+     0.4198462560052671,
+     0.5315023049065962
+    ],
+    "n_resamples_nonfinite": 0,
+    "excludes_0": true,
+    "n_clips": 28
+   }
+  }
+ },
+ "contrasts": [
+  {
+   "contrast": "vlm_a_vt_ep6 - vlm_a_ep6",
+   "quantity": "bottom",
+   "est": -0.8339489834426821,
+   "ci": [
+    -1.228897285300567,
+    -0.33886410693622787
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true,
+   "includes_0": false,
+   "n_clips": 28,
+   "n_clips_first_above_second": 2,
+   "n_clips_second_above_first": 26
+  },
+  {
+   "contrast": "detector - vlm_a_ep6",
+   "quantity": "bottom",
+   "est": -1.1639068138951412,
+   "ci": [
+    -1.4240150401593403,
+    -0.9489213037487422
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true,
+   "includes_0": false,
+   "n_clips": 28,
+   "n_clips_first_above_second": 0,
+   "n_clips_second_above_first": 28
+  },
+  {
+   "contrast": "unet - vlm_a_ep6",
+   "quantity": "bottom",
+   "est": -1.358076067775836,
+   "ci": [
+    -1.6171485109201724,
+    -1.1427967254887323
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true,
+   "includes_0": false,
+   "n_clips": 28,
+   "n_clips_first_above_second": 0,
+   "n_clips_second_above_first": 28
+  },
+  {
+   "contrast": "vlm_a_vt_ep6 - vlm_a_ep6",
+   "quantity": "four_edge_mean",
+   "est": -0.9709840578904203,
+   "ci": [
+    -1.1095487621702282,
+    -0.810897234825031
+   ],
+   "n_resamples_nonfinite": 0,
+   "excludes_0": true,
+   "includes_0": false,
+   "n_clips": 28,
+   "n_clips_first_above_second": 1,
+   "n_clips_second_above_first": 27
+  }
+ ],
+ "bootstrap": "fth.stats.Bootstrap over the 50 test patients in split-list order (2,000 resamples, seed 0, percentile 95%); per-patient sums of the clip values; patients without a clip contribute nothing; contrasts first minus second on the same clips and resamples"
+}
