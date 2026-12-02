@@ -2,8 +2,10 @@
 
 Run from the repository root. This repository holds the code, the result files and the saved predictions of every model (`predictions/`; what each file holds is in `predictions/README.md`). Two inputs are not in it:
 
-- **A CAMUS copy** in `data/camus`, fetched from the dataset's source by `scripts/download_camus.py`. Every step below except the environment needs it.
+- **A CAMUS copy** in `data/camus`, fetched from the dataset's source by `scripts/download_camus.py`. Every analysis and figure command below needs it.
 - **A GPU** for training and inference (`scripts/pipeline/`, steps and order in its README). The commands below run no model and need no GPU.
+
+**Without the dataset** these checks run on the repository alone: the tests at the end of this page (those that need CAMUS are skipped and say so), among them the checks that tie the numbers of the README and of the project page to the result files; the freeze check, `bash scripts/pipeline/freeze_check.sh`, in a git clone; and the checksums, `cd predictions && sha256sum -c SHA256SUMS` for every file of that folder and the test session's own list as given below. Any number that needs the reference boxes (IoU, the shares followed, the errors in mm) can be recomputed only with CAMUS.
 
 Environment (CPython 3.12; exact versions in `requirements.txt`):
 

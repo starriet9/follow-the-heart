@@ -85,6 +85,25 @@ NC = {r["contrast"]: r for r in csv.DictReader(open(os.path.join(REPO, "results/
       if r["struct"] == "lv" and r["metric"] == "r_sys_centered"}
 
 
+# the wall-segment table: arm, group, metric, n, value, lo, hi, minus_prior, lo, hi (two pairs of interval columns)
+WROWS = list(csv.reader(open(os.path.join(REPO, "results/test/walls.csv"))))[1:]
+WN = 400
+
+
+def wall(arm, metric):
+    """Value, interval, difference from the image-blind box and its interval, for both wall segments pooled."""
+    r = [x for x in WROWS if x[0] == arm and x[1] == "walls_pooled" and x[2] == metric]
+    assert len(r) == 1 and int(r[0][3]) == WN, (arm, metric)
+    return [float(v) if v else None for v in r[0][4:10]]
+
+
+def wcount(arm):
+    """Number of boxes whose center lies on the myocardial mask (the stored share is a count over the 400 boxes)."""
+    v = wall(arm, "center_in_myo_mask")[0] * WN
+    assert abs(v - round(v)) < 1e-6, (arm, v)
+    return int(round(v))
+
+
 def nc(name):
     """A named contrast as typed: estimate and interval to three decimals, from named_contrasts.csv (which must agree
     with metrics.json at that precision)."""
@@ -99,19 +118,39 @@ ROW = {"vlm_a_ep6": "VLM, main recipe (LoRA on the language model)", "vlm_a_vt_e
        "detector": "Detector trained on the same boxes", "unet": "U-Net trained on masks"}
 CVK = {"vlm_a_ep6": "vlm_ep6", "vlm_a_vt_ep6": "vlm_vt_ep6", "detector": "detector", "unet": "unet"}
 
-IN_SHORT = (f"localizes the left ventricle (mean IoU {f3(loc('vlm_a_ep6')['est'])}; an image-blind fixed box {f3(loc('prior')['est'])}; "
-            f"U-Net {f3(loc('unet')['est'])}), and its boxes follow {f3(unc('vlm_a_ep6')['est'])} of the change from end-diastole to "
-            f"end-systole and {f3(cen('vlm_a_ep6')['est'])} of the part of that change that is specific to the patient. On that part it is "
-            f"not separated on the test set from a U-Net ({f3(cen('unet')['est'])}) or from a detector trained on the same boxes "
-            f"({f3(cen('detector')['est'])})")
-IN_SHORT_VT = (f"follows {f3(cen('vlm_a_vt_ep6')['est'])} of the patient-specific part, not separated from the main recipe on the test set, "
-               f"and reaches mean IoU {f3(loc('vlm_a_vt_ep6')['est'])} (vision-tower run minus main recipe "
-               f"{f3(MT['contrasts']['vlm_a_vt_ep6-vlm_a_ep6']['lv']['mean_iou']['est'])})")
+VTD = MT["contrasts"]["vlm_a_vt_ep6-vlm_a_ep6"]["lv"]["mean_iou"]
+VTCV = VT["contrasts"]["vision-tower - main recipe, ep6: vlm_vt_ep6 - vlm_ep6"]["lv"]["r_sys_centered"]
+BLC = {x["contrast"].split(" - ")[0]: x for x in BL["contrasts"]}
+assert f3(loc("detector")["est"]) == f3(loc("unet")["est"])      # one number is typed for both in the summary
+
+# the four findings of the summary ("In short"), as typed in the README and, each under its own line, on the page
+S1 = (f"Fine-tuning works: the VLM finds the left ventricle. Mean IoU {f3(loc('vlm_a_ep6')['est'])} on 50 held-out patients (LoRA on the language "
+      f"model, vision tower frozen: the main recipe), up from {f3(loc('zeroshot')['est'])} before fine-tuning (a fixed box that ignores the image scores "
+      f"{f3(loc('prior')['est'])}). A detector trained on the same boxes and a U-Net are more accurate ({f3(loc('unet')['est'])}).")
+S2 = (f"Its box follows each patient's own change about two thirds of the way. The box follows {f3(unc('vlm_a_ep6')['est'])} of the whole change "
+      f"from end-diastole to end-systole and {f3(cen('vlm_a_ep6')['est'])} (95% interval [{ci3(cen('vlm_a_ep6'))}]) of the part that is specific to "
+      f"the patient (the primary measure); on that part it is not separated from the detector ({f3(cen('detector')['est'])}) or the U-Net "
+      f"({f3(cen('unet')['est'])}). In the cross-validation over the {CV['meta']['n_patients']} training patients and under a controlled 10% "
+      f"enlargement of the ventricle (an image warp), both secondary analyses, the detector and the U-Net followed more than the VLM.")
+S3 = (f"Adding LoRA to the vision tower (the image encoder) makes the boxes more accurate. The fine-tuning toolkit leaves the vision tower frozen by "
+      f"default. Secondary analysis, two training runs (seed 0 given): mean IoU {f3(loc('vlm_a_vt_ep6')['est'])} against "
+      f"{f3(loc('vlm_a_ep6')['est'])} (difference {f3(VTD['est'])}, interval above 0). On the primary measure, {f3(cen('vlm_a_vt_ep6')['est'])} "
+      f"against {f3(cen('vlm_a_ep6')['est'])}, not separated on the test set; in a post hoc cross-validation over the {CV['meta']['n_patients']} "
+      f"training patients it followed more (difference {f3(VTCV['est'])}, 95% interval [{ci3(VTCV)}]).")
+S4 = (f"Adding LoRA to the vision tower also halved the box's jitter and measurement error. Both were computed after the results were known (post "
+      f"hoc). Frame-to-frame jitter is {f2(JM['vlm_a_vt_ep6'])} mm against {f2(JM['vlm_a_ep6'])} mm ({JT['n_clips']} test clips, one training run "
+      f"of each recipe). The measurement is the rise of the box's bottom edge during contraction, a MAPSE-like reading: it is off by "
+      f"{f2(mae('vlm_a_vt_ep6')['est'])} mm instead of {f2(mae('vlm_a_ep6')['est'])} mm. With the tower frozen that reading is worse than giving "
+      f"every patient the average value, which is off by {f2(BL['baseline_mae']['est'])} mm; with LoRA on it, it is not separated from that "
+      f"baseline.")
+SUMMARY = [S1, S2, S3, S4]
 
 ENTRIES = [
     # (name, documents, filled text)
-    ("In short: localization and share followed", ("README", "PAGE"), IN_SHORT),
-    ("In short: vision-tower run", ("README", "PAGE"), IN_SHORT_VT),
+    ("In short: finding 1", ("README",), S1),
+    ("In short: finding 2", ("README",), S2),
+    ("In short: finding 3", ("README",), S3),
+    ("In short: finding 4", ("README",), S4),
     ("agreement: biases and limits",
      ("README",),
      f"are {s1(A['vlm_a_ep6']['bias_mm'])} mm and {u1(A['vlm_a_ep6']['limits_mm'][0])} to {s1(A['vlm_a_ep6']['limits_mm'][1])} mm for the main recipe, "
@@ -144,11 +183,6 @@ ENTRIES = [
     ("named secondary: U-Net minus detector", ("README",), f"On the patient-specific part, U-Net minus detector is {nc('unet-detector')}, not separated."),
     ("named secondary: the other training length", ("README",),
      f"At the other training length (3 epochs), U-Net minus VLM is {nc('unet-vlm_a_ep3')} and detector minus VLM is {nc('detector-vlm_a_ep3')}"),
-    ("In short: the post hoc measurement sentence", ("README", "PAGE"),
-     f"After the test results were known (post hoc): the error of a box-derived, MAPSE-like measurement is "
-     f"{f2(mae('vlm_a_ep6')['est'])} mm for the main recipe, larger than the {f2(BL['baseline_mae']['est'])} mm of giving every "
-     f"patient the training-average value, and {f2(mae('vlm_a_vt_ep6')['est'])} mm for the vision-tower run, not separated from "
-     f"that baseline."),
     ("top caption: the median case's share (main recipe, figures/cases.json)", ("README", "PAGE"),
      f"the median case, chosen by the pre-specified rule, where both recipes follow {pct(MED['ratio_vlm_a_ep6'])} of the change, is"),
     ("median clip: share and jitter", ("README", "PAGE"),
@@ -158,6 +192,15 @@ ENTRIES = [
     ("median clip: views where the main recipe is closer", ("README", "PAGE"),
      f"as it is in {VC['vlm_a_ep6_vs_vlm_a_vt_ep6']['main_smaller']} of the {VC['n_views']} test views"),
     ("worst case among the eligible views", ("README", "PAGE"), f"worst case of the main recipe among {CASES['n_eligible']} test views"),
+    ("wall segments: the VLM against the image-blind box (results/test/walls.csv)", ("README",),
+     f"lies on the myocardial mask for {wcount('vlm_a_ep6')} of the {WN} boxes (image-blind box {wcount('prior')}). Its mean IoU with the segment "
+     f"box, a stricter number that also checks which wall was found, is {f3(wall('vlm_a_ep6', 'iou_segment_box')[0])} (image-blind box "
+     f"{f3(wall('prior', 'iou_segment_box')[0])}; difference {f3(wall('vlm_a_ep6', 'iou_segment_box')[3])}, 95% interval "
+     f"[{f3(wall('vlm_a_ep6', 'iou_segment_box')[4])}, {f3(wall('vlm_a_ep6', 'iou_segment_box')[5])}])."),
+    ("wall segments: the other models", ("README",),
+     f"For the vision-tower run these are {wcount('vlm_a_vt_ep6')} of {WN} and {f3(wall('vlm_a_vt_ep6', 'iou_segment_box')[0])}, for the detector "
+     f"{wcount('detector')} of {WN} and {f3(wall('detector', 'iou_segment_box')[0])}, and for the U-Net {wcount('unet')} of {WN} and "
+     f"{f3(wall('unet', 'iou_segment_box')[0])}."),
 ]
 
 TABLE1 = [f"| {ROW[a]} | {f3(loc(a)['est'])} | {f3(cen(a)['est'])} [{ci3(cen(a))}] | {f3(cvarm(CVK[a])['est'])} [{ci3(cvarm(CVK[a]))}]"
@@ -165,13 +208,13 @@ TABLE1 = [f"| {ROW[a]} | {f3(loc(a)['est'])} | {f3(cen(a)['est'])} [{ci3(cen(a))
           for a in ROW]
 TABLE1 += [f"| Image-blind box (one fixed box per view) | {f3(loc('prior')['est'])} | 0 by construction | 0 by construction | 0 by construction | "
            f"{f3(mae('prior')['est'])} [{ci3(mae('prior'))}] |",
-           f"| The same rise for every patient (training average) † | | | | | {f3(BL['baseline_mae']['est'])} [{ci3(BL['baseline_mae'])}] |",
+           f"| The same rise for every patient (training average) † | not applicable | not applicable | not applicable | not applicable | {f3(BL['baseline_mae']['est'])} [{ci3(BL['baseline_mae'])}] |",
            f"| The same VLM, not fine-tuned | {f3(loc('zeroshot')['est'])} | not interpretable | not run | not run | not interpretable |"]
 TABLE2 = [f"| {ROW[a]} | {s1(A[a]['bias_mm'])}; {u1(A[a]['limits_mm'][0])} to {s1(A[a]['limits_mm'][1])} | {f3(ef(a)['est'])} [{ci3(ef(a))}] | {f2(JM[a])} |"
           for a in ROW]
 TABLE2 += [f"| Image-blind box (one fixed box per view) | {s1(AG['image_blind_box']['bias_mm'])}; the box does not move | no change, so no correlation | 0 by construction |",
-           f"| The same rise for every patient (training average) † | {s1(B['bias_mm'])}; {u1(B['limits_mm'][0])} to {s1(B['limits_mm'][1])} | | |",
-           f"| Reference boxes | | {f3(MT['contraction']['vlm_a_ep6']['truth_patient_area_change_spearman_with_EF']['est'])} "
+           f"| The same rise for every patient (training average) † | {s1(B['bias_mm'])}; {u1(B['limits_mm'][0])} to {s1(B['limits_mm'][1])} | not applicable | not applicable |",
+           f"| Reference boxes | not applicable | {f3(MT['contraction']['vlm_a_ep6']['truth_patient_area_change_spearman_with_EF']['est'])} "
            f"[{ci3(MT['contraction']['vlm_a_ep6']['truth_patient_area_change_spearman_with_EF'])}] | {f2(JM['reference'])} |"]
 
 
@@ -204,11 +247,126 @@ def test_named_secondary_directions_follow_the_intervals():
 
 
 
-def test_the_post_hoc_measurement_sentence_follows_the_baseline_contrasts():
-    """'larger than' where main recipe minus baseline lies above 0; 'not separated' where the vision-tower run minus
-    baseline includes 0 (posthoc/contraction_contrasts/results/average_change_baseline.json)."""
+def test_the_summary_directions_follow_the_intervals():
+    """The direction words of the summary against the stored intervals: 'more accurate' (localization contrasts above 0),
+    'not separated' (primary contrasts include 0), 'followed more' (cross-validation and controlled enlargement above 0;
+    the post hoc cross-validation of the vision-tower recipe above 0), 'interval above 0' (vision-tower run minus main
+    recipe on mean IoU), 'worse than' the average value (main recipe minus baseline above 0), 'not separated from that
+    baseline' (vision-tower run minus baseline includes 0), 'halved' (both ratios between 0.40 and 0.55, both post hoc
+    contrasts away from 0), and 'about two thirds of the way' (the share between 0.62 and 0.71, its interval above 0)."""
+    c = MT["contrasts"]
+    inc = lambda ci: ci[0] <= 0 <= ci[1]  # noqa: E731
+    for k in ("unet-vlm_a_ep6", "detector-vlm_a_ep6"):
+        assert c[k]["lv"]["mean_iou"]["ci"][0] > 0 and inc(c[k]["lv"]["r_sys_centered"]["ci"]) and c[k]["lv"]["r_warp_110"]["ci"][0] > 0, k
+    for k in ("P1 (main, ep6): unet - vlm_ep6", "P2 (main, ep6): detector - vlm_ep6"):
+        assert CV["contrasts"][k]["lv"]["r_sys_centered"]["ci"][0] > 0, k
+    assert VTD["ci"][0] > 0 and inc(c["vlm_a_vt_ep6-vlm_a_ep6"]["lv"]["r_sys_centered"]["ci"]) and VTCV["ci"][0] > 0
+    assert BLC["vlm_a_ep6"]["ci"][0] > 0 and inc(BLC["vlm_a_vt_ep6"]["ci"])
+    assert 0.40 <= JM["vlm_a_vt_ep6"] / JM["vlm_a_ep6"] <= 0.55 and JC["ci"][1] < 0
+    assert 0.40 <= mae("vlm_a_vt_ep6")["est"] / mae("vlm_a_ep6")["est"] <= 0.55
+    e = next(x for x in CC["contrasts"] if x["contrast"] == "vlm_a_vt_ep6 - vlm_a_ep6" and x["quantity"] == "bottom_excursion_mm_mae")
+    assert e["ci"][1] < 0
+    assert 0.62 <= cen("vlm_a_ep6")["est"] <= 0.71 and cen("vlm_a_ep6")["ci"][0] > 0
+
+
+# ------------------------------------------------------------------ the four tiles of the project page
+RAW_PAGE = open(os.path.join(REPO, "index.html"), encoding="utf-8").read()
+
+
+def _spaced(fragment):
+    """Text of an HTML fragment with every tag replaced by a space and whitespace collapsed."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def _tiles():
+    body = RAW_PAGE[RAW_PAGE.index('<div class="tiles">'):RAW_PAGE.index('<div class="not">')]
+    return [_spaced(t) for t in body.split('<div class="tile">')[1:]]
+
+
+def _includes_0(ci):
+    return ci[0] <= 0 <= ci[1]
+
+
+CVC = CV["contrasts"]
+TILES = [
+    f"Where Mean IoU of the left-ventricle box {f2(loc('vlm_a_ep6')['est'])} main recipe "
+    f"image-blind box {f2(loc('prior')['est'])} · U-Net {f2(loc('unet')['est'])}",
+    f"How much Share of the patient-specific change followed {f2(cen('vlm_a_ep6')['est'])} main recipe "
+    f"It follows {f2(unc('vlm_a_ep6')['est'])} of the whole change. Test set: not separated from a U-Net "
+    f"({f2(cen('unet')['est'])}) or a detector trained on the same boxes ({f2(cen('detector')['est'])}). "
+    f"Cross-validation over the {CV['meta']['n_patients']} training patients, a secondary analysis: the fold U-Nets and "
+    f"fold detectors followed more than the fold VLMs.",
+    f"Secondary analysis · 2 training runs LoRA also on the vision tower {f2(loc('vlm_a_vt_ep6')['est'])} mean IoU "
+    f"{f2(cen('vlm_a_vt_ep6')['est'])} patient-specific share followed The share is not separated from the main recipe on "
+    f"the test set.",
+    f"Post hoc Error of a box-derived, MAPSE-like measurement {f2(mae('vlm_a_ep6')['est'])} mm main recipe Larger than "
+    f"giving every patient the training-average value ({f2(BL['baseline_mae']['est'])} mm). Vision-tower run "
+    f"{f2(mae('vlm_a_vt_ep6')['est'])} mm, not separated from that baseline.",
+]
+
+
+@pytest.mark.parametrize("i", range(len(TILES)), ids=["where", "how much", "vision tower", "post hoc"])
+def test_page_tiles_equal_the_result_files(i):
+    """Each tile, as read, is the expected text with every number filled from the result files (two decimals)."""
+    tiles = _tiles()
+    assert len(tiles) == len(TILES)
+    assert tiles[i] == TILES[i]
+
+
+def test_page_tile_directions_follow_the_intervals():
+    """'not separated' where the interval includes 0; the cross-validation 'followed more' where the fold U-Net and fold
+    detector minus fold VLM intervals lie above 0; 'larger than' and 'not separated from that baseline' where the contrasts
+    with the average-rise baseline say so; the controlled enlargement of the summary ('followed more') is checked here too."""
+    r = lambda name: MT["contrasts"][name]["lv"]["r_sys_centered"]  # noqa: E731
+    assert _includes_0(r("unet-vlm_a_ep6")["ci"]) and _includes_0(r("detector-vlm_a_ep6")["ci"])
+    assert _includes_0(r("vlm_a_vt_ep6-vlm_a_ep6")["ci"])
+    for k in ("P1 (main, ep6): unet - vlm_ep6", "P2 (main, ep6): detector - vlm_ep6"):
+        c = CVC[k]["lv"]["r_sys_centered"]
+        assert c["interpretable"] and c["ci"][0] > 0, k
+    assert CV["interpretable"]["vlm_ep6"]["lv"] and CV["meta"]["n_patients"] == 400 and len(CV["meta"]["folds"]) == 5
+    for k in ("unet-vlm_a_ep6", "detector-vlm_a_ep6"):      # the controlled enlargement: 'followed more' in the summary
+        w = MT["contrasts"][k]["lv"]["r_warp_110"]
+        assert w["interpretable"] and w["ci"][0] > 0, k
     c = {x["contrast"].split(" - ")[0]: x for x in BL["contrasts"]}
-    assert c["vlm_a_ep6"]["ci"][0] > 0
-    assert c["vlm_a_vt_ep6"]["ci"][0] <= 0 <= c["vlm_a_vt_ep6"]["ci"][1]
-    for doc in (README, PAGE):
-        assert "mm for the main recipe, larger than the" in doc and "mm for the vision-tower run, not separated from that baseline." in doc
+    assert c["vlm_a_ep6"]["ci"][0] > 0 and _includes_0(c["vlm_a_vt_ep6"]["ci"])
+
+
+def _readme_list(heading):
+    """The plain text of the bullets that follow a bold heading line of the README."""
+    lines = RAW_README.splitlines()
+    i = lines.index(heading)
+    assert lines[i + 1] == ""
+    out = []
+    for ln in lines[i + 2:]:
+        if not ln.startswith("- "):
+            break
+        out.append(_plain(ln[2:]).strip())
+    return out
+
+
+def _page_items(fragment):
+    return [_plain(x).strip() for x in re.findall(r"<li>(.*?)</li>", fragment, re.S)]
+
+
+def test_page_summary_equals_the_readme_summary():
+    """Each of the four lines above the tiles unfolds on its own: the line is a finding's lead-in and the unfolded
+    sentences are the rest of it, so that line plus sentences are the README's finding, word for word; the two lines about
+    the vision-tower run carry a label that is visible while folded (secondary analysis; post hoc); the list of what is
+    not shown is the README's. Order on the page: the four lines, the tiles, what is not shown."""
+    readme = _readme_list("**In short.**")
+    assert readme == SUMMARY
+    keys = RAW_PAGE[RAW_PAGE.index('<div class="keys">'):RAW_PAGE.index('<div class="tiles">')]
+    parts = re.findall(r'<details class="key"><summary>(.*?)</summary>\s*<p>(.*?)</p></details>', keys, re.S)
+    assert keys.count("<details") == len(parts) == 4
+    tag = r'\s*<span class="tag">([^<]*)</span>'
+    labels = [(re.findall(tag, h) or [None])[0] for h, _ in parts]
+    assert labels == [None, None, "Secondary analysis", "Post hoc"]
+    heads = [_plain(re.sub(tag, "", h)).strip() for h, _ in parts]
+    assert [h + " " + _plain(t).strip() for h, (_, t) in zip(heads, parts)] == readme
+    leads = [re.match(r"- \*\*(.+?)\*\*", ln).group(1) for ln in RAW_README.splitlines() if ln.startswith("- **") and _plain(ln[2:]).strip() in readme]
+    assert heads == [html.unescape(x) for x in leads] and len(leads) == 4
+    assert RAW_PAGE.index('<div class="keys">') < RAW_PAGE.index('<div class="tiles">') < RAW_PAGE.index('<div class="not">')
+    notshown = _readme_list("**What this does not show.**")
+    n = RAW_PAGE[RAW_PAGE.index('<div class="not">'):]
+    n = n[:n.index("</div>")]
+    assert len(notshown) == 3 and _page_items(n) == notshown

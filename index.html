@@ -26,7 +26,7 @@
   .media img, .fig img { width: 100%; height: auto; display: block; border-radius: 6px; }
   .cap { font-size: 14px; color: var(--muted); margin: 10px 0 0; max-width: 900px; }
   .cap a { color: var(--ink2); }
-  h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 64px 0 14px; font-weight: 800; }
+  h2 { font-size: 23px; line-height: 1.25; color: var(--ink); margin: 60px 0 14px; font-weight: 800; text-wrap: balance; }
   .text { max-width: 900px; }
   .text li { margin: 0 0 6px; }
   .small { font-size: 15.5px; color: var(--ink2); }
@@ -40,6 +40,47 @@
   ol.refs { font-size: 14px; color: var(--muted); padding-left: 20px; max-width: 900px; }
   footer { margin: 60px 0 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); max-width: 900px; }
   @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } body { font-size: 16px; } }
+
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 1024px; margin: 6px 0 10px; }
+  .tile { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px 15px; display: flex; flex-direction: column; }
+  .tile .k { font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+  .tile .q { font-size: 13.5px; color: var(--ink2); margin: 3px 0 10px; min-height: 2.9em; }
+  .tile .vals { display: flex; gap: 18px; align-items: flex-end; }
+  .tile .val b { display: block; font-size: 34px; font-weight: 900; line-height: 1; }
+  .tile .val span { display: block; font-size: 12.5px; color: var(--ink2); margin-top: 5px; }
+  .tile .val b i { font-style: normal; font-size: 15px; font-weight: 700; color: var(--ink2); margin-left: 4px; }
+  .tile .n { font-size: 13.5px; color: var(--ink2); margin-top: 10px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+  .tl { position: relative; max-width: 980px; margin: 4px 0 22px; padding-top: 6px; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .tl::before { content: ""; position: absolute; left: 6px; right: 6px; top: 12px; height: 2px; background: #55554f; }
+  .tl .ev { position: relative; padding: 26px 14px 0 0; font-size: 14px; color: var(--ink2); }
+  .tl .ev::before { content: ""; position: absolute; left: 0; top: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ink); }
+  .tl .ev.done::before { background: var(--ink); }
+  .tl .ev b { display: block; color: var(--ink); font-size: 15px; }
+  .tl .ev .when { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  @media (max-width: 760px) { .tiles { grid-template-columns: 1fr 1fr; } .tl { grid-template-columns: 1fr; } .tl::before { left: 6px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; } .tl .ev { padding: 0 0 16px 26px; } }
+  @media (max-width: 520px) { .tiles { grid-template-columns: 1fr; } }
+  .gap { height: 44px; }
+  .tl + .cap { margin: -8px 0 20px; }
+  div.keys { max-width: 1024px; margin: 0 0 18px; }
+  details.key { border-left: 3px solid #55554f; padding: 7px 12px 7px 16px; margin: 0 0 8px; border-radius: 0 6px 6px 0; transition: background .12s, border-color .12s; }
+  details.key:has(summary:hover) { background: rgba(255,255,255,.055); border-left-color: var(--ink); }
+  details.key summary { font-size: 18.5px; font-weight: 700; line-height: 1.4; cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: baseline; }
+  details.key summary::-webkit-details-marker { display: none; }
+  details.key summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 20px; line-height: 1; }
+  details.key[open] summary::after { content: "\2212"; }
+  details.key summary:hover::after { color: var(--ink); }
+  details.key .tag { font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 800; white-space: nowrap; margin-left: 6px; }
+  details.key p { font-size: 16px; color: var(--ink2); margin: 6px 0 2px; max-width: 900px; }
+  .not { max-width: 1024px; margin: 14px 0 4px; font-size: 14.5px; color: var(--ink2); }
+  .not .nh { display: block; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 800; margin-bottom: 4px; }
+  .not ul { margin: 0; padding-left: 18px; }
+  .not li { margin: 0 0 3px; }
+  .not li b { color: var(--ink); font-weight: 700; }
+  /* the images carry their own inner margin on the page's background color: pull them out so that their content,
+     not their invisible edge, lines up with the text column (figure: 20 and 14 of 838 px; clips: 3% each side) */
+  .fig img { width: 104.23%; max-width: none; margin-left: -2.49%; }
+  .media img { width: 106.38%; max-width: none; margin-left: -3.19%; }
 </style>
 </head>
 <body>
@@ -49,12 +90,41 @@
   <h1>Does a fine‑tuned VLM's box follow the heart?</h1>
   <p class="lede">A vision-language model (VLM) fine-tuned on public CAMUS echocardiograms, with the analysis fixed in advance: <em>where</em> its left-ventricle box is, and <em>how much</em> of the change from end-diastole to end-systole it follows, in particular the part specific to each patient.</p>
   <div class="media"><picture><source media="(max-width: 700px)" srcset="figures/clip_mail.gif" width="600" height="508"><img src="figures/clip_two_recipes.gif" width="1200" height="914" alt="Two echo clips of the same test view, side by side. Left: the box of the VLM tuned with LoRA on its language model. Right: the box of the VLM tuned with LoRA on the vision tower as well. Under each clip, the travel of the bottom edge of the box since end-diastole, frame by frame, with that of the reference box."></picture></div>
-  <p class="cap">Left: the main recipe (LoRA on the language model). Right: LoRA also on the vision tower (a pre-specified secondary analysis; two training runs, seed 0 shown). The view is the worst case of the main recipe among 28 test views, a post hoc choice, and the jitter printed at each graph is a post hoc number; the median case, chosen by the pre-specified rule, where both recipes follow 81% of the change, is <a href="#median">below</a>. What the marks and numbers mean: <a href="https://github.com/starriet9/follow-the-heart#about-the-two-pictures">About the two pictures</a>.</p>
+  <p class="cap">Left: the main recipe (LoRA on the language model). Right: LoRA also on the vision tower, the model's image encoder (a pre-specified secondary analysis; two training runs, seed 0 shown). The view is the worst case of the main recipe among 28 test views, a post hoc choice, and the jitter printed at each graph is a post hoc number; the median case, chosen by the pre-specified rule, where both recipes follow 81% of the change, is <a href="#median">below</a>. What the marks and numbers mean: <a href="https://github.com/starriet9/follow-the-heart#about-the-two-pictures">About the two pictures</a>.</p>
 
-  <h2>Result on the 50 test patients</h2>
-  <p class="text">On 50 held-out patients the VLM tuned with the main recipe (LoRA on the language model) localizes the left ventricle (mean IoU 0.789; an image-blind fixed box 0.582; U-Net 0.884), and its boxes follow 0.890 of the change from end-diastole to end-systole and 0.649 of the part of that change that is specific to the patient. On that part it is not separated on the test set from a U-Net (0.752) or from a detector trained on the same boxes (0.709); in the cross-validation over the 400 training patients, a secondary analysis, the fold U-Nets and fold detectors followed more than the fold VLMs. In a secondary analysis (two training runs; seed 0 of each recipe), the vision-tower run (LoRA also on the vision tower) follows 0.733 of the patient-specific part, not separated from the main recipe on the test set, and reaches mean IoU 0.873 (vision-tower run minus main recipe 0.085). After the test results were known (post hoc): the error of a box-derived, MAPSE-like measurement is 3.99 mm for the main recipe, larger than the 2.31 mm of giving every patient the training-average value, and 1.84 mm for the vision-tower run, not separated from that baseline. Intervals, the secondary measures and the post hoc analyses are in <a href="https://github.com/starriet9/follow-the-heart#result">the README</a>.</p>
+  <h2>Result</h2>
 
-  <h2>All 50 test patients, all models</h2>
+  <div class="keys">
+    <details class="key"><summary>Fine-tuning works: the VLM finds the left ventricle.</summary>
+      <p>Mean IoU 0.789 on 50 held-out patients (LoRA on the language model, vision tower frozen: the main recipe), up from 0.055 before fine-tuning (a fixed box that ignores the image scores 0.582). A detector trained on the same boxes and a U-Net are more accurate (0.884).</p></details>
+    <details class="key"><summary>Its box follows each patient's own change about two thirds of the way.</summary>
+      <p>The box follows 0.890 of the whole change from end-diastole to end-systole and 0.649 (95% interval [0.467, 0.812]) of the part that is specific to the patient (the primary measure); on that part it is not separated from the detector (0.709) or the U-Net (0.752). In the cross-validation over the 400 training patients and under a controlled 10% enlargement of the ventricle (an image warp), both secondary analyses, the detector and the U-Net followed more than the VLM.</p></details>
+    <details class="key"><summary><span>Adding LoRA to the vision tower (the image encoder) makes the boxes more accurate. <span class="tag">Secondary analysis</span></span></summary>
+      <p>The fine-tuning toolkit leaves the vision tower frozen by default. Secondary analysis, two training runs (seed 0 given): mean IoU 0.873 against 0.789 (difference 0.085, interval above 0). On the primary measure, 0.733 against 0.649, not separated on the test set; in a post hoc cross-validation over the 400 training patients it followed more (difference 0.178, 95% interval [0.124, 0.230]).</p></details>
+    <details class="key"><summary><span>Adding LoRA to the vision tower also halved the box's jitter and measurement error. <span class="tag">Post hoc</span></span></summary>
+      <p>Both were computed after the results were known (post hoc). Frame-to-frame jitter is 0.85 mm against 1.69 mm (28 test clips, one training run of each recipe). The measurement is the rise of the box's bottom edge during contraction, a MAPSE-like reading: it is off by 1.84 mm instead of 3.99 mm. With the tower frozen that reading is worse than giving every patient the average value, which is off by 2.31 mm; with LoRA on it, it is not separated from that baseline.</p></details>
+  </div>
+  <div class="tiles">
+    <div class="tile"><div class="k">Where</div><div class="q">Mean IoU of the left-ventricle box</div>
+      <div class="vals"><div class="val"><b>0.79</b><span><i class="dot" style="background:#3987e5"></i>main recipe</span></div></div>
+      <div class="n">image-blind box 0.58 &middot; U-Net 0.88</div></div>
+    <div class="tile"><div class="k">How much</div><div class="q">Share of the patient-specific change followed</div>
+      <div class="vals"><div class="val"><b>0.65</b><span><i class="dot" style="background:#3987e5"></i>main recipe</span></div></div>
+      <div class="n">It follows 0.89 of the whole change. Test set: not separated from a U-Net (0.75) or a detector trained on the same boxes (0.71). Cross-validation over the 400 training patients, a secondary analysis: the fold U-Nets and fold detectors followed more than the fold VLMs.</div></div>
+    <div class="tile"><div class="k">Secondary analysis &middot; 2 training runs</div><div class="q">LoRA also on the vision tower</div>
+      <div class="vals"><div class="val"><b>0.87</b><span><i class="dot" style="background:#d95926"></i>mean IoU</span></div><div class="val"><b>0.73</b><span>patient-specific share followed</span></div></div>
+      <div class="n">The share is not separated from the main recipe on the test set.</div></div>
+    <div class="tile"><div class="k">Post hoc</div><div class="q">Error of a box-derived, MAPSE-like measurement</div>
+      <div class="vals"><div class="val"><b>3.99<i>mm</i></b><span><i class="dot" style="background:#3987e5"></i>main recipe</span></div></div>
+      <div class="n">Larger than giving every patient the training-average value (2.31 mm). Vision-tower run 1.84 mm, not separated from that baseline.</div></div>
+  </div>
+  <div class="not"><b class="nh">What this does not show</b><ul>
+    <li><b>Why the vision tower matters.</b> One ablation with two training seeds shows that it does. The mechanism is the next question.</li>
+    <li><b>Whether the same holds on other data.</b> This is one public dataset: one center, apical views, single frames, large structures. Finer structures, other views and other sites are the next test.</li>
+    <li><b>A measurement of MAPSE.</b> The MAPSE-like reading is the rise of a box edge, used here to see scatter in millimeters. It is not taken at the mitral annulus and is not validated against MAPSE.</li>
+  </ul></div>
+
+  <div class="gap"></div>
   <div class="fig"><img src="figures/all_patients.png" width="1676" height="1528" alt="Table and plots over all test patients, for the two VLM recipes, a detector, a U-Net and an image-blind box."></div>
   <p class="cap">The three lower rows were chosen for display after the results; the limits of agreement and the jitter are post hoc. Box-derived values are not MAPSE or EF. Every number with its interval, and what each row means: <a href="https://github.com/starriet9/follow-the-heart#result">the README</a>.</p>
 
@@ -63,6 +133,14 @@
   <p class="cap">The median case of the main recipe (<code>PRESPEC.md</code> section 6): among the eligible four-chamber test views, the one whose share of the change followed by the main recipe is the median. Left: the main recipe (LoRA on the language model). Right: LoRA also on the vision tower (secondary analysis; two training runs, seed 0 shown). The outline is the dataset's (expert at end-diastole and end-systole; intermediate frames of undocumented provenance). In this view both recipes follow 81% of the change. The IoU at the end-systolic test frame is 0.87 for the main recipe and 0.96 for the vision-tower run, and the jitter of the bottom edge (a post hoc number) is 1.0 mm and 0.4 mm. At the end of the graph the main recipe's box is 0.8 mm from the travel of the reference box and the vision-tower run's 1.5 mm: in this view the main recipe's box-derived measurement is the closer one, as it is in 32 of the 100 test views (a post hoc count). In the figure this view is the ringed dot "median clip".</p>
 
   <h2>What was fixed, and when</h2>
+
+  <div class="tl">
+    <div class="ev done"><b>Plan frozen</b>Models, measures, sentences; checksums of the trained weights<span class="when">2026-11-27, 13:03 UTC</span></div>
+    <div class="ev done"><b>Test session, one run</b>50 patients, 38 stages, none failed<span class="when">2026-11-27, 13:22 to 14:48 UTC</span></div>
+    <div class="ev"><b>Post hoc plan</b>Cross-validation of the vision-tower recipe, published before training<span class="when">2026-11-27, 18:00 UTC</span></div>
+    <div class="ev"><b>Post hoc analyses</b>Agreement, baseline, jitter; figure and clips<span class="when">2026-11-28 to 12-02</span></div>
+  </div>
+  <p class="cap">Times: the commit times of this repository and the log of the test session. The times at which the two plans were pushed are also in the repository's <a href="https://github.com/starriet9/follow-the-heart/activity">activity record</a>, kept by the hosting service.</p>
   <div class="cols">
     <div class="card"><h3>Before the test run</h3><ul>
       <li>The models, the main recipe, the prompts and the checkpoints</li>
@@ -89,7 +167,7 @@
   <ul class="text small"><li>The EchoLens preprint [1] reports that structure localization "does not emerge from the pretraining of current vision-language models" and that the boxes of off-the-shelf VLMs "did not track image content" (its Fig. 2b). It leaves the fine-tuned case open: "We did not fine-tune vision-language models on our annotations". This study takes up that case on public data.</li><li>The image-responsiveness measure of [1] is a between-frame correlation. Here it is reported for every model, next to paired within-patient and controlled changes reported as a slope.</li><li>Base model, LoRA rank, learning rate, scheduler, warmup and toolkit are those of EchoAtlas [2] (the -Instruct checkpoint here; [2] does not state the variant); the number of epochs, the batch layout, the input and the task differ (<code>SPEC.md</code> section 8 lists each item). [2] does not state whether its vision tower was trained.</li><li>UMind-VL [4] fine-tunes a general ultrasound VLM with LoRA and reports pooled cardiac segmentation with CAMUS among its training sources.</li><li>Numbers from [1] and [2] are not placed beside the numbers here, and no ranking is made.</li></ul>
 
   <h2>How this was made</h2>
-  <p class="text small">I set the question and the direction, designed the workflow, and made the decisions along the way: which experiments to add, what to fix in advance, and when to open the test set. I used AI coding agents to draft the design documents, the README and this page, write the code, run the experiments and make the figures, and I had separate agents, with no access to the working context, review the code, the analysis plan and the results. I am responsible for every claim.</p>
+  <p class="text small">I set the question and the direction, designed the workflow, and decided which experiments to run and to add, what to fix in advance, and when to open the test set. I used AI coding agents to write the code and run the experiments, and went through the core analysis code myself. I wrote the documents and made the figures with them, revising both over many rounds. I had separate agents review the work without access to the working context. I remain responsible for every claim.</p>
   <div class="btns"><a class="btn pri" href="https://github.com/starriet9/follow-the-heart">Code on GitHub</a><a class="btn" href="https://github.com/starriet9/follow-the-heart/blob/main/PRESPEC.md">Pre-specification</a><a class="btn" href="https://github.com/starriet9/follow-the-heart/tree/main/results/test">All numbers</a><a class="btn" href="https://github.com/starriet9/follow-the-heart/blob/main/REPRODUCE.md">Reproduce</a></div>
 
   <h2>References</h2>
