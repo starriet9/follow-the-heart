@@ -189,6 +189,8 @@ Commands for the environment, the data, the analyses, the figures and the tests,
 
 I set the question and the direction, designed the workflow, and decided which experiments to run and to add, what to fix in advance, and when to open the test set. I used AI coding agents to write the code and run the experiments, and went through the core analysis code myself. I wrote the documents and made the figures with them, revising both over many rounds. I had separate agents review the work without access to the working context. I remain responsible for every claim.
 
+Jun-Young Cha, DDS, PhD · [Google Scholar](https://scholar.google.com/citations?user=3o4upREAAAAJ)
+
 ## References
 
 1. Mahmoudi E, Pecco N, Sheashaa H, et al. Expert-level localization of fine-grained cardiac structures across the transthoracic echocardiogram. medRxiv 2026. doi:10.64898/2026.11.10.26367643.
